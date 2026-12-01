@@ -571,6 +571,35 @@
       },
       "reportAsOf": "2026-11-28",
       "reportRevision": "anthropic-ant-2026-11-28-v1"
+    },
+    {
+      "id": "ast-spacemobile-asts",
+      "order": 20,
+      "ticker": "ASTS",
+      "quoteSymbol": "ASTS",
+      "name": "ASTスペースモバイル",
+      "nameEn": "AST SpaceMobile, Inc.",
+      "market": "US",
+      "marketLabel": "米国株",
+      "exchange": "Nasdaq",
+      "currency": "USD",
+      "sector": "衛星直接通信・宇宙インフラ",
+      "reports": {
+        "company": {
+          "path": "./stocks/ast-spacemobile-asts/company.html",
+          "available": true
+        },
+        "valuation": {
+          "path": "./stocks/ast-spacemobile-asts/valuation.html",
+          "available": true
+        },
+        "catalysts": {
+          "path": "./stocks/ast-spacemobile-asts/catalysts.html",
+          "available": true
+        }
+      },
+      "reportAsOf": "2026-12-01",
+      "reportRevision": "ast-spacemobile-asts-2026-12-01-v1"
     }
   ]
 }
