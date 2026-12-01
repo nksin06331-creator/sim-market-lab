@@ -30,6 +30,7 @@ class ReportLayoutTests(unittest.TestCase):
         self.assertEqual(result.count('class="card-grid"'), 1)
         self.assertIn('tabindex="0"', result)
         self.assertEqual(result.count('report-ui.css'), 1)
+        self.assertEqual(result.count('report-ui.js'), 1)
 
 
 if __name__ == '__main__':

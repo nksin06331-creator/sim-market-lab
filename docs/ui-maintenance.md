@@ -1,7 +1,7 @@
 # 共通UIの保守
 
 - トップページ: `assets/css/styles.css`、`assets/js/app.js`。
-- レポート共通UI: `lab/assets/css/report-ui.css`。
+- レポート共通UI: `lab/assets/css/report-ui.css`、`lab/assets/js/report-ui.js`（目次の現在地表示・ページ先頭へ戻るボタン。表示だけで分析値は変えない）。
 - HTMLへの適用: `python scripts/apply_report_ui.py`。再実行しても重複しない。
 - 共通レンダラーは生成時に適用する。外部テンプレートから別の方法で生成した場合も、公開前に上記コマンドを実行する。
 - 適用後は `python scripts/validate_site.py` とPC・スマホの表示確認を行う。

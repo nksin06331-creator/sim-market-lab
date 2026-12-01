@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STYLE = '<link rel="stylesheet" href="../../lab/assets/css/report-ui.css">'
+SCRIPT = '<script src="../../lab/assets/js/report-ui.js" defer></script>'
 BACK = '<nav class="report-backbar" aria-label="サイトナビゲーション"><div class="wrap"><a href="../../index.html">← 銘柄一覧へ戻る</a></div></nav>'
 
 
@@ -84,6 +85,8 @@ def apply(html):
     html = normalize_layout(html)
     if STYLE not in html:
         html = html.replace('</head>', STYLE + '\n</head>', 1)
+    if SCRIPT not in html:
+        html = html.replace('</head>', SCRIPT + '\n</head>', 1)
     if 'class="report-backbar"' not in html:
         html = re.sub(r'(<body\b[^>]*>)', lambda m: m[0] + '\n' + BACK, html, count=1)
     if 'class="score-detail"' not in html:
