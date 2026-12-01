@@ -117,3 +117,15 @@ body[data-report-kind="company"] .table-wrap th { background: var(--surface); co
 /* Explicitly reset the template's column flex direction before wrapping. */
 body .priced-score { flex-direction: row; }
 body .priced-score small { flex-basis: 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+/* Reading position: highlight the current section in the table of contents. */
+body .nav-index .nav-item.is-active { color: var(--accent, #6ee24e); border-bottom-color: var(--accent, #6ee24e); }
+body[data-report-kind="company"] .section { scroll-margin-top: 60px; }
+body .report-top {
+  position: fixed; z-index: 90; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line, #2a332a); background: var(--surface, #141a14); color: var(--ink, #e8efe8);
+  font-size: 20px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s;
+}
+body .report-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+body .report-top:focus-visible { outline: 2px solid var(--accent, #6ee24e); outline-offset: 3px; }
+@media print { body .report-top { display: none; } }
