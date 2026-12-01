@@ -68,47 +68,12 @@ a { color: inherit; }
   text-decoration: none;
 }
 .brand-mark { font-size: 1.7rem; font-weight: 950; letter-spacing: -.08em; }
-.brand-mark span, h1 span, h2 span { color: var(--accent); }
+.brand-mark span { color: var(--accent); }
 .brand-name { color: var(--muted); font-size: .68rem; font-weight: 900; letter-spacing: .2em; }
 .header-status { display: flex; align-items: center; gap: 9px; margin: 0; color: var(--muted); font-size: .65rem; font-weight: 900; letter-spacing: .16em; }
 .header-status span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
 
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
-  gap: clamp(40px, 7vw, 90px);
-  align-items: end;
-  padding: clamp(68px, 9vw, 120px) 0 68px;
-}
-.eyebrow { margin: 0 0 16px; color: var(--accent); font-size: .7rem; font-weight: 950; letter-spacing: .19em; }
-.hero h1 { margin: 0; font-size: clamp(3.4rem, 8vw, 7.4rem); line-height: .94; letter-spacing: -.075em; }
-.hero-copy > p:not(.eyebrow) { margin: 28px 0 0; color: #c6d0c8; font-size: clamp(.98rem, 2vw, 1.1rem); line-height: 1.9; }
-.hero-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 26px; min-width: 210px; margin-top: 30px; padding: 13px 17px; border: 1px solid var(--accent); color: var(--accent); font-size: .82rem; font-weight: 900; text-decoration: none; }
-.hero-link:hover, .hero-link:focus-visible { color: var(--accent-dark); background: var(--accent); }
-
-.market-summary { padding: 24px; border: 1px solid var(--line); background: rgba(13, 23, 18, .9); box-shadow: 16px 16px 0 rgba(121, 238, 95, .06); }
-.summary-label { margin: 0 0 20px; color: var(--subtle); font-size: .64rem; font-weight: 900; letter-spacing: .16em; }
-.summary-total { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
-.summary-total strong { color: var(--accent); font-size: 4.5rem; line-height: .9; }
-.summary-total span { margin-left: 10px; color: var(--muted); }
-.summary-markets { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; }
-.summary-markets div + div { padding-left: 20px; border-left: 1px solid var(--line); }
-.summary-markets strong, .summary-markets span { display: block; }
-.summary-markets strong { font-size: 1.65rem; }
-.summary-markets span { margin-top: 4px; color: var(--muted); font-size: .75rem; }
-.summary-note { margin: 22px 0 0; color: var(--subtle); font-size: .7rem; line-height: 1.6; }
-
-.report-guide { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
-.report-guide article { display: flex; gap: 18px; align-items: flex-start; padding: 26px 7%; }
-.report-guide article + article { border-left: 1px solid var(--line); }
-.report-guide article > span { color: var(--accent); font-size: .66rem; font-weight: 950; }
-.report-guide strong { font-size: 1.02rem; }
-.report-guide p { margin: 7px 0 0; color: var(--muted); font-size: .78rem; }
-
 .catalog { padding: 88px 0 112px; }
-.section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
-.section-heading h2 { margin: 0; font-size: clamp(2.6rem, 5vw, 4.4rem); letter-spacing: -.06em; }
-.section-heading > p { max-width: 360px; margin: 0; color: var(--muted); line-height: 1.7; }
 
 .catalog-tools {
   display: grid;
@@ -213,14 +178,7 @@ a { color: inherit; }
   .site-header, main, .site-footer { width: min(calc(100% - 30px), var(--max-width)); }
   .site-header { min-height: 66px; }
   .header-status { display: none; }
-  .hero { grid-template-columns: 1fr; gap: 40px; padding: 58px 0 50px; }
-  .hero h1 { font-size: clamp(3.2rem, 16vw, 5.2rem); }
-  .market-summary { box-shadow: 9px 9px 0 rgba(121, 238, 95, .06); }
-  .report-guide { grid-template-columns: 1fr; }
-  .report-guide article { padding: 20px 0; }
-  .report-guide article + article { border-top: 1px solid var(--line); border-left: 0; }
   .catalog { padding: 68px 0 88px; }
-  .section-heading { flex-direction: column; align-items: flex-start; }
   .catalog-tools {
     display: flex;
     flex-direction: column;
@@ -452,4 +410,50 @@ a { color: inherit; }
   .stock-row-actions .report-link { min-height: 48px; font-size: 14px; }
   .card-actions { padding-top: 16px; gap: 6px; }
   .report-link { min-height: 48px; }
+}
+
+
+/* Scannable list: column headers, colour-coded changes and report ratings. */
+.stock-row-header { padding-block: 10px; color: var(--subtle); background: rgba(255,255,255,.02); font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+.stock-list > .stock-row:not(.stock-row-header) { transition: background-color .15s ease; }
+.stock-list > .stock-row:not(.stock-row-header):hover { background: rgba(121, 238, 95, .035); }
+.stock-row-price .change-value { display: block; margin-top: 3px; font-size: 13px; font-weight: 800; }
+.change-value.is-positive { color: var(--positive); }
+.change-value.is-negative { color: var(--negative); }
+
+.zone-chip { display: inline-flex; align-items: center; gap: 6px; font-weight: 900; }
+.zone-chip::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.zone-chip.is-oversold { color: var(--positive); }
+.zone-chip.is-neutral { color: var(--neutral); }
+.zone-chip.is-overbought { color: var(--negative); }
+.zone-chip.is-pending { color: var(--subtle); }
+.zone-chip.is-pending::before { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+.stale-badge { display: inline-block; margin-left: 4px; padding: 1px 6px; border: 1px solid rgba(229, 201, 93, .5); color: var(--neutral); font-size: 11px; font-weight: 800; line-height: 1.5; vertical-align: middle; }
+
+.empty-state p { margin: 0; }
+.reset-button { min-height: 44px; margin-top: 16px; padding: 0 18px; border: 1px solid var(--accent); color: var(--accent); background: rgba(121, 238, 95, .07); font-size: 14px; font-weight: 900; }
+.reset-button:hover { color: var(--accent-dark); background: var(--accent); }
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .stock-row-header span:last-child { display: none; }
+}
+@media (max-width: 760px) {
+  .stock-row-summary { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .stock-row-summary:active { background: rgba(121, 238, 95, .05); }
+  .compact-judgment .zone-chip { gap: 5px; }
+  .stock-row-price .stale-badge { display: inline-block; margin: 4px 0 0; }
+  .stock-row-detail-grid .change-value { margin-top: 7px; font-size: 1.03rem; }
+}
+
+/* Keep the rating chip inline inside identity cells (overrides the generic span rule). */
+.stock-row-identity .zone-chip { display: inline-flex; margin-top: 0; color: inherit; font-size: inherit; line-height: inherit; }
+.stock-row-identity .zone-chip.is-oversold { color: var(--positive); }
+.stock-row-identity .zone-chip.is-neutral { color: var(--neutral); }
+.stock-row-identity .zone-chip.is-overbought { color: var(--negative); }
+.stock-row-identity .zone-chip.is-pending { color: var(--subtle); }
+.stock-row-signal small { white-space: nowrap; }
+
+@media (min-width: 761px) and (max-width: 1040px) {
+  .catalog-tools { grid-template-columns: auto minmax(180px, 1fr) auto; }
 }

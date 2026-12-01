@@ -71,6 +71,30 @@ function formatChange(price) {
   return `${sign}${price.change.toFixed(digits)} (${sign}${price.changePct.toFixed(2)}%)`;
 }
 
+function changeClassName(price) {
+  const change = Number(price?.change);
+  if (!Number.isFinite(change) || change === 0) return "";
+  return change > 0 ? "is-positive" : "is-negative";
+}
+
+const ZONE_CLASSES = { "売られすぎ": "is-oversold", "中立": "is-neutral", "買われすぎ": "is-overbought" };
+
+function zoneChip(signal) {
+  const chip = document.createElement("span");
+  chip.className = `zone-chip ${ZONE_CLASSES[signal.zone] || "is-pending"}`;
+  chip.textContent = signal.zone;
+  return chip;
+}
+
+function staleBadge(price) {
+  if (price?.status !== "stale") return null;
+  const badge = document.createElement("span");
+  badge.className = "stale-badge";
+  badge.textContent = "前回値";
+  badge.title = "最新株価の取得に失敗したため、前回の正常値を表示しています";
+  return badge;
+}
+
 function formatDate(value) {
   if (!value) return "株価未取得";
   const date = new Date(value);
@@ -203,7 +227,7 @@ function createCard(stock) {
   sector.className = "sector";
   sector.textContent = stock.sector;
 
-  const changeClass = Number(price?.change) > 0 ? " is-positive" : Number(price?.change) < 0 ? " is-negative" : "";
+  const changeClass = changeClassName(price) ? ` ${changeClassName(price)}` : "";
   const pricePanel = document.createElement("div");
   pricePanel.className = "price-panel";
   pricePanel.innerHTML = `
@@ -213,7 +237,7 @@ function createCard(stock) {
   const signalBlock = document.createElement("div");
   signalBlock.className = "signal-block";
   signalBlock.innerHTML = `
-    <div class="signal-heading"><span>3レポート総合判定</span><strong>${signal.zone}</strong></div>
+    <div class="signal-heading"><span>3レポート総合判定</span><strong class="zone-chip ${ZONE_CLASSES[signal.zone] || "is-pending"}">${signal.zone}</strong></div>
     <div class="signal-track" aria-label="3レポート総合判定 ${signal.zone}"><span class="signal-marker${signal.pending ? " is-pending" : ""}" style="left:${signal.position}%"></span></div>
     <div class="signal-scale"><span>売られすぎ</span><span>中立</span><span>買われすぎ</span></div>
     <p class="signal-zone" data-signal-note="${stock.id}">${signalNoteText(signal)}</p>`;
@@ -278,8 +302,10 @@ function createCompactRow(stock) {
 
   const judgment = document.createElement("small");
   judgment.className = "compact-judgment";
-  judgment.textContent = `総合判定：${signal.zone}`;
+  judgment.append("総合判定 ", zoneChip(signal));
   identity.append(judgment);
+  const stale = staleBadge(price);
+  if (stale) priceCell.append(stale);
   summary.append(identity, priceCell, toggle);
 
   const details = document.createElement("div");
@@ -301,11 +327,11 @@ function createCompactRow(stock) {
   detailGrid.innerHTML = `
     <div>
       <small>前日比</small>
-      <strong>${formatChange(price)}</strong>
+      <strong class="change-value ${changeClassName(price)}">${formatChange(price)}</strong>
     </div>
     <div>
       <small>3レポート総合判定</small>
-      <strong>${signal.zone}</strong>
+      <strong><span class="zone-chip ${ZONE_CLASSES[signal.zone] || "is-pending"}">${signal.zone}</span></strong>
     </div>`;
 
   const signalNote = document.createElement("p");
@@ -324,6 +350,11 @@ function createCompactRow(stock) {
   details.append(tags, detailGrid, signalNote, actions);
   row.append(summary, details);
 
+  // The whole summary row is a tap target; the button keeps keyboard and screen-reader semantics.
+  summary.addEventListener("click", (event) => {
+    if (event.target.closest(".stock-row-toggle")) return;
+    toggle.click();
+  });
   toggle.addEventListener("click", () => {
     const nextExpanded = !row.classList.contains("is-expanded");
     closeOtherCompactRows(row);
@@ -340,6 +371,17 @@ function createCompactRow(stock) {
 function createList(stocks, compact = false) {
   const list = document.createElement("div");
   list.className = "stock-list";
+  if (!compact) {
+    const header = document.createElement("div");
+    header.className = "stock-row stock-row-header";
+    header.setAttribute("aria-hidden", "true");
+    for (const label of ["銘柄", "市場", "現在株価・前日比", "3レポート総合判定", "レポート"]) {
+      const cell = document.createElement("span");
+      cell.textContent = label;
+      header.append(cell);
+    }
+    list.append(header);
+  }
   stocks.forEach((stock) => {
     if (compact) {
       list.append(createCompactRow(stock));
@@ -366,14 +408,19 @@ function createList(stocks, compact = false) {
     priceCell.className = "stock-row-price";
     const priceStrong = document.createElement("strong");
     priceStrong.textContent = formatPrice(Number(price?.price), stock.currency);
+    const priceChange = document.createElement("span");
+    priceChange.className = `change-value ${changeClassName(price)}`;
+    priceChange.textContent = formatChange(price);
     const priceSmall = document.createElement("small");
-    priceSmall.textContent = `${formatChange(price)} ／ ${quoteStatusText(price)}`;
-    priceCell.append(priceStrong, priceSmall);
+    priceSmall.textContent = formatDate(price?.marketTime);
+    const stale = staleBadge(price);
+    if (stale) priceSmall.append(" ", stale);
+    priceCell.append(priceStrong, priceChange, priceSmall);
 
     const signalCell = document.createElement("div");
     signalCell.className = "stock-row-signal";
     const signalStrong = document.createElement("strong");
-    signalStrong.textContent = signal.zone;
+    signalStrong.append(zoneChip(signal));
     const signalSmall = document.createElement("small");
     signalSmall.textContent = signal.asOf ? `分析基準日：${signal.asOf}` : "判定保留";
     signalCell.append(signalStrong, signalSmall);
@@ -435,13 +482,28 @@ function render() {
   const stocks = visibleStocks();
   const compact = compactMediaQuery.matches;
   elements.results.replaceChildren();
-  elements.resultStatus.textContent = `${stocks.length}件を表示`;
+  const marketLabel = { JP: "日本株", US: "米国株" }[state.market];
+  const query = state.query.trim();
+  const context = [marketLabel, query && `「${query}」`].filter(Boolean).join(" ・ ");
+  elements.resultStatus.textContent = `${context ? `${context}：` : ""}${stocks.length}件 / 全${state.stocks.length}件を表示`;
   elements.results.className = state.view === "card" ? "stock-grid" : "";
 
   if (!stocks.length) {
-    const empty = document.createElement("p");
+    const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "条件に一致する銘柄がありません。";
+    const message = document.createElement("p");
+    message.textContent = "条件に一致する銘柄がありません。";
+    const reset = document.createElement("button");
+    reset.type = "button";
+    reset.className = "reset-button";
+    reset.textContent = "検索と絞り込みをクリア";
+    reset.addEventListener("click", () => {
+      state.query = "";
+      state.market = "all";
+      render();
+      elements.search.focus();
+    });
+    empty.append(message, reset);
     elements.results.append(empty);
     return;
   }
@@ -503,6 +565,20 @@ async function init() {
     showLoadError(error);
   }
 }
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.target.closest("input, select, textarea, [contenteditable]")) return;
+  event.preventDefault();
+  elements.search.focus();
+});
+
+elements.search.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && state.query) {
+    state.query = "";
+    render();
+  }
+});
 
 elements.search.addEventListener("input", (event) => {
   state.query = event.target.value;
