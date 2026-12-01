@@ -217,14 +217,14 @@
     },
     "ast-spacemobile-asts": {
       "symbol": "ASTS",
-      "price": 26.85,
-      "previousClose": 26.01,
-      "change": 0.84,
-      "changePct": 3.2295,
+      "price": 28.59,
+      "previousClose": 26.85,
+      "change": 1.74,
+      "changePct": 6.4804,
       "currency": "USD",
-      "marketTime": "2026-11-27T18:00:00+00:00",
-      "updatedAt": "2026-12-01T04:00:00+00:00",
-      "status": "stale"
+      "marketTime": "2026-11-30T21:00:01+00:00",
+      "updatedAt": "2026-12-01T04:05:00+00:00",
+      "status": "ok"
     }
   }
 }

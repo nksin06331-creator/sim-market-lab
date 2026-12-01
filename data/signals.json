@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "method": "three-report-weighted-synthesis-v1",
-  "updatedAt": "2026-12-01T03:50:58.347355+00:00",
+  "updatedAt": "2026-12-01T04:03:56.986245+00:00",
   "signals": {
     "kioxia-285a": {
       "position": 42.0,
@@ -232,11 +232,11 @@
       "summary": "最新の確定目論見書とIPO完了を反映。連結EV/Sales、独立DCF、希薄化・計算資源契約・公益目的構造を点検した条件付き評価。"
     },
     "ast-spacemobile-asts": {
-      "position": 65.0,
+      "position": 67.3,
       "zone": "中立",
       "asOf": "2026-12-01",
       "components": {
-        "valuation": 63.3,
+        "valuation": 67.2,
         "catalysts": 60,
         "businessRisk": 80
       },

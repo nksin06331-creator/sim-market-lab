@@ -47,14 +47,14 @@ def make_report(c):
         b['claims'].append(dict(id=id, statement=text, classification=kind, as_of=DATE, source_ids=list(refs),
                                 calculation_id=formula, confidence='HIGH' if kind == 'CONFIRMED' else 'LOW'))
     claim('BLACKLIFT', '11月に自社ロケットBlacklift（20トン級・再使用型、Firefly AerospaceのMirandaエンジン使用）の開発を発表。'
-          'エンジンのライセンス・供給契約は現金と株式で総額約13億ドル。初飛行目標は2028年で、2027年に数億ドルの追加設備投資を見込む。', refs=('S4', 'S2'))
+          'ライセンス対価は現金4億ドルと株式約10〜14百万株、ほかサービス料2.5億・エンジン代2.5億。初飛行目標は2028年。', refs=('S4', 'S2'))
     claim('JAPAN_JV', '楽天と合弁会社Rakuten ASTを設立し、総務省の事業で最大1,480億円（約10億ドル）の補助を受ける予定。'
           '補助金は合弁会社向けで、AST本体の現金ではない。', refs=('S6',))
     b['guide']['section_claim_ids']['sec3'] += ['BLACKLIFT']
     b['guide']['section_claim_ids']['sec4'] += ['JAPAN_JV']
     b['validation_summary']['messages'] = [
         '将来の売上・利益率・倍率・確率・資金調達・株式数は当方仮定で、会社予想や市場予想ではない。',
-        '数値は公開されたSEC資料・会社発表をもとに整理。その他借入1億ドルと潜在株1,500万株は概算で、証券別の独立検証は未実施。',
+        '数値はSECの10-Q・8-K原文で確認。2024計画の株式報酬付与分（約5百万株と仮定）とFirefly発行株（12百万株と仮定）は概算。',
         '独立DCF・同業倍率・市場コンセンサス・短期イベント統計は未取得。',
         c['liquidity']]
     b['validation_summary']['warn_count'] = len(b['validation_summary']['messages'])
@@ -79,7 +79,7 @@ def enrich_factory(c, b):
                    for k, v in mapping.items()}
         if filename == 'company.html':
             mapping['HERO_STATS'] = ''.join([
-                stat(shared.usd(c['price']), '評価基準株価', '2026/11/27終値 [S5]'),
+                stat(shared.usd(c['price']), '評価基準株価', '2026/11/30終値 [S5]'),
                 stat('$42.3M', '2026年3Q売上', '7〜9月／米国GAAP [S2]'),
                 stat('−$168.7M', '2026年3Q営業損益', '売上−営業費用2.110億 [S2]'),
                 stat(f'${c["cash"] / 1e9:.2f}B', '現金・同等物', '9月末／制限現金を除く [S1]')])
@@ -134,7 +134,7 @@ def main():
     (ROOT / 'data/stocks.json').write_text(json.dumps(stocks, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (ROOT / 'data/signals.json').write_text(json.dumps(signals, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (ROOT / 'docs/reports' / f'{c["id"]}.md').write_text(
-        '# ASTスペースモバイル（ASTS）レポート作成記録\n\n分析基準日 ' + DATE + '。最新決算は2026年3Q（11月9日発表）。基準株価は2026-11-27終値。\n\n'
+        '# ASTスペースモバイル（ASTS）レポート作成記録\n\n分析基準日 ' + DATE + '。最新決算は2026年3Q（11月9日発表）。基準株価は2026-11-30終値。\n\n'
         + '\n\n'.join(x['id'] + ' ' + x['title'] + '\n' + x['url'] for x in b['sources'])
         + '\n\n再生成: `python scripts/generate_ast_spacemobile_reports.py --materials <report-generation-materials>`\n\n'
         '前提は `data/report-inputs/ast-spacemobile-20261201.json`。Up-C構造のためClass A＋AST LLCユニット（Class B・C相当）を経済株式とし、'
