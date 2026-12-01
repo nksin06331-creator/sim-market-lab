@@ -1,0 +1,1421 @@
+{
+  "meta": {
+    "framework_version": "6.2",
+    "schema_version": "1.2",
+    "company_name": "AST SpaceMobile, Inc.",
+    "ticker": "ASTS",
+    "exchange": "Nasdaq",
+    "currency": "USD",
+    "fiscal_year_end": "12-31",
+    "valuation_date": "2026-12-01",
+    "source_cutoff": "2026-12-01T04:05:00+00:00",
+    "generated_at": "2026-12-01T04:05:00+00:00",
+    "price": 28.59,
+    "price_as_of": "2026-11-30T21:00:01+00:00",
+    "benchmark": null
+  },
+  "capital_structure": {
+    "basic_shares": 390109649,
+    "diluted_shares": 401639855,
+    "market_cap": 11482883454.45,
+    "cash": 2798900000.0,
+    "liquid_securities": 0,
+    "restricted_cash": 0,
+    "minimum_operating_cash": 300000000.0,
+    "debt": 3737455000.0,
+    "preferred_stock": 0,
+    "minority_interest": 0,
+    "other_non_equity_claims": 0,
+    "ttm_operating_cash_flow": null,
+    "ttm_capex": null,
+    "runway_months": null,
+    "source_ids": [
+      "S1",
+      "S2"
+    ],
+    "dilution_notes": [
+      "経済的な発行済株式はClass A＋AST LLCユニット（Class B・C相当）＝390,109,649株（11月5日）。9月末のストックオプション5.69百万株（AST LLC計画3.98百万・2020計画1.71百万）とRSU0.70百万株に、2024計画の付与分を約5百万株と仮定して潜在株約11.4百万株、4.25%2032年債（残高351万ドル、転換価格約26.99ドル）の約13万株を加え、評価株式401.64百万株とする概算。転換社債元本は2034年1.625%債11.5億（転換価格約79.57ドル）、2036年2.25%債10.75億（約116.30ドル）、2036年2.00%債11.5億（約96.30ドル）、2032年2.375%債3.25億（約72.07ドル）、4.25%債0.035億の合計約37.035億ドル。基準株価は4.25%債以外の転換価格を大きく下回るため、それらは株式でなく負債として扱う。転換価格を上回る4.25%債は株式側に含めて負債から外し、Trinity設備ローン0.375億を加えて負債合計37.37億ドル。Firefly契約で発行予定の株式（約10〜14百万株、中央12百万株）と株式報酬約10百万株、当方仮定の増資株を加え、将来株式は悲観4.986／標準4.666／楽観4.526億株。[S1,S3]",
+      "将来の自由現金＝9月末現金27.989億−2027年末までの営業赤字・設備投資・Firefly支払の純額（悲観40／標準35／楽観32億ドル）＋新規借入（5／6／6億）＋増資（悲観15億を約20ドルで約7,500万株、標準13億を約30ドルで約4,300万株、楽観13億を約45ドルで約2,900万株）。増資の価格と時期は当方仮定で、実施済み取引ではない。日本の約10億ドル補助金は楽天との合弁会社「Rakuten AST」向けで、AST本体の現金には加えない。",
+      "自由現金は制限現金を含まないためrestricted_cash=0として再控除しない。実際の別建て制限現金は0.43十億ドル。",
+      "Ligadoへの支払済み5.2億ドル（4.2億＋1億、うち1億は破産裁判所の命令でエスクロー中）を、10-Qの「Ligadoへの資本前払」として帳簿値で固定。Lバンド周波数の権利そのものの市場価値や、楽天との合弁会社持分の価値は別途加算しない。承認不成立の場合は返金権の回収可能性で再評価する。[S1,S9]"
+    ]
+  },
+  "claims": [
+    {
+      "id": "IDENTITY",
+      "statement": "米国テキサス州ミッドランドに本社・製造拠点を置く衛星通信会社。NasdaqのClass A普通株ASTS。Up-C構造で、Class B・C（議決権株）に対応するAST LLCユニットはClass Aへ交換可能。11月5日時点でClass A 300,731,460株、Class B 11,215,111株、Class C 78,163,078株。[S1]",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S9"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "BUSINESS",
+      "statement": "普通のスマートフォンへ宇宙から直接ブロードバンドを届ける大型衛星BlueBirdを自社で製造・運用する。収益は主に通信会社（MNO）との収益分配、政府向け契約、ゲートウェイ等の機器販売。AT&T、Verizon、Vodafone、stcと正式契約を結び、ほか約50社と予備的合意がある。[S1,S9]",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S9"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "FINANCIAL",
+      "statement": "2026年7〜9月の売上4,230万ドル（製品販売2,060万、政府向けサービス2,180万）、営業費用2.110億（減価償却・株式報酬7,740万を含む）、普通株主帰属純損失1.324億（1株0.44ドル）。1〜9月の売上は8,860万ドル。売上の多くはゲートウェイ納入と米政府マイルストーンで、商用通信収入はまだ小さい。[S1,S2]",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "RISK",
+      "statement": "BlueBirdの打上げ遅延・失敗（4月のNew Glenn打上げでBlueBird 7を喪失、保険金3,240万ドルを受領）、量産と大型アンテナ展開の技術リスク、周波数（Ligado経由のLバンド等）の規制承認とLigado破産手続き、MNOの課金・採用ペース、SpaceX等の競合、大規模な設備投資と増資・転換社債・Firefly株式による希薄化、自社ロケット開発の実行リスク、11月以降の証券集団訴訟の提起が主要リスク。会社自身が追加資金の必要性に言及している。[S1,S2,S8]",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S8"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "GUIDANCE",
+      "statement": "会社は2026年通期売上1.5〜2.0億ドルの見通しを維持。2026年末までに米国等で断続的サービスを開始し、2027年半ばに約45基、2028年までに約100基のBlueBird配備を目標とする。2026年4Q設備投資は約4〜5億ドルの見通し。いずれも会社の目標で達成保証ではない。[S2]",
+      "classification": "COMPANY_GUIDANCE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "CAPITAL",
+      "statement": "経済的な発行済株式はClass A＋AST LLCユニット（Class B・C相当）＝390,109,649株（11月5日）。9月末のストックオプション5.69百万株（AST LLC計画3.98百万・2020計画1.71百万）とRSU0.70百万株に、2024計画の付与分を約5百万株と仮定して潜在株約11.4百万株、4.25%2032年債（残高351万ドル、転換価格約26.99ドル）の約13万株を加え、評価株式401.64百万株とする概算。転換社債元本は2034年1.625%債11.5億（転換価格約79.57ドル）、2036年2.25%債10.75億（約116.30ドル）、2036年2.00%債11.5億（約96.30ドル）、2032年2.375%債3.25億（約72.07ドル）、4.25%債0.035億の合計約37.035億ドル。基準株価は4.25%債以外の転換価格を大きく下回るため、それらは株式でなく負債として扱う。転換価格を上回る4.25%債は株式側に含めて負債から外し、Trinity設備ローン0.375億を加えて負債合計37.37億ドル。Firefly契約で発行予定の株式（約10〜14百万株、中央12百万株）と株式報酬約10百万株、当方仮定の増資株を加え、将来株式は悲観4.986／標準4.666／楽観4.526億株。[S1,S3]",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "calculation_id": "latest point shares plus disclosed/proxy dilution; securities-by-security TSM unverified",
+      "confidence": "LOW"
+    },
+    {
+      "id": "LIQUIDITY",
+      "statement": "9月末の現金・同等物は27.989億ドル、別に制限現金4.346億（うち4.284億はUBSブリッジ借入4.2億の担保）。制限現金とUBS借入は相殺扱いで両方を除外。1〜9月の営業CFは−3.145億、設備投資は−11.542億で、合計約14.7億ドルを9か月で使った。会社は4Qの設備投資を4〜5億ドルと見込み、Firefly契約では現金4億＋サービス・エンジン代5億を支払う予定。2027年の衛星量産・打上げを含めると追加調達が前提になる。これは資金枯渇日の予測ではない。[S1,S2]",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "cash+securities-minimum operating cash; disclosed cash-flow period; no assumed unused-facility cash",
+      "confidence": "LOW"
+    },
+    {
+      "id": "ASSETS",
+      "statement": "Ligadoへの支払済み5.2億ドル（4.2億＋1億、うち1億は破産裁判所の命令でエスクロー中）を、10-Qの「Ligadoへの資本前払」として帳簿値で固定。Lバンド周波数の権利そのものの市場価値や、楽天との合弁会社持分の価値は別途加算しない。承認不成立の場合は返金権の回収可能性で再評価する。[S1,S9]",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S9"
+      ],
+      "calculation_id": "disclosed digital assets plus cost and accumulated fair-value gain of the equity investment",
+      "confidence": "LOW"
+    },
+    {
+      "id": "COMPETITION",
+      "statement": "衛星から携帯へ直接つなぐ分野ではSpaceX（Starlink Direct to Cell、T-Mobile等と提携）、Lynk Global、Apple系のGlobalstar、Iridium等が比較対象。AST SpaceMobileは大型アンテナで既存スマホへの広帯域を狙う点が違うが、衛星数と打上げ能力ではSpaceXが大きく先行している。独立した市場シェアと同業倍率は未取得。[S1,S9]",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S9"
+      ],
+      "calculation_id": "qualitative comparison by customer function; market share and multiples unverified",
+      "confidence": "LOW"
+    },
+    {
+      "id": "MODEL",
+      "statement": "対象は2027年末。2027年通期の事業別売上×EV/Salesを合計し、2027年末の自由現金、Ligado向け支払済み5.2億ドル（承認不成立時の返金権を含む資産として帳簿値で計上）を加え、最低運転現金3億と転換社債等の負債を控除して将来株式で割る。2027年は商用サービスの立ち上げ年で売上が小さいため、売上倍率は2028年以降の成長を前提にした高い水準になる。商用D2Dの営業利益率は悲観-100%／標準-20%／楽観30%と対で読む。売上・倍率・資金・株式数はすべて当方仮定。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "sum(segment_sales*segment_EV_sales)+future_cash+other_assets-minimum_cash-future_debt-minority, divided by future shares",
+      "confidence": "LOW"
+    },
+    {
+      "id": "FUNDING",
+      "statement": "将来の自由現金＝9月末現金27.989億−2027年末までの営業赤字・設備投資・Firefly支払の純額（悲観40／標準35／楽観32億ドル）＋新規借入（5／6／6億）＋増資（悲観15億を約20ドルで約7,500万株、標準13億を約30ドルで約4,300万株、楽観13億を約45ドルで約2,900万株）。増資の価格と時期は当方仮定で、実施済み取引ではない。日本の約10億ドル補助金は楽天との合弁会社「Rakuten AST」向けで、AST本体の現金には加えない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S6"
+      ],
+      "calculation_id": "future_cash=current_cash+current_securities+OCF-capex+future_debt-current_debt",
+      "confidence": "LOW"
+    },
+    {
+      "id": "PROB",
+      "statement": "悲観35%・標準45%・楽観20%。商用化前で打上げ・資金の不確実性が大きいため下側を厚く置く粗い主観配分で、統計的成功率ではない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "subjective 0.35+0.45+0.20=1",
+      "confidence": "LOW"
+    },
+    {
+      "id": "QUOTE",
+      "statement": "基準株価$28.59、時刻2026-11-30T21:00:01+00:00。米国取引時間中の時点値で終値とは限らない。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S5"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "MODEL_BEAR",
+      "statement": "2027年末の悲観：商用D2D通信（MNO収益分配）：売上0.20十億ドル×30倍、営業利益率-100% ／ 政府・ゲートウェイ等：売上0.15十億ドル×8倍、営業利益率-20%。自由現金・短期証券0.80十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.24十億ドル、非支配等0.00十億ドル、将来株式0.4986十億株。現在から対象時点までの営業CF−設備投資等の純額を-2.50十億ドルとする現金ブリッジ。新規借入増減0.50十億ドルは現金にも反映する。将来の自由現金＝9月末現金27.989億−2027年末までの営業赤字・設備投資・Firefly支払の純額（悲観40／標準35／楽観32億ドル）＋新規借入（5／6／6億）＋増資（悲観15億を約20ドルで約7,500万株、標準13億を約30ドルで約4,300万株、楽観13億を約45ドルで約2,900万株）。増資の価格と時期は当方仮定で、実施済み取引ではない。日本の約10億ドル補助金は楽天との合弁会社「Rakuten AST」向けで、AST本体の現金には加えない。事業倍率は同業観測値ではなく当方の将来成長・資本収益に対する仮定。営業利益率と合わせて解釈し、最低運転現金を非事業資産として二重に加算しない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "SOTP model; segment revenues*EV/Sales and explicit balance-sheet bridge",
+      "confidence": "LOW"
+    },
+    {
+      "id": "MODEL_BASE",
+      "statement": "2027年末の標準：商用D2D通信（MNO収益分配）：売上0.45十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。現在から対象時点までの営業CF−設備投資等の純額を-2.20十億ドルとする現金ブリッジ。新規借入増減0.60十億ドルは現金にも反映する。将来の自由現金＝9月末現金27.989億−2027年末までの営業赤字・設備投資・Firefly支払の純額（悲観40／標準35／楽観32億ドル）＋新規借入（5／6／6億）＋増資（悲観15億を約20ドルで約7,500万株、標準13億を約30ドルで約4,300万株、楽観13億を約45ドルで約2,900万株）。増資の価格と時期は当方仮定で、実施済み取引ではない。日本の約10億ドル補助金は楽天との合弁会社「Rakuten AST」向けで、AST本体の現金には加えない。事業倍率は同業観測値ではなく当方の将来成長・資本収益に対する仮定。営業利益率と合わせて解釈し、最低運転現金を非事業資産として二重に加算しない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "SOTP model; segment revenues*EV/Sales and explicit balance-sheet bridge",
+      "confidence": "LOW"
+    },
+    {
+      "id": "MODEL_BULL",
+      "statement": "2027年末の楽観：商用D2D通信（MNO収益分配）：売上0.90十億ドル×28倍、営業利益率30% ／ 政府・ゲートウェイ等：売上0.35十億ドル×10倍、営業利益率20%。自由現金・短期証券1.50十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4526十億株。現在から対象時点までの営業CF−設備投資等の純額を-1.90十億ドルとする現金ブリッジ。新規借入増減0.60十億ドルは現金にも反映する。将来の自由現金＝9月末現金27.989億−2027年末までの営業赤字・設備投資・Firefly支払の純額（悲観40／標準35／楽観32億ドル）＋新規借入（5／6／6億）＋増資（悲観15億を約20ドルで約7,500万株、標準13億を約30ドルで約4,300万株、楽観13億を約45ドルで約2,900万株）。増資の価格と時期は当方仮定で、実施済み取引ではない。日本の約10億ドル補助金は楽天との合弁会社「Rakuten AST」向けで、AST本体の現金には加えない。事業倍率は同業観測値ではなく当方の将来成長・資本収益に対する仮定。営業利益率と合わせて解釈し、最低運転現金を非事業資産として二重に加算しない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "SOTP model; segment revenues*EV/Sales and explicit balance-sheet bridge",
+      "confidence": "LOW"
+    },
+    {
+      "id": "C1",
+      "statement": "会社は2027年半ばに約45基の配備を目標とする。14〜16はSpaceX打上げ待ち、17〜19はBlue Originで2027年初の予定。12月から月6基の量産開始を見込む。打上げ枠の確保と軌道上の展開成功が商用化の前提になる。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S7",
+        "S8"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "C1_CONDITIONS",
+      "statement": "2027年半ばに約45基へ到達し、常時サービスを広い地域で始められる。商用売上6〜8億ドル側。 ／ 数か月の遅れを伴いながら配備が進む当方標準経路。商用売上4〜5億ドル。 ／ 打上げ失敗・ロケット不足・量産遅れで配備が大幅に遅れる。商用売上1.5〜2.5億ドル側。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S7"
+      ],
+      "calculation_id": "conditional segment revenue ranges; all other base-case inputs fixed",
+      "confidence": "LOW"
+    },
+    {
+      "id": "C2",
+      "statement": "2026年末までに米国等で断続的サービスを開始し、衛星数の増加に合わせて常時サービスへ移行する計画。AT&T・Verizon等の加入者がどれだけ有料で使うかが、商用売上の大きさを決める。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "C2_CONDITIONS",
+      "statement": "常時サービスが早期に広がり、MNOの課金と利用が想定を上回る。商用売上6.5〜9億ドル側。 ／ 断続から常時へ段階的に移行し、利用拡大は緩やか。商用売上3.5〜5億ドル。 ／ サービス品質・規制・課金設計の問題で収益化が遅れる。商用売上1〜2億ドル側。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "conditional segment revenue ranges; all other base-case inputs fixed",
+      "confidence": "LOW"
+    },
+    {
+      "id": "C3",
+      "statement": "現在の売上の中心は米政府向けマイルストーンとゲートウェイ機器の納入。政府用途（通信・防衛）への採用拡大は、商用通信が立ち上がるまでの売上と信用を支える。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "C3_CONDITIONS",
+      "statement": "大型の政府契約が加わり、政府・その他売上3.2〜4億ドル側。 ／ 既存契約の延長線で2.2〜2.8億ドル。 ／ 契約の遅れ・縮小で1.2〜1.7億ドル側。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "conditional segment revenue ranges; all other base-case inputs fixed",
+      "confidence": "LOW"
+    },
+    {
+      "id": "SIGNAL",
+      "statement": "現在株価評価67.2、カタリスト60、企業基盤リスク80。60/25/15%で総合67.3、中立。株価スコアは悲観→標準を0→50、標準→楽観を50→100で補間し、売上倍率・希薄化・事業化の不確実性で5点加算、0〜100へ制限。カタリスト60は、打上げ・商用化の材料が多い一方、直近の大幅下落で期待の一部が剥落したとの主観評価。企業基盤リスク80は、商用売上が小さく、大規模投資と追加調達・打上げ依存が大きいことを根拠とする主観評価。日々の株価から自動再計算しない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "piecewise price position +5; valuation*.60+catalysts*.25+businessRisk*.15",
+      "confidence": "LOW"
+    },
+    {
+      "id": "OVERALL",
+      "statement": "共通の全事業・資金条件を1群にまとめ、失敗側株主価値3.98十億ドル、成功側26.08十億ドルから逆算。中心33.9%。表示幅は中心±10ポイントを0〜100へ制限し、統計区間・成功率ではない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "(price*current_diluted_shares-bear_equity)/(bull_equity-bear_equity)*100",
+      "confidence": "LOW"
+    },
+    {
+      "id": "BLACKLIFT",
+      "statement": "11月に自社ロケットBlacklift（20トン級・再使用型、Firefly AerospaceのMirandaエンジン使用）の開発を発表。ライセンス対価は現金4億ドルと株式約10〜14百万株、ほかサービス料2.5億・エンジン代2.5億。初飛行目標は2028年。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S4",
+        "S2"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "JAPAN_JV",
+      "statement": "楽天と合弁会社Rakuten ASTを設立し、総務省の事業で最大1,480億円（約10億ドル）の補助を受ける予定。補助金は合弁会社向けで、AST本体の現金ではない。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-01",
+      "source_ids": [
+        "S6"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "2026年3Q Form 10-Q（9月期）",
+      "publisher": "AST SpaceMobile, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453759/asts-20260930.htm",
+      "published_at": "2026-11-09",
+      "accessed_at": "2026-12-01T04:05:00+00:00",
+      "source_type": "FILING",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "IDENTITY",
+        "BUSINESS",
+        "FINANCIAL",
+        "RISK",
+        "GUIDANCE",
+        "CAPITAL",
+        "LIQUIDITY",
+        "ASSETS",
+        "COMPETITION",
+        "MODEL",
+        "FUNDING",
+        "PROB",
+        "MODEL_BEAR",
+        "MODEL_BASE",
+        "MODEL_BULL",
+        "C1",
+        "C1_CONDITIONS",
+        "C2",
+        "C2_CONDITIONS",
+        "C3",
+        "C3_CONDITIONS",
+        "SIGNAL",
+        "OVERALL"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "2026年3Q決算発表・事業アップデート（8-K Exhibit 99.1）",
+      "publisher": "AST SpaceMobile, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001780312/000119312526453758/asts-ex99_1.htm",
+      "published_at": "2026-11-09",
+      "accessed_at": "2026-12-01T04:05:00+00:00",
+      "source_type": "IR",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "IDENTITY",
+        "BUSINESS",
+        "FINANCIAL",
+        "RISK",
+        "GUIDANCE",
+        "CAPITAL",
+        "LIQUIDITY",
+        "COMPETITION",
+        "MODEL",
+        "FUNDING",
+        "PROB",
+        "MODEL_BEAR",
+        "MODEL_BASE",
+        "MODEL_BULL",
+        "C1",
+        "C1_CONDITIONS",
+        "C2",
+        "C2_CONDITIONS",
+        "C3",
+        "C3_CONDITIONS",
+        "SIGNAL",
+        "OVERALL",
+        "BLACKLIFT"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "2034年満期転換社債11.5億ドルの発行完了",
+      "publisher": "AST SpaceMobile, Inc.",
+      "url": "https://www.businesswire.com/news/home/20260721294685/en/AST-SpaceMobile-Announces-Completion-of-Private-Offering-of-%241.15-Billion-of-Convertible-Senior-Notes-Due-2034",
+      "published_at": "2026-07-21",
+      "accessed_at": "2026-12-01T04:05:00+00:00",
+      "source_type": "IR",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "CAPITAL"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "自社ロケットBlacklift開発の発表",
+      "publisher": "AST SpaceMobile, Inc.",
+      "url": "https://www.nasdaq.com/press-release/ast-spacemobile-build-own-20-ton-rocket-deploy-bluebird-satellites-low-earth-orbit",
+      "published_at": "2026-11-06",
+      "accessed_at": "2026-12-01T04:05:00+00:00",
+      "source_type": "IR",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "BLACKLIFT"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "楽天との合弁会社Rakuten AST設立（楽天グループ発表）",
+      "publisher": "楽天グループ",
+      "url": "https://global.rakuten.com/corp/news/press/2026/1109_01.html",
+      "published_at": "2026-11-09",
+      "accessed_at": "2026-12-01T04:05:00+00:00",
+      "source_type": "IR",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "FUNDING",
+        "JAPAN_JV"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "BlueBird 11〜13の打上げ成功",
+      "publisher": "AST SpaceMobile, Inc.",
+      "url": "https://www.businesswire.com/news/home/20260805761351/en/AST-SpaceMobile-Announces-Successful-Orbital-Launch-of-BlueBirds-11-12-and-13",
+      "published_at": "2026-08-05",
+      "accessed_at": "2026-12-01T04:05:00+00:00",
+      "source_type": "IR",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "C1",
+        "C1_CONDITIONS"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "New Glenn打上げ後のBlueBird 7喪失（NASASpaceFlight）",
+      "publisher": "NASASpaceFlight.com",
+      "url": "https://www.nasaspaceflight.com/2026/04/ast-bluebird-7-lost-new-glenn-launch/",
+      "published_at": "2026-04-20",
+      "accessed_at": "2026-12-01T04:05:00+00:00",
+      "source_type": "NEWS",
+      "is_primary": false,
+      "supports_claim_ids": [
+        "RISK",
+        "C1"
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "2025年Form 10-K",
+      "publisher": "AST SpaceMobile, Inc.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1780312/000178031226000006/asts-20251231.htm",
+      "published_at": "2026-03-02",
+      "accessed_at": "2026-12-01T04:05:00+00:00",
+      "source_type": "FILING",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "IDENTITY",
+        "BUSINESS",
+        "ASSETS",
+        "COMPETITION"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "市場価格（日足・時点値）",
+      "publisher": "Yahoo Finance",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ASTS?range=3mo&interval=1d",
+      "published_at": null,
+      "accessed_at": "2026-12-01T04:05:00+00:00",
+      "source_type": "MARKET_DATA",
+      "is_primary": false,
+      "supports_claim_ids": [
+        "QUOTE"
+      ]
+    }
+  ],
+  "guide": {
+    "tagline": "普通のスマートフォンへ宇宙から直接ブロードバンドを届ける大型衛星BlueBirdを自社で製造・運用する。収益は主に通信会社（MNO）との収益分配、政府向け契約、ゲートウェイ等の機器販売。AT&T、Verizon、Vodafone、stcと正式契約を結び、ほか約50社と予備的合意がある。[S1,S9]",
+    "section_claim_ids": {
+      "sec1": [
+        "IDENTITY",
+        "FINANCIAL"
+      ],
+      "sec2": [
+        "BUSINESS",
+        "RISK"
+      ],
+      "sec3": [
+        "BUSINESS",
+        "C1",
+        "C2",
+        "C3",
+        "BLACKLIFT"
+      ],
+      "sec4": [
+        "CAPITAL",
+        "LIQUIDITY",
+        "JAPAN_JV"
+      ],
+      "sec5": [
+        "COMPETITION"
+      ],
+      "sec6": [
+        "CAPITAL"
+      ],
+      "sec7": [
+        "C1",
+        "C2",
+        "C3",
+        "RISK"
+      ]
+    },
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "scenario": {
+    "horizon_date": "2027-12-31",
+    "primary_method": "SOTP",
+    "method_explanation": "対象は2027年末。2027年通期の事業別売上×EV/Salesを合計し、2027年末の自由現金、Ligado向け支払済み5.2億ドル（承認不成立時の返金権を含む資産として帳簿値で計上）を加え、最低運転現金3億と転換社債等の負債を控除して将来株式で割る。2027年は商用サービスの立ち上げ年で売上が小さいため、売上倍率は2028年以降の成長を前提にした高い水準になる。商用D2Dの営業利益率は悲観-100%／標準-20%／楽観30%と対で読む。売上・倍率・資金・株式数はすべて当方仮定。",
+    "cases": [
+      {
+        "label": "BEAR",
+        "probability": 0.35,
+        "enterprise_value": 7200000000.0,
+        "equity_value": 3982545000.0,
+        "diluted_shares": 498600000.0,
+        "price": 7.987454873646209,
+        "conditions": [
+          "商用D2D通信（MNO収益分配）：売上0.20十億ドル×30倍、営業利益率-100% ／ 政府・ゲートウェイ等：売上0.15十億ドル×8倍、営業利益率-20%。自由現金・短期証券0.80十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.24十億ドル、非支配等0.00十億ドル、将来株式0.4986十億株。",
+          "現在から対象時点までの営業CF−設備投資等の純額を-2.50十億ドルとする現金ブリッジ。新規借入増減0.50十億ドルは現金にも反映する。",
+          "将来の自由現金＝9月末現金27.989億−2027年末までの営業赤字・設備投資・Firefly支払の純額（悲観40／標準35／楽観32億ドル）＋新規借入（5／6／6億）＋増資（悲観15億を約20ドルで約7,500万株、標準13億を約30ドルで約4,300万株、楽観13億を約45ドルで約2,900万株）。増資の価格と時期は当方仮定で、実施済み取引ではない。日本の約10億ドル補助金は楽天との合弁会社「Rakuten AST」向けで、AST本体の現金には加えない。",
+          "事業倍率は同業観測値ではなく当方の将来成長・資本収益に対する仮定。営業利益率と合わせて解釈し、最低運転現金を非事業資産として二重に加算しない。"
+        ],
+        "assumption_claim_ids": [
+          "MODEL",
+          "CAPITAL",
+          "FUNDING",
+          "ASSETS",
+          "PROB"
+        ]
+      },
+      {
+        "label": "BASE",
+        "probability": 0.45,
+        "enterprise_value": 11900000000.0,
+        "equity_value": 8982545000.0,
+        "diluted_shares": 466600000.0,
+        "price": 19.251060865837978,
+        "conditions": [
+          "商用D2D通信（MNO収益分配）：売上0.45十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。",
+          "現在から対象時点までの営業CF−設備投資等の純額を-2.20十億ドルとする現金ブリッジ。新規借入増減0.60十億ドルは現金にも反映する。",
+          "将来の自由現金＝9月末現金27.989億−2027年末までの営業赤字・設備投資・Firefly支払の純額（悲観40／標準35／楽観32億ドル）＋新規借入（5／6／6億）＋増資（悲観15億を約20ドルで約7,500万株、標準13億を約30ドルで約4,300万株、楽観13億を約45ドルで約2,900万株）。増資の価格と時期は当方仮定で、実施済み取引ではない。日本の約10億ドル補助金は楽天との合弁会社「Rakuten AST」向けで、AST本体の現金には加えない。",
+          "事業倍率は同業観測値ではなく当方の将来成長・資本収益に対する仮定。営業利益率と合わせて解釈し、最低運転現金を非事業資産として二重に加算しない。"
+        ],
+        "assumption_claim_ids": [
+          "MODEL",
+          "CAPITAL",
+          "FUNDING",
+          "ASSETS",
+          "PROB"
+        ]
+      },
+      {
+        "label": "BULL",
+        "probability": 0.2,
+        "enterprise_value": 28700000000.0,
+        "equity_value": 26082545000.0,
+        "diluted_shares": 452600000.0,
+        "price": 57.62824790101635,
+        "conditions": [
+          "商用D2D通信（MNO収益分配）：売上0.90十億ドル×28倍、営業利益率30% ／ 政府・ゲートウェイ等：売上0.35十億ドル×10倍、営業利益率20%。自由現金・短期証券1.50十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4526十億株。",
+          "現在から対象時点までの営業CF−設備投資等の純額を-1.90十億ドルとする現金ブリッジ。新規借入増減0.60十億ドルは現金にも反映する。",
+          "将来の自由現金＝9月末現金27.989億−2027年末までの営業赤字・設備投資・Firefly支払の純額（悲観40／標準35／楽観32億ドル）＋新規借入（5／6／6億）＋増資（悲観15億を約20ドルで約7,500万株、標準13億を約30ドルで約4,300万株、楽観13億を約45ドルで約2,900万株）。増資の価格と時期は当方仮定で、実施済み取引ではない。日本の約10億ドル補助金は楽天との合弁会社「Rakuten AST」向けで、AST本体の現金には加えない。",
+          "事業倍率は同業観測値ではなく当方の将来成長・資本収益に対する仮定。営業利益率と合わせて解釈し、最低運転現金を非事業資産として二重に加算しない。"
+        ],
+        "assumption_claim_ids": [
+          "MODEL",
+          "CAPITAL",
+          "FUNDING",
+          "ASSETS",
+          "PROB"
+        ]
+      }
+    ],
+    "computed": {
+      "expected_price": 22.984236175606537,
+      "expected_delta_pct": -19.607428556815186,
+      "raw_band_position_pct": 41.50325542743503,
+      "display_band_position_pct": 41.50325542743503,
+      "endpoint_rr": 1.4094495472732647,
+      "market_score": 42,
+      "own_score": 30,
+      "supplemental_score": 5
+    },
+    "risk_class": "HIGH",
+    "risk_reasons": [
+      "BlueBirdの打上げ遅延・失敗（4月のNew Glenn打上げでBlueBird 7を喪失、保険金3,240万ドルを受領）、量産と大型アンテナ展開の技術リスク、周波数（Ligado経由のLバンド等）の規制承認とLigado破産手続き、MNOの課金・採用ペース、SpaceX等の競合、大規模な設備投資と増資・転換社債・Firefly株式による希薄化、自社ロケット開発の実行リスク、11月以降の証券集団訴訟の提起が主要リスク。会社自身が追加資金の必要性に言及している。[S1,S2,S8]",
+      "大きな将来成長・高い売上倍率と未確定の事業化・資金条件に依存する。"
+    ],
+    "major_catalyst_id": "C1",
+    "sensitivity": [
+      {
+        "variable": "全セグメント売上倍率（標準の比率）",
+        "low": 0.8,
+        "base": 1,
+        "high": 1.2,
+        "result_prices": [
+          14.150332190312902,
+          19.251060865837978,
+          24.35178954136305
+        ]
+      },
+      {
+        "variable": "全セグメント売上（標準の比率）",
+        "low": 0.8,
+        "base": 1,
+        "high": 1.2,
+        "result_prices": [
+          14.150332190312902,
+          19.251060865837978,
+          24.35178954136305
+        ]
+      }
+    ],
+    "distribution_method": "THREE_POINT",
+    "monte_carlo": null
+  },
+  "catalyst_report": {
+    "status": "CATALYST_RICH",
+    "next_catalyst_id": "C1",
+    "catalysts": [
+      {
+        "id": "C1",
+        "title": "BlueBird打上げペースと約45基体制",
+        "category": "PRODUCT",
+        "status": "ONGOING",
+        "importance": 5,
+        "date": {
+          "display_text": "進行中／各決算・公式開示で確認。確定日は未確認",
+          "start_date": null,
+          "end_date": null,
+          "precision": "TBD",
+          "basis": "CONFIRMED",
+          "confidence": "LOW",
+          "timezone": null,
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        "plain_language": "会社は2027年半ばに約45基の配備を目標とする。14〜16はSpaceX打上げ待ち、17〜19はBlue Originで2027年初の予定。12月から月6基の量産開始を見込む。打上げ枠の確保と軌道上の展開成功が商用化の前提になる。",
+        "mechanism": [
+          "事業KPI・費用の変化",
+          "対象事業売上・利益率への接続",
+          "共通SOTPによる条件付き株主価値"
+        ],
+        "outcomes": [
+          {
+            "label": "SUCCESS",
+            "conditions": [
+              "2027年半ばに約45基へ到達し、常時サービスを広い地域で始められる。商用売上6〜8億ドル側。"
+            ],
+            "direction": "MIXED",
+            "quantifiable": true,
+            "price_range": [
+              26.32349978568367,
+              35.753418345477925
+            ],
+            "price_change_pct_range": [
+              -7.9275978115296635,
+              25.055678018460736
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：商用D2D通信（MNO収益分配）：売上0.60十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。 上限：商用D2D通信（MNO収益分配）：売上0.80十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          },
+          {
+            "label": "INLINE",
+            "conditions": [
+              "数か月の遅れを伴いながら配備が進む当方標準経路。商用売上4〜5億ドル。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              16.893581225889413,
+              21.60854050578654
+            ],
+            "price_change_pct_range": [
+              -40.91087364152006,
+              -24.419235726524867
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：商用D2D通信（MNO収益分配）：売上0.40十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。 上限：商用D2D通信（MNO収益分配）：売上0.50十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          },
+          {
+            "label": "FAILURE",
+            "conditions": [
+              "打上げ失敗・ロケット不足・量産遅れで配備が大幅に遅れる。商用売上1.5〜2.5億ドル側。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              5.106183026146592,
+              9.82114230604372
+            ],
+            "price_change_pct_range": [
+              -82.13996842900806,
+              -65.64833051401287
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：商用D2D通信（MNO収益分配）：売上0.15十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。 上限：商用D2D通信（MNO収益分配）：売上0.25十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          }
+        ],
+        "priced_in": {
+          "quantifiable": false,
+          "method": "QUALITATIVE",
+          "percent_range": null,
+          "raw_implied_pct": null,
+          "event_excluded_equity_value": null,
+          "full_success_incremental_equity_value": null,
+          "confidence": "LOW",
+          "evidence_for": [
+            "2026年7〜9月の売上4,230万ドル（製品販売2,060万、政府向けサービス2,180万）、営業費用2.110億（減価償却・株式報酬7,740万を含む）、普通株主帰属純損失1.324億（1株0.44ドル）。1〜9月の売上は8,860万ドル。売上の多くはゲートウェイ納入と米政府マイルストーンで、商用通信収入はまだ小さい。[S1,S2]"
+          ],
+          "evidence_against": [
+            "BlueBirdの打上げ遅延・失敗（4月のNew Glenn打上げでBlueBird 7を喪失、保険金3,240万ドルを受領）、量産と大型アンテナ展開の技術リスク、周波数（Ligado経由のLバンド等）の規制承認とLigado破産手続き、MNOの課金・採用ペース、SpaceX等の競合、大規模な設備投資と増資・転換社債・Firefly株式による希薄化、自社ロケット開発の実行リスク、11月以降の証券集団訴訟の提起が主要リスク。会社自身が追加資金の必要性に言及している。[S1,S2,S8]"
+          ],
+          "caveats": [
+            "複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。"
+          ],
+          "non_quantified_explanation": {
+            "reason": "複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。",
+            "missing_information": [
+              "材料別の増分営業CFと設備費",
+              "重複を除いた顧客・売上と独立価値"
+            ],
+            "next_checks": [
+              "事業別収益と設備・資金開示",
+              "公式な顧客・運行・開発実績"
+            ],
+            "recalculation_method": "材料を除いたセグメント価値と追加時の価値を同じ倍率・株式・資金条件で再評価できた段階で、基準時価総額との差から個別期待を逆算する。"
+          }
+        },
+        "dependencies": [],
+        "dependency_group_id": "G1",
+        "leading_indicators": [
+          "打上げ実施数",
+          "軌道上で展開完了した衛星数",
+          "月産数",
+          "打上げ枠の確定"
+        ],
+        "sell_the_news_risk": "既存期待が高い場合は事業が進んでも価格を支えない。基準価格との差は短期反応の予測ではなく、当方の条件付き価値との比較。",
+        "financing_risk": "9月末の現金・同等物は27.989億ドル、別に制限現金4.346億（うち4.284億はUBSブリッジ借入4.2億の担保）。制限現金とUBS借入は相殺扱いで両方を除外。1〜9月の営業CFは−3.145億、設備投資は−11.542億で、合計約14.7億ドルを9か月で使った。会社は4Qの設備投資を4〜5億ドルと見込み、Firefly契約では現金4億＋サービス・エンジン代5億を支払う予定。2027年の衛星量産・打上げを含めると追加調達が前提になる。これは資金枯渇日の予測ではない。[S1,S2] 将来の自由現金＝9月末現金27.989億−2027年末までの営業赤字・設備投資・Firefly支払の純額（悲観40／標準35／楽観32億ドル）＋新規借入（5／6／6億）＋増資（悲観15億を約20ドルで約7,500万株、標準13億を約30ドルで約4,300万株、楽観13億を約45ドルで約2,900万株）。増資の価格と時期は当方仮定で、実施済み取引ではない。日本の約10億ドル補助金は楽天との合弁会社「Rakuten AST」向けで、AST本体の現金には加えない。",
+        "update_triggers": [
+          "事業別決算・会社計画の更新",
+          "規制・安全性・開発・資本政策の重要開示"
+        ],
+        "source_ids": [
+          "S1",
+          "S2"
+        ],
+        "claim_ids": [
+          "C1",
+          "C1_CONDITIONS",
+          "MODEL",
+          "RISK",
+          "FUNDING"
+        ]
+      },
+      {
+        "id": "C2",
+        "title": "米国での商用サービス開始とMNO収益化",
+        "category": "PRODUCT",
+        "status": "ONGOING",
+        "importance": 4,
+        "date": {
+          "display_text": "進行中／各決算・公式開示で確認。確定日は未確認",
+          "start_date": null,
+          "end_date": null,
+          "precision": "TBD",
+          "basis": "CONFIRMED",
+          "confidence": "LOW",
+          "timezone": null,
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        "plain_language": "2026年末までに米国等で断続的サービスを開始し、衛星数の増加に合わせて常時サービスへ移行する計画。AT&T・Verizon等の加入者がどれだけ有料で使うかが、商用売上の大きさを決める。",
+        "mechanism": [
+          "事業KPI・費用の変化",
+          "対象事業売上・利益率への接続",
+          "共通SOTPによる条件付き株主価値"
+        ],
+        "outcomes": [
+          {
+            "label": "SUCCESS",
+            "conditions": [
+              "常時サービスが早期に広がり、MNOの課金と利用が想定を上回る。商用売上6.5〜9億ドル側。"
+            ],
+            "direction": "UP",
+            "quantifiable": true,
+            "price_range": [
+              28.680979425632234,
+              40.468377625375055
+            ],
+            "price_change_pct_range": [
+              0.31822114596793405,
+              41.547315933455955
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：商用D2D通信（MNO収益分配）：売上0.65十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。 上限：商用D2D通信（MNO収益分配）：売上0.90十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          },
+          {
+            "label": "INLINE",
+            "conditions": [
+              "断続から常時へ段階的に移行し、利用拡大は緩やか。商用売上3.5〜5億ドル。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              14.536101585940848,
+              21.60854050578654
+            ],
+            "price_change_pct_range": [
+              -49.156692599017674,
+              -24.419235726524867
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：商用D2D通信（MNO収益分配）：売上0.35十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。 上限：商用D2D通信（MNO収益分配）：売上0.50十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          },
+          {
+            "label": "FAILURE",
+            "conditions": [
+              "サービス品質・規制・課金設計の問題で収益化が遅れる。商用売上1〜2億ドル側。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              2.748703386198028,
+              7.463662666095156
+            ],
+            "price_change_pct_range": [
+              -90.38578738650567,
+              -73.89414947151047
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：商用D2D通信（MNO収益分配）：売上0.10十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。 上限：商用D2D通信（MNO収益分配）：売上0.20十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.25十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          }
+        ],
+        "priced_in": {
+          "quantifiable": false,
+          "method": "QUALITATIVE",
+          "percent_range": null,
+          "raw_implied_pct": null,
+          "event_excluded_equity_value": null,
+          "full_success_incremental_equity_value": null,
+          "confidence": "LOW",
+          "evidence_for": [
+            "2026年7〜9月の売上4,230万ドル（製品販売2,060万、政府向けサービス2,180万）、営業費用2.110億（減価償却・株式報酬7,740万を含む）、普通株主帰属純損失1.324億（1株0.44ドル）。1〜9月の売上は8,860万ドル。売上の多くはゲートウェイ納入と米政府マイルストーンで、商用通信収入はまだ小さい。[S1,S2]"
+          ],
+          "evidence_against": [
+            "BlueBirdの打上げ遅延・失敗（4月のNew Glenn打上げでBlueBird 7を喪失、保険金3,240万ドルを受領）、量産と大型アンテナ展開の技術リスク、周波数（Ligado経由のLバンド等）の規制承認とLigado破産手続き、MNOの課金・採用ペース、SpaceX等の競合、大規模な設備投資と増資・転換社債・Firefly株式による希薄化、自社ロケット開発の実行リスク、11月以降の証券集団訴訟の提起が主要リスク。会社自身が追加資金の必要性に言及している。[S1,S2,S8]"
+          ],
+          "caveats": [
+            "複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。"
+          ],
+          "non_quantified_explanation": {
+            "reason": "複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。",
+            "missing_information": [
+              "材料別の増分営業CFと設備費",
+              "重複を除いた顧客・売上と独立価値"
+            ],
+            "next_checks": [
+              "事業別収益と設備・資金開示",
+              "公式な顧客・運行・開発実績"
+            ],
+            "recalculation_method": "材料を除いたセグメント価値と追加時の価値を同じ倍率・株式・資金条件で再評価できた段階で、基準時価総額との差から個別期待を逆算する。"
+          }
+        },
+        "dependencies": [],
+        "dependency_group_id": "G1",
+        "leading_indicators": [
+          "サービス開始地域",
+          "対応端末・加入者数",
+          "MNOの料金設定",
+          "商用サービス売上"
+        ],
+        "sell_the_news_risk": "既存期待が高い場合は事業が進んでも価格を支えない。基準価格との差は短期反応の予測ではなく、当方の条件付き価値との比較。",
+        "financing_risk": "9月末の現金・同等物は27.989億ドル、別に制限現金4.346億（うち4.284億はUBSブリッジ借入4.2億の担保）。制限現金とUBS借入は相殺扱いで両方を除外。1〜9月の営業CFは−3.145億、設備投資は−11.542億で、合計約14.7億ドルを9か月で使った。会社は4Qの設備投資を4〜5億ドルと見込み、Firefly契約では現金4億＋サービス・エンジン代5億を支払う予定。2027年の衛星量産・打上げを含めると追加調達が前提になる。これは資金枯渇日の予測ではない。[S1,S2] 将来の自由現金＝9月末現金27.989億−2027年末までの営業赤字・設備投資・Firefly支払の純額（悲観40／標準35／楽観32億ドル）＋新規借入（5／6／6億）＋増資（悲観15億を約20ドルで約7,500万株、標準13億を約30ドルで約4,300万株、楽観13億を約45ドルで約2,900万株）。増資の価格と時期は当方仮定で、実施済み取引ではない。日本の約10億ドル補助金は楽天との合弁会社「Rakuten AST」向けで、AST本体の現金には加えない。",
+        "update_triggers": [
+          "事業別決算・会社計画の更新",
+          "規制・安全性・開発・資本政策の重要開示"
+        ],
+        "source_ids": [
+          "S1",
+          "S2"
+        ],
+        "claim_ids": [
+          "C2",
+          "C2_CONDITIONS",
+          "MODEL",
+          "RISK",
+          "FUNDING"
+        ]
+      },
+      {
+        "id": "C3",
+        "title": "政府向け契約とゲートウェイ納入",
+        "category": "PRODUCT",
+        "status": "ONGOING",
+        "importance": 4,
+        "date": {
+          "display_text": "進行中／各決算・公式開示で確認。確定日は未確認",
+          "start_date": null,
+          "end_date": null,
+          "precision": "TBD",
+          "basis": "CONFIRMED",
+          "confidence": "LOW",
+          "timezone": null,
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        "plain_language": "現在の売上の中心は米政府向けマイルストーンとゲートウェイ機器の納入。政府用途（通信・防衛）への採用拡大は、商用通信が立ち上がるまでの売上と信用を支える。",
+        "mechanism": [
+          "事業KPI・費用の変化",
+          "対象事業売上・利益率への接続",
+          "共通SOTPによる条件付き株主価値"
+        ],
+        "outcomes": [
+          {
+            "label": "SUCCESS",
+            "conditions": [
+              "大型の政府契約が加わり、政府・その他売上3.2〜4億ドル側。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              20.4512323189027,
+              21.822856836690956
+            ],
+            "price_change_pct_range": [
+              -28.467183214750957,
+              -23.669615821297807
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：商用D2D通信（MNO収益分配）：売上0.45十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.32十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。 上限：商用D2D通信（MNO収益分配）：売上0.45十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.40十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          },
+          {
+            "label": "INLINE",
+            "conditions": [
+              "既存契約の延長線で2.2〜2.8億ドル。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              18.73670167166738,
+              19.765420060008573
+            ],
+            "price_change_pct_range": [
+              -34.4641424565674,
+              -30.86596691147754
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：商用D2D通信（MNO収益分配）：売上0.45十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.22十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。 上限：商用D2D通信（MNO収益分配）：売上0.45十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.28十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          },
+          {
+            "label": "FAILURE",
+            "conditions": [
+              "契約の遅れ・縮小で1.2〜1.7億ドル側。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              17.022171024432062,
+              17.879436348049722
+            ],
+            "price_change_pct_range": [
+              -40.46110169838384,
+              -37.462622077475615
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：商用D2D通信（MNO収益分配）：売上0.45十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.12十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。 上限：商用D2D通信（MNO収益分配）：売上0.45十億ドル×22倍、営業利益率-20% ／ 政府・ゲートウェイ等：売上0.17十億ドル×8倍、営業利益率10%。自由現金・短期証券1.20十億ドル、その他資産0.52十億ドル、最低運転現金0.30十億ドル、負債等4.34十億ドル、非支配等0.00十億ドル、将来株式0.4666十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          }
+        ],
+        "priced_in": {
+          "quantifiable": false,
+          "method": "QUALITATIVE",
+          "percent_range": null,
+          "raw_implied_pct": null,
+          "event_excluded_equity_value": null,
+          "full_success_incremental_equity_value": null,
+          "confidence": "LOW",
+          "evidence_for": [
+            "2026年7〜9月の売上4,230万ドル（製品販売2,060万、政府向けサービス2,180万）、営業費用2.110億（減価償却・株式報酬7,740万を含む）、普通株主帰属純損失1.324億（1株0.44ドル）。1〜9月の売上は8,860万ドル。売上の多くはゲートウェイ納入と米政府マイルストーンで、商用通信収入はまだ小さい。[S1,S2]"
+          ],
+          "evidence_against": [
+            "BlueBirdの打上げ遅延・失敗（4月のNew Glenn打上げでBlueBird 7を喪失、保険金3,240万ドルを受領）、量産と大型アンテナ展開の技術リスク、周波数（Ligado経由のLバンド等）の規制承認とLigado破産手続き、MNOの課金・採用ペース、SpaceX等の競合、大規模な設備投資と増資・転換社債・Firefly株式による希薄化、自社ロケット開発の実行リスク、11月以降の証券集団訴訟の提起が主要リスク。会社自身が追加資金の必要性に言及している。[S1,S2,S8]"
+          ],
+          "caveats": [
+            "複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。"
+          ],
+          "non_quantified_explanation": {
+            "reason": "複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。",
+            "missing_information": [
+              "材料別の増分営業CFと設備費",
+              "重複を除いた顧客・売上と独立価値"
+            ],
+            "next_checks": [
+              "事業別収益と設備・資金開示",
+              "公式な顧客・運行・開発実績"
+            ],
+            "recalculation_method": "材料を除いたセグメント価値と追加時の価値を同じ倍率・株式・資金条件で再評価できた段階で、基準時価総額との差から個別期待を逆算する。"
+          }
+        },
+        "dependencies": [],
+        "dependency_group_id": "G1",
+        "leading_indicators": [
+          "政府契約の受注・マイルストーン達成",
+          "ゲートウェイ納入数",
+          "政府・その他売上"
+        ],
+        "sell_the_news_risk": "既存期待が高い場合は事業が進んでも価格を支えない。基準価格との差は短期反応の予測ではなく、当方の条件付き価値との比較。",
+        "financing_risk": "9月末の現金・同等物は27.989億ドル、別に制限現金4.346億（うち4.284億はUBSブリッジ借入4.2億の担保）。制限現金とUBS借入は相殺扱いで両方を除外。1〜9月の営業CFは−3.145億、設備投資は−11.542億で、合計約14.7億ドルを9か月で使った。会社は4Qの設備投資を4〜5億ドルと見込み、Firefly契約では現金4億＋サービス・エンジン代5億を支払う予定。2027年の衛星量産・打上げを含めると追加調達が前提になる。これは資金枯渇日の予測ではない。[S1,S2] 将来の自由現金＝9月末現金27.989億−2027年末までの営業赤字・設備投資・Firefly支払の純額（悲観40／標準35／楽観32億ドル）＋新規借入（5／6／6億）＋増資（悲観15億を約20ドルで約7,500万株、標準13億を約30ドルで約4,300万株、楽観13億を約45ドルで約2,900万株）。増資の価格と時期は当方仮定で、実施済み取引ではない。日本の約10億ドル補助金は楽天との合弁会社「Rakuten AST」向けで、AST本体の現金には加えない。",
+        "update_triggers": [
+          "事業別決算・会社計画の更新",
+          "規制・安全性・開発・資本政策の重要開示"
+        ],
+        "source_ids": [
+          "S1",
+          "S2"
+        ],
+        "claim_ids": [
+          "C3",
+          "C3_CONDITIONS",
+          "MODEL",
+          "RISK",
+          "FUNDING"
+        ]
+      }
+    ],
+    "dependency_groups": [
+      {
+        "id": "G1",
+        "name": "事業拡大・設備・資金・規制の共通SOTP",
+        "relationship_type": "SHARED_VALUE",
+        "catalyst_ids": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "aggregation_rule": "内部取引・事業売上と設備・資金を重複加算しない。全事業と資本条件の同時シナリオを1群として一度だけ評価。個別価格幅や個別割合を合算しない。",
+        "full_success_incremental_equity_value": 22100000000.0
+      }
+    ],
+    "overall_priced_in": {
+      "quantifiable": true,
+      "percent_range": [
+        23.938183051809958,
+        43.93818305180996
+      ],
+      "raw_implied_pct": 33.93818305180996,
+      "all_events_excluded_equity_value": 3982545000.0,
+      "included_group_ids": [
+        "G1"
+      ],
+      "method_note": "共通の全事業・資金条件を1群にまとめ、失敗側株主価値3.98十億ドル、成功側26.08十億ドルから逆算。中心33.9%。表示幅は中心±10ポイントを0〜100へ制限し、統計区間・成功率ではない。 現在の評価株式と各ケースの将来株式が違うため、株価帯の位置とは一致しない。",
+      "confidence": "LOW",
+      "non_quantified_explanation": null
+    },
+    "watch_items": [
+      {
+        "item": "打上げ実施数、軌道上で展開完了した衛星数、月産数、打上げ枠の確定",
+        "frequency": "各決算・公式開示時",
+        "update_trigger": "事業・資金・規制の重要変化",
+        "catalyst_ids": [
+          "C1"
+        ]
+      },
+      {
+        "item": "サービス開始地域、対応端末・加入者数、MNOの料金設定、商用サービス売上",
+        "frequency": "各決算・公式開示時",
+        "update_trigger": "事業・資金・規制の重要変化",
+        "catalyst_ids": [
+          "C2"
+        ]
+      },
+      {
+        "item": "政府契約の受注・マイルストーン達成、ゲートウェイ納入数、政府・その他売上",
+        "frequency": "各決算・公式開示時",
+        "update_trigger": "事業・資金・規制の重要変化",
+        "catalyst_ids": [
+          "C3"
+        ]
+      }
+    ]
+  },
+  "validation_summary": {
+    "status": "WARN",
+    "fail_count": 0,
+    "warn_count": 4,
+    "generated_at": "2026-12-01T04:05:00+00:00",
+    "messages": [
+      "将来の売上・利益率・倍率・確率・資金調達・株式数は当方仮定で、会社予想や市場予想ではない。",
+      "数値はSECの10-Q・8-K原文で確認。2024計画の株式報酬付与分（約5百万株と仮定）とFirefly発行株（12百万株と仮定）は概算。",
+      "独立DCF・同業倍率・市場コンセンサス・短期イベント統計は未取得。",
+      "9月末の現金・同等物は27.989億ドル、別に制限現金4.346億（うち4.284億はUBSブリッジ借入4.2億の担保）。制限現金とUBS借入は相殺扱いで両方を除外。1〜9月の営業CFは−3.145億、設備投資は−11.542億で、合計約14.7億ドルを9か月で使った。会社は4Qの設備投資を4〜5億ドルと見込み、Firefly契約では現金4億＋サービス・エンジン代5億を支払う予定。2027年の衛星量産・打上げを含めると追加調達が前提になる。これは資金枯渇日の予測ではない。[S1,S2]"
+    ]
+  }
+}
