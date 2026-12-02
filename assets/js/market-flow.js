@@ -1,0 +1,222 @@
+"use strict";
+
+// Market money-flow panel. Reads data/market-flows.json (scripts/update_market_flows.py).
+// Display only: these estimates never change report signals or stock ordering.
+(() => {
+  const FLOW_URL = "./data/market-flows.json";
+  const root = document.getElementById("market-flow");
+  if (!root) return;
+
+  const els = {
+    tabs: root.querySelector("#flow-market-tabs"),
+    verdict: root.querySelector("#flow-verdict"),
+    stats: root.querySelector("#flow-stats"),
+    chart: root.querySelector("#flow-chart"),
+    themeBar: root.querySelector("#theme-bar"),
+    themeList: root.querySelector("#theme-list"),
+    themeNote: root.querySelector("#theme-note"),
+    updated: root.querySelector("#flow-updated"),
+    tooltip: root.querySelector("#flow-tooltip")
+  };
+
+  let data = null;
+  let activeMarket = "us";
+  try { activeMarket = sessionStorage.getItem("simFlowMarket") || "us"; } catch { /* storage unavailable */ }
+
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function formatMoney(value, currency) {
+    const unit = currency === "JPY" ? "円" : "ドル";
+    const abs = Math.abs(value);
+    const sign = value > 0 ? "+" : value < 0 ? "−" : "";
+    if (abs >= 1e12) return `${sign}${(abs / 1e12).toFixed(abs >= 1e13 ? 1 : 2)}兆${unit}`;
+    if (abs >= 1e8) return `${sign}${(abs / 1e8).toLocaleString("ja-JP", { maximumFractionDigits: abs >= 1e10 ? 0 : 1 })}億${unit}`;
+    if (abs >= 1e4) return `${sign}${(abs / 1e4).toLocaleString("ja-JP", { maximumFractionDigits: 0 })}万${unit}`;
+    return `${sign}${Math.round(abs).toLocaleString("ja-JP")}${unit}`;
+  }
+
+  const formatPct = (ratio, digits = 0) => `${ratio > 0 ? "+" : ratio < 0 ? "−" : "±"}${Math.abs(ratio * 100).toFixed(digits)}%`;
+  const formatShortDate = (iso) => { const [, m, d] = iso.split("-"); return `${Number(m)}/${Number(d)}`; };
+
+  // flowRatio = net / traded value, in -1..1. Small values are treated as balanced.
+  function flowState(ratio) {
+    if (ratio >= 0.1) return { key: "in", label: "流入超" };
+    if (ratio <= -0.1) return { key: "out", label: "流出超" };
+    return { key: "flat", label: "拮抗" };
+  }
+
+  function showTooltip(event, html) {
+    els.tooltip.innerHTML = html;
+    els.tooltip.hidden = false;
+    const box = root.getBoundingClientRect();
+    const tip = els.tooltip.getBoundingClientRect();
+    let x = event.clientX - box.left + 12;
+    let y = event.clientY - box.top - tip.height - 12;
+    if (x + tip.width > box.width - 8) x = event.clientX - box.left - tip.width - 12;
+    if (y < 4) y = event.clientY - box.top + 16;
+    els.tooltip.style.transform = `translate(${Math.max(4, x)}px, ${y}px)`;
+  }
+  const hideTooltip = () => { els.tooltip.hidden = true; };
+
+  function renderTabs() {
+    els.tabs.innerHTML = "";
+    for (const market of data.markets) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `flow-tab${market.id === activeMarket ? " is-active" : ""}`;
+      button.setAttribute("aria-pressed", String(market.id === activeMarket));
+      button.textContent = market.label;
+      button.addEventListener("click", () => {
+        activeMarket = market.id;
+        try { sessionStorage.setItem("simFlowMarket", activeMarket); } catch { /* ignore */ }
+        renderMarket();
+      });
+      els.tabs.append(button);
+    }
+  }
+
+  function renderMarket() {
+    if (!data.markets.some((m) => m.id === activeMarket)) activeMarket = data.markets[0].id;
+    renderTabs();
+    const market = data.markets.find((m) => m.id === activeMarket);
+    const short = flowState(market.flowRatio5d);
+    const long = flowState(market.flowRatio20d);
+
+    els.verdict.className = `flow-verdict is-${short.key}`;
+    els.verdict.innerHTML = `
+      <span class="flow-verdict-label">直近5日</span>
+      <strong>${short.key === "in" ? "資金流入" : short.key === "out" ? "資金流出" : "流入・流出が拮抗"}</strong>
+      <span class="flow-verdict-value">${formatMoney(market.net5d, market.currency)}</span>`;
+    els.stats.innerHTML = `
+      <div><dt>買い圧力（5日）</dt><dd>${formatPct(market.flowRatio5d)}</dd></div>
+      <div><dt>20日</dt><dd class="is-${long.key}">${long.label} ${formatMoney(market.net20d, market.currency)}</dd></div>
+      <div><dt>対象</dt><dd>${escapeHtml(market.proxy)}${market.status === "stale" ? ' <span class="stale-badge">前回値</span>' : ""}</dd></div>`;
+    renderChart(market);
+  }
+
+  function renderChart(market) {
+    const series = market.series;
+    const width = Math.max(280, Math.round(els.chart.clientWidth || 640));
+    const height = width < 480 ? 150 : 180;
+    const pad = { top: 10, right: 8, bottom: 22, left: 8 };
+    const plotW = width - pad.left - pad.right;
+    const plotH = height - pad.top - pad.bottom;
+    const max = Math.max(...series.map((p) => Math.abs(p.net)), 1);
+    const zeroY = pad.top + plotH / 2;
+    const step = plotW / series.length;
+    const barW = Math.max(2, step - 2);
+
+    const bars = series.map((point, i) => {
+      const h = Math.max(1, (Math.abs(point.net) / max) * (plotH / 2));
+      const x = pad.left + i * step + (step - barW) / 2;
+      const y = point.net >= 0 ? zeroY - h : zeroY;
+      const cls = point.net >= 0 ? "bar-in" : "bar-out";
+      return `<rect class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"></rect>`
+        + `<rect class="hit" data-index="${i}" x="${(pad.left + i * step).toFixed(1)}" y="${pad.top}" width="${step.toFixed(1)}" height="${plotH}"></rect>`;
+    }).join("");
+
+    const tickEvery = Math.ceil(series.length / 6);
+    const ticks = series.map((point, i) => (i % tickEvery === 0 || i === series.length - 1)
+      ? `<text x="${(pad.left + i * step + step / 2).toFixed(1)}" y="${height - 6}" text-anchor="middle">${formatShortDate(point.date)}</text>` : "").join("");
+
+    els.chart.innerHTML = `
+      <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(market.label)}の日次資金フロー推定（直近${series.length}営業日）。緑は流入超、赤は流出超。">
+        <line class="zero" x1="${pad.left}" x2="${width - pad.right}" y1="${zeroY}" y2="${zeroY}"></line>
+        <text class="axis-label" x="${pad.left}" y="${pad.top + 8}">流入</text>
+        <text class="axis-label" x="${pad.left}" y="${pad.top + plotH - 2}">流出</text>
+        ${bars}
+        <g class="ticks">${ticks}</g>
+      </svg>`;
+
+    els.chart.querySelectorAll(".hit").forEach((hit) => {
+      const point = series[Number(hit.dataset.index)];
+      const html = `<strong>${escapeHtml(point.date)}</strong><span>${point.net >= 0 ? "流入超" : "流出超"} ${formatMoney(point.net, market.currency)}</span>`;
+      hit.addEventListener("pointermove", (event) => { hit.classList.add("is-hover"); showTooltip(event, html); });
+      hit.addEventListener("pointerleave", () => { hit.classList.remove("is-hover"); hideTooltip(); });
+    });
+  }
+
+  function renderThemes() {
+    const themes = data.themes || [];
+    if (!themes.length) {
+      els.themeBar.innerHTML = "";
+      els.themeList.innerHTML = '<li class="theme-empty">テーマデータを取得できませんでした</li>';
+      return;
+    }
+    // Color shows direction (inflow green / outflow red); intensity follows strength.
+    els.themeBar.innerHTML = themes.map((theme) => {
+      const state = flowState(theme.flowRatio5d);
+      const strength = Math.min(1, Math.abs(theme.flowRatio5d) / 0.6);
+      const alpha = state.key === "flat" ? 1 : (0.35 + 0.65 * strength).toFixed(2);
+      const dim = state.key !== "flat" && Number(alpha) < 0.6 ? " is-dim" : "";
+      return `<div class="theme-seg is-${state.key}${dim}" style="flex-grow:${theme.share};--seg-alpha:${alpha}" tabindex="0"
+          data-id="${escapeHtml(theme.id)}" aria-label="${escapeHtml(theme.label)} ${theme.share.toFixed(1)}%">
+          <span class="theme-seg-name">${escapeHtml(theme.short || theme.label)}</span><span class="theme-seg-share">${theme.share.toFixed(1)}%</span>
+        </div>`;
+    }).join("");
+
+    els.themeBar.querySelectorAll(".theme-seg").forEach((seg) => {
+      const theme = themes.find((t) => t.id === seg.dataset.id);
+      const state = flowState(theme.flowRatio5d);
+      const html = `<strong>${escapeHtml(theme.label)}（${escapeHtml(theme.symbol)}）</strong>`
+        + `<span>シェア ${theme.share.toFixed(1)}%（前20日比 ${theme.shareChange >= 0 ? "+" : "−"}${Math.abs(theme.shareChange).toFixed(1)}pt）</span>`
+        + `<span>買い圧力 ${formatPct(theme.flowRatio5d)}・${state.label}</span>`;
+      seg.addEventListener("pointermove", (event) => showTooltip(event, html));
+      seg.addEventListener("pointerleave", hideTooltip);
+      // Hide the inside label when the segment is too narrow to hold it.
+      const fit = () => {
+        seg.classList.toggle("is-compact", seg.clientWidth < 52);
+        seg.classList.toggle("is-narrow", seg.clientWidth < 40);
+      };
+      fit();
+      new ResizeObserver(fit).observe(seg);
+    });
+
+    els.themeList.innerHTML = themes.map((theme, index) => {
+      const state = flowState(theme.flowRatio5d);
+      const delta = theme.shareChange;
+      const deltaCls = delta > 0.05 ? "up" : delta < -0.05 ? "down" : "flat";
+      const arrow = deltaCls === "up" ? "▲" : deltaCls === "down" ? "▼" : "―";
+      return `<li>
+          <span class="theme-rank">${index + 1}</span>
+          <span class="theme-swatch is-${state.key}" aria-hidden="true"></span>
+          <span class="theme-name">${escapeHtml(theme.label)} <small>${escapeHtml(theme.symbol)}</small></span>
+          <span class="theme-share">${theme.share.toFixed(1)}%</span>
+          <span class="theme-delta is-${deltaCls}" title="前20日比">${arrow}${Math.abs(delta).toFixed(1)}pt</span>
+          <span class="theme-state is-${state.key}">${state.label}</span>
+        </li>`;
+    }).join("");
+    if (data.themesStatus === "stale") els.themeNote.textContent = "最新の取得に失敗したため前回値を表示しています。";
+  }
+
+  function renderUpdated() {
+    const asOf = data.markets.map((m) => `${m.label} ${m.asOf}`).join(" / ");
+    const generated = new Date(data.generatedAt).toLocaleString("ja-JP", { dateStyle: "medium", timeStyle: "short" });
+    els.updated.textContent = `データ基準日: ${asOf}（取得 ${generated}）`;
+  }
+
+  async function init() {
+    try {
+      const response = await fetch(`${FLOW_URL}?v=${Date.now()}`, { cache: "no-store" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      data = await response.json();
+      if (!Array.isArray(data.markets) || !data.markets.length) throw new Error("no market data");
+      renderMarket();
+      renderThemes();
+      renderUpdated();
+      root.classList.remove("is-loading");
+    } catch (error) {
+      root.classList.add("is-error");
+      els.verdict.textContent = "資金フローデータを読み込めませんでした";
+      console.warn("market-flow:", error);
+    }
+  }
+
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (data) renderChart(data.markets.find((m) => m.id === activeMarket)); }, 150);
+  });
+
+  init();
+})();

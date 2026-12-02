@@ -20,6 +20,35 @@
   </header>
 
   <main>
+    <section class="market-flow is-loading" id="market-flow" aria-labelledby="flow-title">
+      <div class="flow-head">
+        <h2 id="flow-title">マーケット資金フロー</h2>
+        <p id="flow-updated" class="flow-updated">資金フローを確認しています</p>
+      </div>
+      <div class="flow-grid">
+        <article class="flow-card" aria-labelledby="flow-market-title">
+          <div class="flow-card-head">
+            <h3 id="flow-market-title">市場全体の資金流入・流出</h3>
+            <div class="flow-tabs" id="flow-market-tabs" aria-label="市場を選択"></div>
+          </div>
+          <p id="flow-verdict" class="flow-verdict" role="status"></p>
+          <dl id="flow-stats" class="flow-stats"></dl>
+          <div id="flow-chart" class="flow-chart"></div>
+          <p class="flow-note">日次の推定値（直近60営業日）。売買代金を終値の位置（高値〜安値のどこで引けたか）で買い・売りに配分した差額です。ETFの実際の設定・解約額ではありません。</p>
+        </article>
+        <article class="flow-card" aria-labelledby="theme-title">
+          <div class="flow-card-head">
+            <h3 id="theme-title">テーマ別の資金シェア</h3>
+            <p class="flow-card-sub">米国上場テーマETF・全体＝100％・直近5営業日</p>
+          </div>
+          <div id="theme-bar" class="theme-bar" aria-label="テーマ別資金シェアの100％積み上げバー"></div>
+          <ol id="theme-list" class="theme-list"></ol>
+          <p class="flow-note"><span id="theme-note"></span>各テーマETFの買い比率を合計100％に正規化。買いが強いテーマほど幅が広がります。色は流入超（緑）・流出超（赤）、▲▼は前20営業日比のシェア変化です。</p>
+        </article>
+      </div>
+      <div id="flow-tooltip" class="flow-tooltip" role="tooltip" hidden></div>
+    </section>
+
     <section class="research-overview" aria-labelledby="hero-title">
       <div><h1 id="hero-title">銘柄リサーチ</h1><p>企業概要・株価シナリオ・カタリスト</p></div>
       <aside class="research-counts" aria-label="掲載状況">
@@ -83,5 +112,6 @@
   </footer>
 
   <script src="./assets/js/app.js" defer></script>
+  <script src="./assets/js/market-flow.js" defer></script>
 </body>
 </html>
