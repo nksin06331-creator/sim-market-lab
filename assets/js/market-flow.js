@@ -276,31 +276,86 @@
     });
   }
 
+  const TRENDS = {
+    new: { label: "新たに流入", cls: "new" },
+    accelerating: { label: "加速", cls: "up" },
+    steady: { label: "横ばい", cls: "flat" },
+    fading: { label: "出遅れ", cls: "down" },
+    reversing: { label: "流出に転換", cls: "rev" }
+  };
+  const trendOf = (theme) => TRENDS[theme.trend] || TRENDS.steady;
+  const pct = (ratio) => `${ratio > 0 ? "+" : ratio < 0 ? "−" : "±"}${Math.abs(Math.round((ratio || 0) * 100))}%`;
+
+  let themeMode = "amount";
+  try { themeMode = sessionStorage.getItem("simFlowThemeMode") === "trend" ? "trend" : "amount"; } catch { /* storage unavailable */ }
+
+  function renderModeTabs() {
+    root.querySelectorAll("#theme-mode-tabs .flow-tab").forEach((button) => {
+      const on = button.dataset.mode === themeMode;
+      button.classList.toggle("is-active", on);
+      button.setAttribute("aria-pressed", String(on));
+      button.onclick = () => {
+        themeMode = button.dataset.mode;
+        try { sessionStorage.setItem("simFlowThemeMode", themeMode); } catch { /* ignore */ }
+        renderThemes();
+      };
+    });
+    root.querySelector("#theme-amount-view").hidden = themeMode !== "amount";
+    root.querySelector("#theme-trend-view").hidden = themeMode !== "trend";
+    els.themeList.classList.toggle("mode-trend", themeMode === "trend");
+  }
+
+  // Trend view: which themes money is starting to move into, measured size-neutrally as
+  // net flow / traded value, last 5 days vs the 20 days before, relative to the median theme.
+  function renderTrendSummary(themes) {
+    const rising = themes.filter((t) => t.trend === "new" || t.trend === "accelerating").slice(0, 5);
+    const falling = themes.filter((t) => t.trend === "reversing" || t.trend === "fading").slice(-3).reverse();
+    const chip = (t) => `<button type="button" class="trend-chip is-${trendOf(t).cls}" data-id="${escapeHtml(t.id)}">${escapeHtml(t.short || t.label)}<small>${pct(t.flowRatioPrior20d)}→${pct(t.flowRatio5d)}</small></button>`;
+    const view = root.querySelector("#theme-trend-view");
+    view.innerHTML = `
+      <div class="trend-group"><p class="trend-heading is-up">資金が向かい始めているテーマ</p>
+        <div class="trend-chips">${rising.length ? rising.map(chip).join("") : '<span class="trend-none">目立った加速はありません</span>'}</div></div>
+      <div class="trend-group"><p class="trend-heading is-down">出遅れている・勢いが落ちているテーマ</p>
+        <div class="trend-chips">${falling.length ? falling.map(chip).join("") : '<span class="trend-none">目立った減速はありません</span>'}</div></div>`;
+    view.querySelectorAll(".trend-chip").forEach((node) => bindSelect(node, node.dataset.id));
+  }
+
   function renderThemes() {
-    const themes = data.themes || [];
-    if (!themes.length) {
+    const all = data.themes || [];
+    if (!all.length) {
       els.themeBar.innerHTML = "";
       els.themeList.innerHTML = '<li class="theme-empty">テーマデータを取得できませんでした</li>';
       return;
     }
-    renderThemeBar();
+    const hasTrend = all.some((t) => typeof t.flowRatioPrior20d === "number");
+    if (!hasTrend) themeMode = "amount";
+    root.querySelector("#theme-mode-tabs").hidden = !hasTrend;
+    renderModeTabs();
+    const trendMode = themeMode === "trend";
+    const themes = trendMode ? [...all].sort((a, b) => (b.flowAccelVsThemes ?? 0) - (a.flowAccelVsThemes ?? 0)) : all;
+    if (trendMode) renderTrendSummary(themes); else renderThemeBar();
 
     els.themeList.innerHTML = themes.map((theme, index) => {
       const state = flowState(theme.flowRatio5d);
       const inflow = theme.net5d > 0;
+      const trend = trendOf(theme);
       return `<li class="theme-row${index >= 10 ? " is-extra" : ""}" data-id="${escapeHtml(theme.id)}" tabindex="0" role="button" aria-label="${escapeHtml(theme.label)}の資金フローを表示">
           <span class="theme-rank">${index + 1}</span>
-          <span class="theme-swatch is-${inflow ? "in" : "out"}" aria-hidden="true"></span>
+          <span class="theme-swatch is-${trendMode ? trend.cls : inflow ? "in" : "out"}" aria-hidden="true"></span>
           <span class="theme-name">${escapeHtml(theme.label)} <small>${escapeHtml(theme.symbol)}</small></span>
-          <span class="theme-share">${inflow ? `${theme.share.toFixed(1)}%` : "—"}</span>
-          <span class="theme-amount is-${inflow ? "in" : "out"}">${formatMoney(theme.net5d, theme.currency)}</span>
-          <span class="theme-state is-${state.key}">${state.label}</span>
+          <span class="theme-share amount-only">${inflow ? `${theme.share.toFixed(1)}%` : "—"}</span>
+          <span class="theme-amount amount-only is-${inflow ? "in" : "out"}">${formatMoney(theme.net5d, theme.currency)}</span>
+          <span class="theme-state amount-only is-${state.key}" title="流入率（5日の純流入÷売買代金）">${pct(theme.flowRatio5d)}</span>
+          <span class="theme-rate trend-only" title="流入率（前20日→直近5日）">${pct(theme.flowRatioPrior20d)}<span aria-hidden="true">→</span><strong class="is-${state.key}">${pct(theme.flowRatio5d)}</strong></span>
+          <span class="trend-badge trend-only is-${trend.cls}">${trend.label}</span>
         </li>`;
     }).join("");
     els.themeList.querySelectorAll(".theme-row").forEach((row) => bindSelect(row, row.dataset.id));
     const more = root.querySelector("#theme-more");
     if (more) {
       more.hidden = themes.length <= 10;
+      els.themeList.classList.remove("is-expanded");
+      more.setAttribute("aria-expanded", "false");
       more.textContent = `すべてのテーマを見る（${themes.length}）`;
       more.onclick = () => {
         const expanded = els.themeList.classList.toggle("is-expanded");
@@ -308,10 +363,13 @@
         more.textContent = expanded ? "上位10テーマだけ表示" : `すべてのテーマを見る（${themes.length}）`;
       };
     }
-    root.querySelector("#theme-count").textContent = String(themes.length);
+    root.querySelector("#theme-count").textContent = String(all.length);
+    root.querySelector("#theme-sub-amount").hidden = trendMode;
+    root.querySelector("#theme-sub-trend").hidden = !trendMode;
+    root.querySelector("#theme-note-amount").hidden = trendMode;
+    root.querySelector("#theme-note-trend").hidden = !trendMode;
     if (data.themesStatus === "stale") els.themeNote.textContent = "最新の取得に失敗したため前回値を表示しています。";
-    if (activeTheme && themes.some((t) => t.id === activeTheme)) renderThemeDetail(false);
-    mobileQuery.addEventListener?.("change", () => { renderThemeBar(); renderThemeDetail(false); });
+    if (activeTheme && all.some((t) => t.id === activeTheme)) renderThemeDetail(false);
   }
 
   function bindSelect(node, id) {
@@ -329,7 +387,7 @@
 
   function renderThemeDetail(scroll) {
     const theme = (data.themes || []).find((t) => t.id === activeTheme);
-    root.querySelectorAll(".theme-seg, .theme-row").forEach((node) => {
+    root.querySelectorAll(".theme-seg, .theme-row, .trend-chip").forEach((node) => {
       const on = Boolean(theme) && node.dataset.id === theme.id;
       node.classList.toggle("is-selected", on);
       node.setAttribute("aria-pressed", String(on));
@@ -347,6 +405,7 @@
     els.detailStats.innerHTML = `
       <div><dt>直近5日</dt><dd class="is-${short.key}">${short.label} ${formatMoney(theme.net5d ?? 0, theme.currency)}</dd></div>
       <div><dt>20日</dt><dd class="is-${long.key}">${long.label} ${formatMoney(theme.net20d ?? 0, theme.currency)}</dd></div>
+      <div><dt>流入率</dt><dd>${typeof theme.flowRatioPrior20d === "number" ? `${pct(theme.flowRatioPrior20d)} → ` : ""}<span class="is-${short.key}">${pct(theme.flowRatio5d)}</span>${theme.trend ? `（${trendOf(theme).label}）` : ""}</dd></div>
       <div><dt>流入シェア</dt><dd>${theme.share > 0 ? `${theme.share.toFixed(1)}%` : "—（流出）"}</dd></div>`;
     renderBars(theme, els.detailBars);
     renderLine(theme, els.detailLine);
@@ -367,6 +426,7 @@
       if (!Array.isArray(data.markets) || !data.markets.length) throw new Error("no market data");
       renderMarket();
       renderThemes();
+      mobileQuery.addEventListener?.("change", () => { if (themeMode === "amount") renderThemeBar(); renderThemeDetail(false); });
       renderUpdated();
       root.classList.remove("is-loading");
     } catch (error) {

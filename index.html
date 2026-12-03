@@ -47,10 +47,17 @@
         </article>
         <article class="flow-card" aria-labelledby="theme-title">
           <div class="flow-card-head">
-            <h3 id="theme-title">テーマ別の資金シェア</h3>
-            <p class="flow-card-sub">米国上場テーマETF <span id="theme-count">—</span>本・流入資金の合計＝100％・直近5営業日</p>
+            <h3 id="theme-title">テーマ別の資金フロー</h3>
+            <div class="flow-tabs" id="theme-mode-tabs" aria-label="表示を切り替え">
+              <button class="flow-tab is-active" type="button" data-mode="amount" aria-pressed="true">金額シェア</button>
+              <button class="flow-tab" type="button" data-mode="trend" aria-pressed="false">勢い（流入率）</button>
+            </div>
+            <p class="flow-card-sub theme-sub">米国上場テーマETF <span id="theme-count">—</span>本・直近5営業日・<span id="theme-sub-amount">流入資金の合計＝100％</span><span id="theme-sub-trend" hidden>売買代金に対する流入の割合（前20営業日との比較）</span></p>
           </div>
-          <div id="theme-bar" class="theme-bar" aria-label="テーマ別資金シェアの100％積み上げバー"></div>
+          <div id="theme-amount-view">
+            <div id="theme-bar" class="theme-bar" aria-label="テーマ別資金シェアの100％積み上げバー"></div>
+          </div>
+          <div id="theme-trend-view" class="trend-view" hidden></div>
           <p id="theme-hint" class="theme-hint">テーマをタップすると、そのテーマの日次・累積の資金フローを表示します</p>
           <div id="theme-detail" class="theme-detail" hidden>
             <div class="theme-detail-head">
@@ -70,7 +77,7 @@
           </div>
           <ol id="theme-list" class="theme-list"></ol>
           <button id="theme-more" class="theme-more" type="button" aria-expanded="false" aria-controls="theme-list" hidden></button>
-          <p class="flow-note"><span id="theme-note"></span>直近5営業日にお金が入ったテーマの流入額（推定）の合計を100％として、どのテーマにどれだけ入ったかを示します。流入が大きいテーマほど幅が広く、小さいテーマは「その他」にまとめています。流出したテーマは一覧の下位に流出額を表示します。規模の大きいテーマほど動く金額も大きくなります。</p>
+          <p class="flow-note"><span id="theme-note"></span><span id="theme-note-amount">直近5営業日にお金が入ったテーマの流入額（推定）の合計を100％として、どのテーマにどれだけ入ったかを示します。流入が大きいテーマほど幅が広く、小さいテーマは「その他」にまとめています。流出したテーマは一覧の下位に流出額を表示します。規模の大きいテーマほど動く金額も大きくなります。右端の％は流入率（純流入÷そのテーマの売買代金）です。</span><span id="theme-note-trend" hidden>流入率＝純流入（推定）÷売買代金。テーマの規模に左右されず、どれだけ買いに偏っているかを示します。直近5営業日と前20営業日の流入率を比べ、全テーマの中央値より大きく上がったテーマを「新たに流入」（流出・横ばいから流入へ）や「加速」、上がり方が中央値より大きく劣るテーマを「出遅れ」としています（流入率自体は上がっていても、他のテーマほどお金が集まっていない状態です）。市場全体が動いた分は差し引いて、テーマ間の資金の移動を見ています。</span></p>
         </article>
       </div>
       <div id="flow-tooltip" class="flow-tooltip" role="tooltip" hidden></div>
