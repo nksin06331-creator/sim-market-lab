@@ -12,6 +12,7 @@
     verdict: root.querySelector("#flow-verdict"),
     stats: root.querySelector("#flow-stats"),
     chart: root.querySelector("#flow-chart"),
+    lineChart: root.querySelector("#flow-line-chart"),
     themeBar: root.querySelector("#theme-bar"),
     themeList: root.querySelector("#theme-list"),
     themeNote: root.querySelector("#theme-note"),
@@ -94,11 +95,53 @@
     renderChart(market);
   }
 
-  function renderChart(market) {
-    // Cumulative estimated net flow over the window: a rising line means money is coming in.
+  function renderBars(market) {
     const series = market.series;
     const width = Math.max(280, Math.round(els.chart.clientWidth || 640));
-    const height = width < 480 ? 160 : 200;
+    const height = width < 480 ? 150 : 180;
+    const pad = { top: 10, right: 8, bottom: 22, left: 8 };
+    const plotW = width - pad.left - pad.right;
+    const plotH = height - pad.top - pad.bottom;
+    const max = Math.max(...series.map((p) => Math.abs(p.net)), 1);
+    const zeroY = pad.top + plotH / 2;
+    const step = plotW / series.length;
+    const barW = Math.max(2, step - 2);
+
+    const bars = series.map((point, i) => {
+      const h = Math.max(1, (Math.abs(point.net) / max) * (plotH / 2));
+      const x = pad.left + i * step + (step - barW) / 2;
+      const y = point.net >= 0 ? zeroY - h : zeroY;
+      const cls = point.net >= 0 ? "bar-in" : "bar-out";
+      return `<rect class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"></rect>`
+        + `<rect class="hit" data-index="${i}" x="${(pad.left + i * step).toFixed(1)}" y="${pad.top}" width="${step.toFixed(1)}" height="${plotH}"></rect>`;
+    }).join("");
+
+    const tickEvery = Math.ceil(series.length / 6);
+    const ticks = series.map((point, i) => (i % tickEvery === 0 || i === series.length - 1)
+      ? `<text x="${(pad.left + i * step + step / 2).toFixed(1)}" y="${height - 6}" text-anchor="middle">${formatShortDate(point.date)}</text>` : "").join("");
+
+    els.chart.innerHTML = `
+      <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(market.label)}の日次資金フロー推定（直近${series.length}営業日）。緑は流入超、赤は流出超。">
+        <line class="zero" x1="${pad.left}" x2="${width - pad.right}" y1="${zeroY}" y2="${zeroY}"></line>
+        <text class="axis-label" x="${pad.left}" y="${pad.top + 8}">流入</text>
+        <text class="axis-label" x="${pad.left}" y="${pad.top + plotH - 2}">流出</text>
+        ${bars}
+        <g class="ticks">${ticks}</g>
+      </svg>`;
+
+    els.chart.querySelectorAll(".hit").forEach((hit) => {
+      const point = series[Number(hit.dataset.index)];
+      const html = `<strong>${escapeHtml(point.date)}</strong><span>${point.net >= 0 ? "流入超" : "流出超"} ${formatMoney(point.net, market.currency)}</span>`;
+      hit.addEventListener("pointermove", (event) => { hit.classList.add("is-hover"); showTooltip(event, html); });
+      hit.addEventListener("pointerleave", () => { hit.classList.remove("is-hover"); hideTooltip(); });
+    });
+  }
+
+  function renderLine(market) {
+    // Cumulative estimated net flow over the window: a rising line means money is coming in.
+    const series = market.series;
+    const width = Math.max(280, Math.round(els.lineChart.clientWidth || 640));
+    const height = width < 480 ? 150 : 180;
     const pad = { top: 12, right: 10, bottom: 22, left: 10 };
     const plotW = width - pad.left - pad.right;
     const plotH = height - pad.top - pad.bottom;
@@ -112,14 +155,14 @@
     const pts = series.map((p, i) => `${x(i).toFixed(1)},${y(p.cumulative).toFixed(1)}`);
     const line = `M${pts.join("L")}`;
     const area = `${line}L${x(series.length - 1).toFixed(1)},${zeroY.toFixed(1)}L${x(0).toFixed(1)},${zeroY.toFixed(1)}Z`;
-    const uid = `flow-${market.id}`;
+    const uid = `flow-line-${market.id}`;
 
     const tickEvery = Math.ceil(series.length / 6);
     const ticks = series.map((point, i) => (i % tickEvery === 0 || i === series.length - 1)
       ? `<text x="${x(i).toFixed(1)}" y="${height - 6}" text-anchor="${i === 0 ? "start" : i === series.length - 1 ? "end" : "middle"}">${formatShortDate(point.date)}</text>` : "").join("");
     const last = series[series.length - 1];
 
-    els.chart.innerHTML = `
+    els.lineChart.innerHTML = `
       <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(market.label)}の累積資金フロー推定（直近${series.length}営業日）。線が上がると流入、下がると流出。最新 ${formatMoney(last.cumulative, market.currency)}。">
         <defs>
           <clipPath id="${uid}-above"><rect x="0" y="0" width="${width}" height="${zeroY.toFixed(1)}"></rect></clipPath>
@@ -136,7 +179,7 @@
         <rect class="hit" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}"></rect>
       </svg>`;
 
-    const svg = els.chart.querySelector("svg");
+    const svg = els.lineChart.querySelector("svg");
     const hit = svg.querySelector(".hit");
     const cross = svg.querySelector(".crosshair");
     hit.addEventListener("pointermove", (event) => {
@@ -154,6 +197,11 @@
         + `<span>当日 ${point.net >= 0 ? "流入超" : "流出超"} ${formatMoney(point.net, market.currency)}</span>`);
     });
     hit.addEventListener("pointerleave", () => { cross.hidden = true; hideTooltip(); });
+  }
+
+  function renderChart(market) {
+    renderBars(market);
+    renderLine(market);
   }
 
   function renderThemes() {

@@ -494,7 +494,7 @@ a { color: inherit; }
 .flow-stats dd.is-out { color: var(--negative); }
 
 .flow-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-.flow-chart { min-height: 160px; }
+.flow-chart { min-height: 150px; }
 .flow-chart .zero { stroke: var(--line); stroke-width: 1; }
 .flow-chart .area-in { fill: rgba(105, 221, 160, .16); }
 .flow-chart .area-out { fill: rgba(255, 107, 114, .16); }
@@ -502,7 +502,13 @@ a { color: inherit; }
 .flow-chart .flow-end { fill: var(--text); stroke: var(--panel); stroke-width: 2; }
 .flow-chart .crosshair line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
 .flow-chart .crosshair circle { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
-.flow-chart .hit { fill: transparent; cursor: crosshair; }
+.flow-chart .bar-in { fill: var(--positive); }
+.flow-chart .bar-out { fill: var(--negative); }
+.flow-chart .hit { fill: transparent; }
+.flow-chart .hit.is-hover { fill: rgba(255, 255, 255, .06); }
+#flow-line-chart .hit { cursor: crosshair; }
+.flow-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+.flow-chart-title { margin: 14px 0 6px; color: var(--muted); font-size: 12px; font-weight: 800; }
 .flow-chart text { fill: var(--subtle); font-size: 10px; }
 .flow-chart .axis-label { fill: var(--muted); font-size: 10px; font-weight: 700; }
 .flow-note { margin: 10px 0 0; color: var(--subtle); font-size: 11px; line-height: 1.6; }
@@ -552,6 +558,7 @@ a { color: inherit; }
   .theme-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 1040px) {
+  .flow-charts { grid-template-columns: 1fr; }
   .theme-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {

@@ -33,8 +33,17 @@
           </div>
           <p id="flow-verdict" class="flow-verdict" role="status"></p>
           <dl id="flow-stats" class="flow-stats"></dl>
-          <div id="flow-chart" class="flow-chart"></div>
-          <p class="flow-note">直近60営業日の累積資金フロー（推定）。線が上向きなら流入、下向きなら流出です。売買代金を終値の位置（高値〜安値のどこで引けたか）で買い・売りに配分した差額を積み上げています。ETFの実際の設定・解約額ではありません。</p>
+          <div class="flow-charts">
+            <div>
+              <p class="flow-chart-title">日次の資金フロー（緑=流入超・赤=流出超）</p>
+              <div id="flow-chart" class="flow-chart"></div>
+            </div>
+            <div>
+              <p class="flow-chart-title">累積の資金フロー（上向き=流入・下向き=流出）</p>
+              <div id="flow-line-chart" class="flow-chart"></div>
+            </div>
+          </div>
+          <p class="flow-note">直近60営業日の推定値。売買代金を終値の位置（高値〜安値のどこで引けたか）で買い・売りに配分した差額を日次で表示し、その積み上げを累積として線で示しています。ETFの実際の設定・解約額ではありません。</p>
         </article>
         <article class="flow-card" aria-labelledby="theme-title">
           <div class="flow-card-head">
