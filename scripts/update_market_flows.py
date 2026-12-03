@@ -288,8 +288,19 @@ def build_market(spec: dict[str, Any], bars: list[dict[str, Any]]) -> dict[str, 
         "flowRatio5d": round(short["flowRatio"], 4),
         "net20d": round(long["net"]),
         "flowRatio20d": round(long["flowRatio"], 4),
+        "flowPercentile5d": flow_percentile(flows),
         "series": flow_series(flows),
     }
+
+
+def flow_percentile(flows: list[dict[str, Any]]) -> float | None:
+    """Where the latest 5-day inflow rate sits among every 5-day window in the fetched history
+    (about 6 months): 0 = the most selling, 1 = the most buying. Tells whether a reading is unusual."""
+    rates = [window_stats(flows[:end], SHORT_WINDOW)["flowRatio"] for end in range(SHORT_WINDOW, len(flows) + 1)]
+    if len(rates) < 40:
+        return None
+    current = rates[-1]
+    return round(sum(1 for r in rates if r <= current) / len(rates), 3)
 
 
 def inflow_share(themes: list[dict[str, Any]], key: str, out: str) -> None:

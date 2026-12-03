@@ -62,9 +62,11 @@
   const formatShortDate = (iso) => { const [, m, d] = iso.split("-"); return `${Number(m)}/${Number(d)}`; };
 
   // flowRatio = net / traded value, in -1..1. Small values are treated as balanced.
+  // ±20%: at ±10% the label fired on 70-80% of days over six months, so it said little.
+  const FLOW_THRESHOLD = 0.2;
   function flowState(ratio) {
-    if (ratio >= 0.1) return { key: "in", label: "流入超" };
-    if (ratio <= -0.1) return { key: "out", label: "流出超" };
+    if (ratio >= FLOW_THRESHOLD) return { key: "in", label: "流入超" };
+    if (ratio <= -FLOW_THRESHOLD) return { key: "out", label: "流出超" };
     return { key: "flat", label: "拮抗" };
   }
 
@@ -107,6 +109,15 @@
     }
   }
 
+  // How unusual the latest 5 days are against every 5-day window of the last ~6 months.
+  function percentileText(market) {
+    const p = market.flowPercentile5d;
+    if (typeof p !== "number") return "";
+    if (p >= 0.5) return `過去6か月で買いの強さ上位${Math.max(1, Math.round((1 - p) * 100 + 0.5))}%`;
+    return `過去6か月で売りの強さ上位${Math.max(1, Math.round(p * 100 + 0.5))}%`;
+  }
+  const percentileHtml = (market) => (percentileText(market) ? `<span class="flow-verdict-rank">${percentileText(market)}</span>` : "");
+
   function renderMarket() {
     if (!data.markets.some((m) => m.id === activeMarket)) activeMarket = data.markets[0].id;
     renderTabs();
@@ -120,7 +131,7 @@
     els.verdict.innerHTML = `
       <span class="flow-verdict-label">直近5日</span>
       <strong>${short.key === "in" ? "買い優勢（資金流入）" : short.key === "out" ? "売り優勢（資金流出）" : "売り買い拮抗"}</strong>
-      <span class="flow-verdict-value">買い圧力 ${formatPct(market.flowRatio5d)}</span>`;
+      <span class="flow-verdict-value">買い圧力 ${formatPct(market.flowRatio5d)}</span>${percentileHtml(market)}`;
     els.stats.innerHTML = `
       <div><dt>20日</dt><dd class="is-${long.key}">${long.label}（${formatPct(market.flowRatio20d)}）</dd></div>
       <div><dt>買い越し額（推定・5日）</dt><dd>${formatMoney(market.net5d, market.currency)}</dd></div>
@@ -352,13 +363,14 @@
     const currency = market.currency || "JPY";
     const seg = (cls, grow, attrs, name, share, label) => `<div class="theme-seg ${cls}" style="flex-grow:${grow}" tabindex="0" role="button" ${attrs} aria-label="${escapeHtml(label)} ${share.toFixed(1)}%">
         <span class="theme-seg-name">${escapeHtml(name)}</span><span class="theme-seg-share">${share.toFixed(0)}%</span></div>`;
-    const segments = shown.map((t) => seg(`is-in${t.net5d < 0 ? " is-sold" : ""}`, marketShareOf(t), `data-id="${escapeHtml(t.id)}"`, t.short || t.label, marketShareOf(t), `${t.label} 市場の売買代金に占める割合`));
+    const segments = shown.map((t) => seg(`is-${{ in: "buy", out: "sell", flat: "even" }[flowState(t.flowRatio5d).key]}`, marketShareOf(t), `data-id="${escapeHtml(t.id)}"`, t.short || t.label, marketShareOf(t), `${t.label} 市場の売買代金に占める割合`));
     if (restThemes.length) segments.push(seg("is-other", restShare, 'data-other="1"', `他${restThemes.length}テーマ`, restShare, `その他${restThemes.length}テーマ`));
     if (outside > 0) segments.push(seg("is-outside", outside, 'data-outside="1"', "テーマ外", outside, "どのテーマにも入っていない銘柄"));
     els.themeBar.innerHTML = segments.join("");
 
     const caption = root.querySelector("#theme-bar-caption");
-    const legend = '<span class="caption-legend"><span class="theme-swatch is-in" aria-hidden="true"></span>買い優勢 <span class="theme-swatch is-out" aria-hidden="true"></span>売り優勢（一覧の印）</span>';
+    const item = (cls, text) => `<span class="legend-item"><span class="theme-swatch is-${cls}" aria-hidden="true"></span>${text}</span>`;
+    const legend = `<span class="caption-legend">${item("in", "買い優勢")}${item("flat", "拮抗")}${item("out", "売り優勢")}<span class="legend-item">（直近5日の流入率±20%で判定）</span></span>`;
     caption.innerHTML = market.themesOnly
       ? `100％＝${escapeHtml(market.label)}の売買代金（直近5営業日の1日平均 約${formatValue(market.valueDaily5d, currency)}）。米国株全体ではなく、テーマETFの中でどこが多く売買されているかを示します。${legend}`
       : `100％＝${escapeHtml(market.label)}の売買代金（直近${market.days || 5}営業日の1日平均 約${formatValue(market.valueDaily5d, currency)}）。`
@@ -577,8 +589,8 @@
       const trend = trendOf(theme);
       return `<li class="theme-row${index >= 10 ? " is-extra" : ""}" data-id="${escapeHtml(theme.id)}" tabindex="0" role="button" aria-label="${escapeHtml(theme.label)}の資金フローを表示">
           <span class="theme-rank">${index + 1}</span>
-          <span class="theme-swatch is-${trendMode ? trend.cls : inflow ? "in" : "out"}" aria-hidden="true"></span>
-          <span class="theme-name">${escapeHtml(theme.label)}${theme.attention ? ' <span class="attention-badge" title="売買代金が平常の1.5倍以上で、買いが優勢">売買急増</span>' : ""} <small>${escapeHtml(theme.symbol)}</small></span>
+          <span class="theme-swatch is-${trendMode ? trend.cls : state.key}" aria-hidden="true"></span>
+          <span class="theme-name"><span class="name-full">${escapeHtml(theme.label)}</span><span class="name-short">${escapeHtml(theme.short || theme.label)}</span>${theme.attention ? ' <span class="attention-badge" title="売買代金が平常の1.5倍以上で、買いが優勢">売買急増</span>' : ""} <small>${escapeHtml(theme.symbol)}</small></span>
           ${valueMode
             ? `<span class="theme-share amount-only" title="市場全体の売買代金に占める割合">${marketShareOf(theme).toFixed(1)}%</span>
           <span class="theme-amount amount-only" title="1日平均の売買代金（直近5日）">${formatValue(theme.valueDailyRaw5d ?? theme.valueDaily5d, theme.currency)}</span>`
@@ -740,7 +752,7 @@
     const rows = data.markets.map((market) => {
       const state = flowState(market.flowRatio5d);
       const word = state.key === "in" ? "買い優勢" : state.key === "out" ? "売り優勢" : "拮抗";
-      return `<div class="summary-market"><span>${escapeHtml(market.label)}</span><strong class="is-${state.key}">${word}</strong><span>買い圧力 ${formatPct(market.flowRatio5d)}</span></div>`;
+      return `<div class="summary-market"><span>${escapeHtml(market.label)}</span><strong class="is-${state.key}">${word}</strong><span>買い圧力 ${formatPct(market.flowRatio5d)}</span>${percentileText(market) ? `<small>${percentileText(market)}</small>` : ""}</div>`;
     }).join("");
     const picks = [];
     for (const region of ["us", "jp"]) {
