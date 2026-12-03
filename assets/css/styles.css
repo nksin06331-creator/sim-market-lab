@@ -555,6 +555,7 @@ a { color: inherit; }
 #theme-mode-tabs[hidden], #theme-amount-view[hidden], .trend-view[hidden], .theme-sub [hidden], .flow-note [hidden] { display: none; }
 .theme-sub { flex-basis: 100%; }
 .trend-view { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 16px 0 12px; }
+.trend-baseline { grid-column: 1 / -1; margin: 0; padding: 8px 10px; border-left: 2px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.6; }
 .trend-heading { margin: 0 0 6px; font-size: 12px; font-weight: 800; }
 .trend-heading.is-up { color: var(--positive); }
 .trend-heading.is-down { color: var(--negative); }
@@ -619,6 +620,20 @@ a { color: inherit; }
   .theme-seg { padding: 0 4px; }
   .theme-list { grid-template-columns: 1fr; }
   .trend-view { grid-template-columns: 1fr; }
+  /* Phone readability (UI review): 44px touch targets, larger list text, chips in two columns. */
+  .flow-tab { min-height: 44px; padding: 0 14px; font-size: 14px; }
+  .theme-more { min-height: 44px; }
+  .theme-list li { min-height: 44px; gap: 6px; font-size: 13px; }
+  .theme-name small { display: none; }
+  .theme-share { font-size: 13px; }
+  .theme-amount, .theme-state, .theme-rate { font-size: 12px; }
+  .theme-rate strong { font-size: 13px; }
+  .trend-badge { min-width: 0; padding: 3px 6px; font-size: 11.5px; }
+  .theme-list.mode-trend li { grid-template-columns: 18px 10px minmax(0, 1fr) auto auto; }
+  .trend-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trend-chip { width: 100%; font-size: 14px; }
+  .trend-chip small { font-size: 11px; }
+  .flow-chart text { font-size: 11px; }
   .theme-list li.is-extra { display: none; }
   .theme-list.is-expanded li.is-extra { display: grid; }
   .theme-more:not([hidden]) { display: block; }
