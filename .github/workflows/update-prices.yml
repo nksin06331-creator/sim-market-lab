@@ -6,8 +6,9 @@ on:
     # GitHub Actions schedules are evaluated in UTC and often start hours late.
     # 08:00 JST: after the US close (US prices and US theme flows).
     - cron: "0 23 * * *"
-    # 17:00 JST: after the Tokyo close (Japanese prices, TOPIX and Japanese theme flows).
-    - cron: "0 8 * * *"
+    # 18:45 JST: after the Tokyo close and after JPX posts the day's final market turnover
+    # (about 18:15 JST), so Japanese themes and the whole-market total cover the same days.
+    - cron: "45 9 * * *"
 
 permissions:
   contents: write

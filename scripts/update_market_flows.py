@@ -451,6 +451,15 @@ def fetch_jpx_text(suffix: str) -> str:
         return response.read().decode("utf-8-sig")
 
 
+def raw_value_by_date(members: list[list[dict[str, Any]]]) -> dict[str, float]:
+    """A basket's actual (unweighted) traded value per day."""
+    totals: dict[str, float] = {}
+    for flows in members:
+        for f in flows:
+            totals[f["date"]] = totals.get(f["date"], 0.0) + f["value"]
+    return totals
+
+
 def fetch_jp_market_value(as_of: str | None, errors: dict[str, str]) -> dict[str, Any] | None:
     """Average daily turnover of the TSE (Prime + Standard + Growth) over the 5 days ending as_of."""
     days: dict[str, float] = {}
@@ -471,6 +480,7 @@ def fetch_jp_market_value(as_of: str | None, errors: dict[str, str]) -> dict[str
         "valueDaily5d": round(sum(days[d] for d in dates) / len(dates)),
         "days": len(dates),
         "from": dates[0],
+        "dates": dates,
         "asOf": dates[-1],
         "source": "日本取引所グループ（JPX）株式市況（プライム・スタンダード・グロースの立会内売買代金）",
     }
@@ -520,6 +530,7 @@ def main() -> int:
     symbols = sorted({sym for theme in THEMES_JP for sym in theme["members"]})
     member_flows = {spec["symbol"]: daily_flows(bars) for spec, bars in fetch_all([{"symbol": s} for s in symbols], previous, errors)}
     jp_raw = []
+    raw_daily: dict[str, dict[str, float]] = {}
     for spec in THEMES_JP:
         codes = [s for s in spec["members"] if s in member_flows]
         got = [member_flows[s] for s in codes]
@@ -529,6 +540,7 @@ def main() -> int:
                 jp_raw.append(({**spec, "symbol": "・".join(c.removesuffix(".T") for c in codes),
                                 "weighting": "equal", "breakdown": member_breakdown(codes, got),
                                 "valueDailyRaw5d": round(sum(f["value"] for flows in got for f in flows[-SHORT_WINDOW:]) / SHORT_WINDOW)}, combined))
+            raw_daily[spec["id"]] = raw_value_by_date(got)
         else:
             errors[spec["id"]] = "skipped: fewer than 2 members fetched"
     themes_jp, baseline_jp, themes_jp_status = build_theme_set(jp_raw, errors, max(3, len(THEMES_JP) - 3), previous, "themesJp", "JPY")
@@ -536,6 +548,13 @@ def main() -> int:
     jp_market_value = fetch_jp_market_value(jp_as_of, errors)
     if jp_market_value is None and (previous.get("jpMarketValue") or {}).get("asOf") == jp_as_of:
         jp_market_value = {**previous["jpMarketValue"], "status": "stale"}
+    if jp_market_value and jp_market_value.get("dates"):
+        # Measure each theme over exactly the market total's days, so the shares compare like with like
+        # even when JPX's closing figure for the latest day is not out yet.
+        for theme in themes_jp:
+            daily = raw_daily.get(theme["id"]) or {}
+            if all(d in daily for d in jp_market_value["dates"]):
+                theme["valueDailyRaw5d"] = round(sum(daily[d] for d in jp_market_value["dates"]) / len(jp_market_value["dates"]))
 
     output = {
         "schemaVersion": 2,

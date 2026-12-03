@@ -712,3 +712,11 @@ a { color: inherit; }
 .theme-seg.is-outside::before { background: #2a332d; }
 .theme-seg.is-outside { color: var(--muted); }
 .caption-source { display: block; color: var(--subtle); font-size: 11px; }
+.caption-legend { display: flex; align-items: center; gap: 4px; margin-top: 2px; color: var(--subtle); font-size: 11px; white-space: nowrap; }
+.caption-legend .theme-swatch { display: inline-block; width: 9px; height: 9px; }
+.caption-legend .theme-swatch + .theme-swatch, .caption-legend .theme-swatch.is-out { margin-left: 6px; }
+.theme-list.region-jp .theme-name small { display: none; }
+.summary-chip small { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 360px) {
+  .flow-tab { padding: 0 9px; font-size: 13px; }
+}

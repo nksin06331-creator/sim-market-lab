@@ -323,7 +323,13 @@
   // The bar shows the biggest inflow themes by name; the rest of the inflow is folded into
   // "その他" so every visible segment is wide enough to label (fewer, wider on phones).
   // Japan: the bar is each theme's share of the whole market's traded value (market = 100%).
-  const marketValue = () => (themeRegion === "jp" ? data.jpMarketValue : null);
+  // US: no free daily total for the whole US market, so 100% = the theme ETFs' combined traded value.
+  function marketValue() {
+    if (themeRegion === "jp") return data.jpMarketValue;
+    const themes = data.themes || [];
+    const total = themes.reduce((sum, t) => sum + (t.valueDaily5d || 0), 0);
+    return total > 0 ? { label: `米国テーマETF ${themes.length}本の合計`, valueDaily5d: total, days: 5, themesOnly: true, currency: "USD" } : null;
+  }
   const valueShareMode = () => Boolean(marketValue()?.valueDaily5d > 0);
   const marketShareOf = (theme) => (theme.valueDailyRaw5d ?? theme.valueDaily5d ?? 0) / marketValue().valueDaily5d * 100;
 
@@ -332,7 +338,8 @@
     const ranked = [...themes].sort((a, b) => marketShareOf(b) - marketShareOf(a));
     const mobile = mobileQuery.matches;
     const maxShown = mobile ? 4 : 9;
-    const minShare = mobile ? 6 : 2;
+    // Every named segment must be wide enough for its name (about 64px), or it goes into "他◯テーマ".
+    const minShare = Math.max(mobile ? 6 : 3, 4800 / Math.max(280, els.themeBar.clientWidth || 640));
     const shown = [];
     for (const theme of ranked) {
       if (shown.length >= maxShown || (shown.length > 0 && marketShareOf(theme) < minShare)) break;
@@ -341,7 +348,8 @@
     const covered = ranked.reduce((sum, t) => sum + marketShareOf(t), 0);
     const restThemes = ranked.slice(shown.length);
     const restShare = restThemes.reduce((sum, t) => sum + marketShareOf(t), 0);
-    const outside = Math.max(0, 100 - covered);
+    const outside = market.themesOnly ? 0 : Math.max(0, 100 - covered);
+    const currency = market.currency || "JPY";
     const seg = (cls, grow, attrs, name, share, label) => `<div class="theme-seg ${cls}" style="flex-grow:${grow}" tabindex="0" role="button" ${attrs} aria-label="${escapeHtml(label)} ${share.toFixed(1)}%">
         <span class="theme-seg-name">${escapeHtml(name)}</span><span class="theme-seg-share">${share.toFixed(0)}%</span></div>`;
     const segments = shown.map((t) => seg(`is-in${t.net5d < 0 ? " is-sold" : ""}`, marketShareOf(t), `data-id="${escapeHtml(t.id)}"`, t.short || t.label, marketShareOf(t), `${t.label} 市場の売買代金に占める割合`));
@@ -350,9 +358,12 @@
     els.themeBar.innerHTML = segments.join("");
 
     const caption = root.querySelector("#theme-bar-caption");
-    caption.innerHTML = `100％＝${escapeHtml(market.label)}の売買代金（直近${market.days || 5}営業日の1日平均 約${formatValue(market.valueDaily5d, "JPY")}）。`
-      + `${themes.length}テーマの代表銘柄で約${Math.round(covered)}％、残り約${Math.round(outside)}％はテーマに入れていない銘柄です。`
-      + (market.source ? `<span class="caption-source">出典: ${escapeHtml(market.source)}${market.asOf ? `（${escapeHtml(market.asOf)}まで）` : ""}</span>` : "");
+    const legend = '<span class="caption-legend"><span class="theme-swatch is-in" aria-hidden="true"></span>買い優勢 <span class="theme-swatch is-out" aria-hidden="true"></span>売り優勢（一覧の印）</span>';
+    caption.innerHTML = market.themesOnly
+      ? `100％＝${escapeHtml(market.label)}の売買代金（直近5営業日の1日平均 約${formatValue(market.valueDaily5d, currency)}）。米国株全体ではなく、テーマETFの中でどこが多く売買されているかを示します。${legend}`
+      : `100％＝${escapeHtml(market.label)}の売買代金（直近${market.days || 5}営業日の1日平均 約${formatValue(market.valueDaily5d, currency)}）。`
+        + `${themes.length}テーマの代表銘柄で約${Math.round(covered)}％、残り約${Math.round(outside)}％はテーマに入れていない銘柄です。${legend}`
+        + (market.source ? `<span class="caption-source">出典: ${escapeHtml(market.source)}${market.asOf ? `（${market.from ? `${escapeHtml(market.from)}〜` : ""}${escapeHtml(market.asOf)}）` : ""}${market.status === "stale" ? "・前回値" : ""}</span>` : "");
 
     els.themeBar.querySelectorAll(".theme-seg").forEach((node) => {
       let html;
@@ -363,7 +374,7 @@
       } else {
         const theme = themes.find((t) => t.id === node.dataset.id);
         html = `<strong>${escapeHtml(theme.label)}</strong>`
-          + `<span>市場の売買代金の ${marketShareOf(theme).toFixed(1)}%（1日 約${formatValue(theme.valueDailyRaw5d ?? theme.valueDaily5d, "JPY")}）</span>`
+          + `<span>${market.themesOnly ? "テーマETF合計" : "市場"}の売買代金の ${marketShareOf(theme).toFixed(1)}%（1日 約${formatValue(theme.valueDailyRaw5d ?? theme.valueDaily5d, currency)}）</span>`
           + `<span>流入率 ${pct(theme.flowRatio5d)}（${theme.net5d >= 0 ? "買い優勢" : "売り優勢"}）</span>`;
         bindSelect(node, theme.id);
       }
@@ -388,7 +399,7 @@
     }
     const mobile = mobileQuery.matches;
     const maxShown = mobile ? 5 : 10;
-    const minShare = mobile ? 8 : 3;
+    const minShare = Math.max(mobile ? 8 : 3, 4800 / Math.max(280, els.themeBar.clientWidth || 640));
     const shown = [];
     for (const theme of inflow) {
       if (shown.length >= maxShown || (shown.length > 0 && theme.share < minShare)) break;
@@ -597,7 +608,8 @@
       ? "日本株テーマはETFではなく、各テーマの代表銘柄2〜5社のバスケットです。売買代金シェアは実際の売買代金の合計、流入率と勢いは各銘柄を同じ重みで合算した推定です（1銘柄に引っ張られないように）。"
       : "半導体（SMH）など時価総額加重のETFは大型株の比重が高く、AI・ソフトウェアなど他テーマと銘柄が重なることがあります。ロボット（ROBO）とクラウド（WCLD）は重なりを減らすため均等配分型のETFを使っています。";
     root.querySelector("#theme-sub-amount").textContent = valueMode
-      ? `${data.jpMarketValue.label}の売買代金＝100％（1日平均）` : "買い越しになったテーマの中での内訳（推定）";
+      ? `${marketValue().label}の売買代金＝100％（1日平均）` : "買い越しになったテーマの中での内訳（推定）";
+    els.themeList.classList.toggle("region-jp", themeRegion === "jp");
     root.querySelector("#theme-note-amount").hidden = trendMode || valueMode;
     root.querySelector("#theme-note-value").hidden = !valueMode;
     root.querySelector("#theme-sub-amount").hidden = trendMode;
@@ -641,7 +653,7 @@
       <div><dt>直近5日</dt><dd class="is-${short.key}">${short.label}（買い越し ${formatMoney(theme.net5d ?? 0, theme.currency)}）</dd></div>
       <div><dt>20日</dt><dd class="is-${long.key}">${long.label}（${formatMoney(theme.net20d ?? 0, theme.currency)}）</dd></div>
       <div><dt>流入率</dt><dd>${typeof theme.flowRatioPrior20d === "number" ? `${pct(theme.flowRatioPrior20d)} → ` : ""}<span class="is-${short.key}">${pct(theme.flowRatio5d)}</span>${theme.trend ? `（${trendOf(theme).label}${typeof theme.flowAccelVsThemes === "number" ? `・中央値比 ${pts(theme.flowAccelVsThemes)}` : ""}）` : ""}</dd></div>
-      ${valueShareMode() ? `<div><dt>市場の売買代金に占める割合</dt><dd>${marketShareOf(theme).toFixed(1)}%</dd></div>`
+      ${valueShareMode() ? `<div><dt>${marketValue().themesOnly ? "テーマETF合計に占める割合" : "市場の売買代金に占める割合"}</dt><dd>${marketShareOf(theme).toFixed(1)}%</dd></div>`
         : `<div><dt>流入テーマ内の内訳</dt><dd>${theme.share > 0 ? `${theme.share.toFixed(1)}%` : "—（売り越し）"}</dd></div>`}
       ${typeof (theme.valueDailyRaw5d ?? theme.valueDaily5d) === "number" ? `<div><dt>1日の売買代金</dt><dd>約${formatValue(theme.valueDailyRaw5d ?? theme.valueDaily5d, theme.currency)}</dd></div>` : ""}
       ${Array.isArray(theme.trendHistory) ? `<div><dt>勢いの履歴（10日）</dt><dd>${trendHistoryHtml(theme)}${streakText(theme) ? ` ${trendOf(theme).label}${streakText(theme)}` : ""}<span class="trend-history-note">右が最新・緑=流入へ／赤=流出へ</span></dd></div>` : ""}
@@ -738,7 +750,7 @@
       rising.forEach((t) => picks.push({ theme: t, region }));
     }
     const chips = picks.map(({ theme, region }) => `<button type="button" class="summary-chip" data-id="${escapeHtml(theme.id)}" data-region="${region}">
-        <span>${region === "jp" ? "日本" : "米国"}</span>${escapeHtml(theme.short || theme.label)}<small>${trendOf(theme).label}${streakText(theme) ? `・${streakText(theme)}` : ""}</small></button>`).join("");
+        <span>${region === "jp" ? "日本" : "米国"}</span>${escapeHtml(theme.short || theme.label)}<small>${trendOf(theme).label}${streakText(theme) ? `<wbr>・${streakText(theme)}` : ""}</small></button>`).join("");
     els.summary.innerHTML = `<div class="summary-markets">${rows}</div>
       <p class="summary-heading">資金が向かい始めているテーマ</p>
       <div class="summary-chips">${chips || '<span class="trend-none">目立った加速はありません</span>'}</div>`;
@@ -760,7 +772,8 @@
   }
 
   function renderUpdated() {
-    const asOf = data.markets.map((m) => `${m.label} ${m.asOf}`).join(" / ");
+    const asOf = data.markets.map((m) => `${m.label} ${m.asOf}`).join(" / ")
+      + (data.jpMarketValue?.asOf ? ` / 東証全体の売買代金 ${data.jpMarketValue.asOf}` : "");
     const generated = new Date(data.generatedAt).toLocaleString("ja-JP", { dateStyle: "medium", timeStyle: "short" });
     els.updated.textContent = `データ基準日: ${asOf}（取得 ${generated}）`;
   }
