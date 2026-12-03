@@ -281,6 +281,9 @@ def validate_market_flows(payload: dict[str, Any], stocks: dict[str, dict[str, A
     for market in markets:
         if not isinstance(market.get("series"), list) or not all(is_number(p.get("net")) for p in market["series"]):
             validation.error(f"data/market-flows.json: {market.get('id')}のseriesが不正です")
+    jp_market = payload.get("jpMarketValue")
+    if jp_market is not None and not (isinstance(jp_market, dict) and is_number(jp_market.get("valueDaily5d")) and jp_market["valueDaily5d"] > 0):
+        validation.error("data/market-flows.json: jpMarketValueが不正です")
     stock_ids = set(stocks)
     for key, required in (("themes", True), ("themesJp", False)):
         themes = payload.get(key) or []

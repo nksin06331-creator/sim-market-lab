@@ -48,6 +48,13 @@ class MarketFlowTests(unittest.TestCase):
         self.assertGreater((raw["buy"] - raw["sell"]) / raw["value"], 0.6)
         self.assertAlmostEqual((equal["buy"] - equal["sell"]) / equal["value"], (0.8 - 0.6) / 2)
 
+    def test_parse_jpx_status_sums_markets_and_skips_midday(self):
+        text = '{"Stocks":{"MarketPrime":{"turnover":"8,704,012"},"MarketStandard":{"turnover":"165,186"},"MarketGrowth":{"turnover":"137,544"}}}'
+        day = flows.parse_jpx_status(text, "202612021815")
+        self.assertEqual(day["date"], "2026-12-02")
+        self.assertAlmostEqual(day["value"], (8704012 + 165186 + 137544) * 1e6)
+        self.assertIsNone(flows.parse_jpx_status(text, "202612031200"))
+
     def test_volume_surge(self):
         series = [{"date": str(i), "buy": 0.0, "sell": 0.0, "value": 100.0} for i in range(60)]
         series += [{"date": f"r{i}", "buy": 0.0, "sell": 0.0, "value": 200.0} for i in range(5)]
