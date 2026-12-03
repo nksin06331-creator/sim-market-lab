@@ -693,3 +693,19 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .theme-seg { transition: none; }
 }
+
+/* Theme amount share: what 100% means, and the stock mix of Japanese baskets. */
+.theme-bar-caption { margin: -4px 0 12px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.theme-bar-caption:empty { display: none; }
+.theme-bar-caption strong { color: var(--text); font-weight: 700; }
+.theme-breakdown { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+.theme-breakdown ul { display: grid; gap: 4px; max-width: 520px; margin: 0; padding: 0; list-style: none; }
+.theme-breakdown li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; min-height: 30px; padding: 0 8px; font-size: 13px; isolation: isolate; }
+.breakdown-bar { position: absolute; inset: 0 auto 0 0; z-index: -1; width: var(--w); background: rgba(255, 255, 255, .07); }
+.breakdown-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 700; }
+.breakdown-share { font-weight: 800; font-variant-numeric: tabular-nums; }
+.breakdown-rate { min-width: 92px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+.breakdown-rate.is-in { color: var(--positive); }
+.breakdown-rate.is-out { color: var(--negative); }
+.breakdown-warn { display: inline-block; white-space: nowrap; margin-left: 8px; padding: 1px 6px; border-radius: 3px; color: #1a1204; background: var(--neutral); font-size: 11px; font-weight: 800; }
+.breakdown-note { margin: 6px 0 0; color: var(--subtle); font-size: 11px; }

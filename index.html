@@ -60,10 +60,11 @@
                 <button class="flow-tab" type="button" data-mode="trend" aria-pressed="false">勢い（流入率）</button>
               </div>
             </div>
-            <p class="flow-card-sub theme-sub"><span id="theme-source">米国上場テーマETF —本</span>・直近5営業日・<span id="theme-sub-amount">流入資金の合計＝100％</span><span id="theme-sub-trend" hidden>売買代金に対する流入の割合（前20営業日との比較）</span></p>
+            <p class="flow-card-sub theme-sub"><span id="theme-source">米国上場テーマETF —本</span>・直近5営業日・<span id="theme-sub-amount">買い越しになったテーマの中での内訳（推定）</span><span id="theme-sub-trend" hidden>売買代金に対する流入の割合（前20営業日との比較）</span></p>
           </div>
           <div id="theme-amount-view">
-            <div id="theme-bar" class="theme-bar" aria-label="テーマ別資金シェアの100％積み上げバー"></div>
+            <div id="theme-bar" class="theme-bar" aria-label="流入テーマの買い越し推定額の内訳（100％積み上げバー）"></div>
+            <p id="theme-bar-caption" class="theme-bar-caption"></p>
           </div>
           <div id="theme-trend-view" class="trend-view" hidden></div>
           <p id="theme-hint" class="theme-hint">テーマをタップすると、そのテーマの日次・累積の資金フローを表示します</p>
