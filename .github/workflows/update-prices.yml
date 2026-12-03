@@ -30,18 +30,23 @@ jobs:
         continue-on-error: true
         run: python scripts/update_prices.py
 
+      - name: Update market money flows
+        id: flows
+        continue-on-error: true
+        run: python scripts/update_market_flows.py
+
       - name: Commit updated price data
         run: |
-          if git diff --quiet -- data/prices.json; then
+          if git diff --quiet -- data/prices.json data/market-flows.json; then
             echo "No price changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/prices.json
+          git add data/prices.json data/market-flows.json
           git commit -m "chore: update stock prices"
           git push
 
       - name: Report partial update
-        if: steps.prices.outcome == 'failure'
+        if: steps.prices.outcome == 'failure' || steps.flows.outcome == 'failure'
         run: echo "One or more quotes failed. Previous valid values were preserved where available."

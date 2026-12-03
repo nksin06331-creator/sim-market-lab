@@ -1,0 +1,222 @@
+"""Estimate market-wide and theme money flow from ETF daily bars.
+
+Output: data/market-flows.json (read by assets/js/market-flow.js).
+
+Method (estimate, not reported fund flows):
+  For each trading day, the day's traded value (close x volume) is split into
+  buying and selling pressure by where the close sits inside the day's range
+  (Chaikin money-flow allocation):
+      buy  = traded value x (close - low)  / (high - low)
+      sell = traded value x (high - close) / (high - low)
+      net  = buy - sell
+  Positive net means money flowed in on balance, negative means it flowed out.
+
+  Market panel: broad-market ETFs (S&P 500 for the US, TOPIX for Japan).
+  Theme bar: each theme ETF's buy ratio over the last 5 trading days
+  (buy / (buy + sell), 0-1) normalised so that all themes sum to 100.
+  A theme with more buying pressure gets a wider share; equal pressure
+  gives equal shares. Raw traded value is not used for the share, because
+  ETF size would otherwise dominate the result.
+
+These figures are informational and never feed report signals.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT_PATH = ROOT / "data" / "market-flows.json"
+SOURCE_NAME = "Yahoo Finance chart endpoint (ETF daily bars, provisional)"
+METHOD = "etf-close-location-money-flow-v1"
+
+HISTORY_DAYS = 60
+SHORT_WINDOW = 5
+LONG_WINDOW = 20
+
+MARKETS = [
+    {"id": "us", "label": "米国株", "symbol": "SPY", "proxy": "S&P 500 ETF (SPY)", "currency": "USD"},
+    {"id": "jp", "label": "日本株", "symbol": "1306.T", "proxy": "TOPIX連動型ETF (1306)", "currency": "JPY"},
+]
+
+THEMES = [
+    {"id": "semiconductor", "short": "半導体", "label": "半導体", "symbol": "SMH"},
+    {"id": "software", "short": "AIソフト", "label": "AI・ソフトウェア", "symbol": "IGV"},
+    {"id": "cybersecurity", "short": "サイバー", "label": "サイバーセキュリティ", "symbol": "CIBR"},
+    {"id": "quantum", "short": "量子", "label": "量子コンピュータ", "symbol": "QTUM"},
+    {"id": "space", "short": "宇宙", "label": "宇宙", "symbol": "UFO"},
+    {"id": "defense", "short": "防衛", "label": "防衛・航空", "symbol": "ITA"},
+    {"id": "nuclear", "short": "原子力", "label": "原子力・ウラン", "symbol": "URA"},
+    {"id": "grid", "short": "電力網", "label": "電力インフラ", "symbol": "GRID"},
+    {"id": "biotech", "short": "バイオ", "label": "バイオ", "symbol": "XBI"},
+    {"id": "healthcare", "short": "医療", "label": "ヘルスケア", "symbol": "XLV"},
+]
+
+
+def finite(value: Any) -> float | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def fetch_bars(symbol: str) -> list[dict[str, Any]]:
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol, safe='')}?range=6mo&interval=1d"
+    request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; SiM-Market-Lab/1.0)", "Accept": "application/json"})
+    with urlopen(request, timeout=25) as response:
+        payload = json.load(response)
+    chart = payload.get("chart") or {}
+    if chart.get("error"):
+        raise ValueError(str(chart["error"]))
+    result = (chart.get("result") or [None])[0]
+    if not result:
+        raise ValueError("no chart result")
+    rows = ((result.get("indicators") or {}).get("quote") or [{}])[0]
+    bars = []
+    for i, ts in enumerate(result.get("timestamp") or []):
+        values = [finite((rows.get(key) or [None] * (i + 1))[i]) for key in ("high", "low", "close", "volume")]
+        if any(v is None for v in values):
+            continue
+        high, low, close, volume = values
+        if volume <= 0:
+            continue
+        bars.append({"date": datetime.fromtimestamp(ts, tz=timezone.utc).date().isoformat(), "high": high, "low": low, "close": close, "volume": volume})
+    if len(bars) < LONG_WINDOW:
+        raise ValueError(f"not enough bars ({len(bars)})")
+    return bars
+
+
+def split_flow(bar: dict[str, Any]) -> tuple[float, float]:
+    value = bar["close"] * bar["volume"]
+    spread = bar["high"] - bar["low"]
+    if spread <= 0:
+        return value / 2, value / 2
+    buy = value * (bar["close"] - bar["low"]) / spread
+    return buy, value - buy
+
+
+def window_stats(bars: list[dict[str, Any]], days: int) -> dict[str, float]:
+    buy = sell = 0.0
+    for bar in bars[-days:]:
+        b, s = split_flow(bar)
+        buy += b
+        sell += s
+    total = buy + sell
+    return {"net": buy - sell, "buyRatio": buy / total if total else 0.5, "flowRatio": (buy - sell) / total if total else 0.0}
+
+
+def build_market(spec: dict[str, Any], bars: list[dict[str, Any]]) -> dict[str, Any]:
+    recent = bars[-HISTORY_DAYS:]
+    series = []
+    cumulative = 0.0
+    for bar in recent:
+        buy, sell = split_flow(bar)
+        cumulative += buy - sell
+        series.append({"date": bar["date"], "net": round(buy - sell), "cumulative": round(cumulative), "close": round(bar["close"], 4)})
+    short = window_stats(bars, SHORT_WINDOW)
+    long = window_stats(bars, LONG_WINDOW)
+    return {
+        **spec,
+        "asOf": bars[-1]["date"],
+        "net5d": round(short["net"]),
+        "flowRatio5d": round(short["flowRatio"], 4),
+        "net20d": round(long["net"]),
+        "flowRatio20d": round(long["flowRatio"], 4),
+        "series": series,
+    }
+
+
+def normalise(themes: list[dict[str, Any]], key: str, out: str) -> None:
+    total = sum(theme[key] for theme in themes)
+    for theme in themes:
+        theme[out] = round(theme[key] / total * 100, 2) if total else round(100 / len(themes), 2)
+
+
+def build_themes(results: list[tuple[dict[str, Any], list[dict[str, Any]]]]) -> list[dict[str, Any]]:
+    themes = []
+    for spec, bars in results:
+        short = window_stats(bars, SHORT_WINDOW)
+        prior = window_stats(bars[:-SHORT_WINDOW], LONG_WINDOW)
+        themes.append({
+            **spec,
+            "asOf": bars[-1]["date"],
+            "buyRatio5d": round(short["buyRatio"], 4),
+            "flowRatio5d": round(short["flowRatio"], 4),
+            "buyRatioPrior20d": round(prior["buyRatio"], 4),
+        })
+    normalise(themes, "buyRatio5d", "share")
+    normalise(themes, "buyRatioPrior20d", "sharePrior")
+    for theme in themes:
+        theme["shareChange"] = round(theme["share"] - theme["sharePrior"], 2)
+    themes.sort(key=lambda t: t["share"], reverse=True)
+    return themes
+
+
+def fetch_all(specs: list[dict[str, Any]], previous: dict[str, Any], errors: dict[str, str]):
+    ok = []
+    for spec in specs:
+        try:
+            ok.append((spec, fetch_bars(spec["symbol"])))
+            print(f"fetched {spec['symbol']}")
+        except (HTTPError, URLError, TimeoutError, ValueError, KeyError, json.JSONDecodeError) as error:
+            errors[spec["symbol"]] = f"{type(error).__name__}: {error}"
+            print(f"failed {spec['symbol']}: {error}", file=sys.stderr)
+        time.sleep(0.4)
+    return ok
+
+
+def main() -> int:
+    previous = json.loads(OUTPUT_PATH.read_text(encoding="utf-8")) if OUTPUT_PATH.exists() else {}
+    errors: dict[str, str] = {}
+    market_results = fetch_all(MARKETS, previous, errors)
+    theme_results = fetch_all(THEMES, previous, errors)
+
+    markets = [build_market(spec, bars) for spec, bars in market_results]
+    # Keep the last valid market panel if a fetch failed, marked stale.
+    fetched_ids = {m["id"] for m in markets}
+    for old in previous.get("markets") or []:
+        if old.get("id") not in fetched_ids:
+            markets.append({**old, "status": "stale"})
+    order = {spec["id"]: i for i, spec in enumerate(MARKETS)}
+    markets.sort(key=lambda m: order.get(m["id"], 99))
+
+    # The theme bar must be internally consistent, so keep the previous bar unless at least
+    # most themes were fetched in this run.
+    if len(theme_results) >= max(3, len(THEMES) - 2):
+        themes = build_themes(theme_results)
+        themes_status = "ok"
+    else:
+        themes = previous.get("themes") or []
+        themes_status = "stale"
+
+    output = {
+        "schemaVersion": 1,
+        "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "source": SOURCE_NAME,
+        "method": METHOD,
+        "windows": {"history": HISTORY_DAYS, "short": SHORT_WINDOW, "long": LONG_WINDOW},
+        "errorCount": len(errors),
+        "errors": errors,
+        "markets": markets,
+        "themesStatus": themes_status,
+        "themes": themes,
+    }
+    with OUTPUT_PATH.open("w", encoding="utf-8", newline="\n") as handle:
+        json.dump(output, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+    return 0 if not errors else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

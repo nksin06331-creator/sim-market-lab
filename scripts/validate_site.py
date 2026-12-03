@@ -272,6 +272,24 @@ def validate_frontend(validation: Validation) -> None:
             validation.error(f"assets/js/app.js: {required}を参照していません")
 
 
+def validate_market_flows(payload: dict[str, Any], validation: Validation) -> None:
+    """Display-only flow estimates: check shape so the homepage panel can render."""
+    markets = payload.get("markets")
+    if not isinstance(markets, list) or not markets:
+        validation.error("data/market-flows.json: marketsが空です")
+        markets = []
+    for market in markets:
+        if not isinstance(market.get("series"), list) or not all(is_number(p.get("net")) for p in market["series"]):
+            validation.error(f"data/market-flows.json: {market.get('id')}のseriesが不正です")
+    themes = payload.get("themes") or []
+    if themes:
+        total = sum(t.get("share", 0) for t in themes if is_number(t.get("share")))
+        if abs(total - 100) > 0.5:
+            validation.error(f"data/market-flows.json: テーマシェア合計が100ではありません ({total:.2f})")
+    else:
+        validation.warn("data/market-flows.json: themesがありません")
+
+
 def main() -> int:
     validation = Validation()
     stocks_payload = load_json(DATA_DIR / "stocks.json", validation)
@@ -281,6 +299,8 @@ def main() -> int:
     validate_prices(prices_payload, stocks, validation)
     validate_signals(signals_payload, stocks, validation)
     validate_frontend(validation)
+    if (DATA_DIR / "market-flows.json").is_file():
+        validate_market_flows(load_json(DATA_DIR / "market-flows.json", validation), validation)
 
     # Public reports must also pass the shared evidence and calculation checks.
     from validate_report_bundles import validate_report_bundles
