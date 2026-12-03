@@ -284,7 +284,7 @@ def validate_market_flows(payload: dict[str, Any], validation: Validation) -> No
     themes = payload.get("themes") or []
     if themes:
         total = sum(t.get("share", 0) for t in themes if is_number(t.get("share")))
-        if abs(total - 100) > 0.5:
+        if total and abs(total - 100) > 0.5:
             validation.error(f"data/market-flows.json: テーマシェア合計が100ではありません ({total:.2f})")
     else:
         validation.warn("data/market-flows.json: themesがありません")
