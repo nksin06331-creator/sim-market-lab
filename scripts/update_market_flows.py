@@ -109,6 +109,11 @@ THEMES_JP = [
     {"id": "jp-realestate", "short": "不動産", "label": "不動産", "members": ["8801.T", "8802.T", "8830.T"], "stocks": []},
     {"id": "jp-internet", "short": "ネット・決済", "label": "ネット・キャッシュレス", "members": ["4385.T", "4755.T", "3994.T", "4015.T"], "stocks": ["paycloud-4015"]},
     {"id": "jp-machinery", "short": "機械", "label": "機械・ロボット", "members": ["6954.T", "6506.T", "6273.T", "6301.T"], "stocks": []},
+    {"id": "jp-telecom-ai", "short": "通信・AI投資", "label": "通信・AI投資（ソフトバンクG）", "members": ["9984.T", "9434.T", "9432.T", "9433.T"], "stocks": []},
+    {"id": "jp-shipping", "short": "海運", "label": "海運", "members": ["9101.T", "9104.T", "9107.T"], "stocks": []},
+    {"id": "jp-retail", "short": "小売", "label": "小売・消費", "members": ["9983.T", "3382.T", "8267.T", "7453.T"], "stocks": []},
+    {"id": "jp-insurance", "short": "保険・証券", "label": "保険・証券", "members": ["8766.T", "8725.T", "8604.T", "8601.T"], "stocks": []},
+    {"id": "jp-materials", "short": "鉄鋼・非鉄", "label": "鉄鋼・非鉄", "members": ["5401.T", "5411.T", "5713.T", "5706.T"], "stocks": []},
 ]
 
 # Display names for basket members (theme detail shows each stock's share of traded value).
@@ -126,6 +131,11 @@ JP_NAMES = {
     "4502.T": "武田薬品", "4568.T": "第一三共", "4519.T": "中外製薬", "4503.T": "アステラス",
     "8801.T": "三井不動産", "8802.T": "三菱地所", "8830.T": "住友不動産",
     "4385.T": "メルカリ", "4755.T": "楽天", "3994.T": "マネーフォワード", "4015.T": "ペイクラウド",
+    "9984.T": "ソフトバンクG", "9434.T": "ソフトバンク", "9432.T": "NTT", "9433.T": "KDDI",
+    "9101.T": "日本郵船", "9104.T": "商船三井", "9107.T": "川崎汽船",
+    "9983.T": "ファーストリテイリング", "3382.T": "セブン&アイ", "8267.T": "イオン", "7453.T": "良品計画",
+    "8766.T": "東京海上", "8725.T": "MS&AD", "8604.T": "野村HD", "8601.T": "大和証券",
+    "5401.T": "日本製鉄", "5411.T": "JFE", "5713.T": "住友金属鉱山", "5706.T": "三井金属",
     "6954.T": "ファナック", "6506.T": "安川電機", "6273.T": "SMC", "6301.T": "コマツ",
 }
 
@@ -412,6 +422,60 @@ def build_themes(results: list[tuple[dict[str, Any], list[dict[str, Any]]]], cur
     return themes
 
 
+# Whole-market traded value for Japan (the 100% of the Japanese theme bar). JPX publishes the
+# day's auction turnover per market in these small JSON files (millions of yen), the closing
+# figure at about 18:15 JST, together with the previous five business days.
+JPX_STATUS_URL = "https://www.jpx.co.jp/market/indices/indices_status3{suffix}.txt"
+JPX_MARKETS = ("MarketPrime", "MarketStandard", "MarketGrowth")
+
+
+def parse_jpx_status(text: str, stamp: str) -> dict[str, Any] | None:
+    """One JPX status file → {date, value} in yen, or None unless it is the day's closing figure."""
+    stamp = stamp.strip()
+    if len(stamp) != 12 or stamp[8:] < "1500":  # 12:00 files hold the morning session only
+        return None
+    stocks = json.loads(text).get("Stocks") or {}
+    total = 0.0
+    for key in JPX_MARKETS:
+        raw = str((stocks.get(key) or {}).get("turnover", "")).replace(",", "")
+        try:
+            total += float(raw) * 1e6
+        except ValueError:
+            return None
+    return {"date": f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}", "value": total}
+
+
+def fetch_jpx_text(suffix: str) -> str:
+    request = Request(JPX_STATUS_URL.format(suffix=suffix), headers={"User-Agent": "Mozilla/5.0 (compatible; SiM-Market-Lab/1.0)"})
+    with urlopen(request, timeout=25) as response:
+        return response.read().decode("utf-8-sig")
+
+
+def fetch_jp_market_value(as_of: str | None, errors: dict[str, str]) -> dict[str, Any] | None:
+    """Average daily turnover of the TSE (Prime + Standard + Growth) over the 5 days ending as_of."""
+    days: dict[str, float] = {}
+    for suffix in ["", ".1", ".2", ".3", ".4", ".5"]:
+        try:
+            stamp = fetch_jpx_text(f"{suffix}.time")
+            day = parse_jpx_status(fetch_jpx_text(suffix), stamp)
+        except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+            errors[f"jpx{suffix or '.0'}"] = f"{type(exc).__name__}: {exc}"
+            continue
+        if day:
+            days[day["date"]] = day["value"]
+    dates = sorted(d for d in days if not as_of or d <= as_of)[-SHORT_WINDOW:]
+    if len(dates) < 3:
+        return None
+    return {
+        "label": "東証全体",
+        "valueDaily5d": round(sum(days[d] for d in dates) / len(dates)),
+        "days": len(dates),
+        "from": dates[0],
+        "asOf": dates[-1],
+        "source": "日本取引所グループ（JPX）株式市況（プライム・スタンダード・グロースの立会内売買代金）",
+    }
+
+
 def fetch_all(specs: list[dict[str, Any]], previous: dict[str, Any], errors: dict[str, str]):
     ok = []
     for spec in specs:
@@ -463,10 +527,15 @@ def main() -> int:
             combined = combine_flows(got, equal_weight=True)
             if combined:
                 jp_raw.append(({**spec, "symbol": "・".join(c.removesuffix(".T") for c in codes),
-                                "weighting": "equal", "breakdown": member_breakdown(codes, got)}, combined))
+                                "weighting": "equal", "breakdown": member_breakdown(codes, got),
+                                "valueDailyRaw5d": round(sum(f["value"] for flows in got for f in flows[-SHORT_WINDOW:]) / SHORT_WINDOW)}, combined))
         else:
             errors[spec["id"]] = "skipped: fewer than 2 members fetched"
     themes_jp, baseline_jp, themes_jp_status = build_theme_set(jp_raw, errors, max(3, len(THEMES_JP) - 3), previous, "themesJp", "JPY")
+    jp_as_of = themes_jp[0]["asOf"] if themes_jp else None
+    jp_market_value = fetch_jp_market_value(jp_as_of, errors)
+    if jp_market_value is None and (previous.get("jpMarketValue") or {}).get("asOf") == jp_as_of:
+        jp_market_value = {**previous["jpMarketValue"], "status": "stale"}
 
     output = {
         "schemaVersion": 2,
@@ -483,6 +552,7 @@ def main() -> int:
         "themesJpStatus": themes_jp_status,
         "themesJp": themes_jp,
         "themesJpBaseline": baseline_jp,
+        "jpMarketValue": jp_market_value,
     }
     with OUTPUT_PATH.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(output, handle, ensure_ascii=False, separators=(",", ":"))
