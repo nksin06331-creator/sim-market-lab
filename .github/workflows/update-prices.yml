@@ -3,8 +3,11 @@ name: Update stock prices
 on:
   workflow_dispatch:
   schedule:
-    # 08:00 JST. GitHub Actions schedules are evaluated in UTC.
+    # GitHub Actions schedules are evaluated in UTC and often start hours late.
+    # 08:00 JST: after the US close (US prices and US theme flows).
     - cron: "0 23 * * *"
+    # 17:00 JST: after the Tokyo close (Japanese prices, TOPIX and Japanese theme flows).
+    - cron: "0 8 * * *"
 
 permissions:
   contents: write
