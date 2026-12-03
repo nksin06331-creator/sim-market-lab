@@ -109,6 +109,11 @@ THEMES_JP = [
     {"id": "jp-realestate", "short": "不動産", "label": "不動産", "members": ["8801.T", "8802.T", "8830.T"], "stocks": []},
     {"id": "jp-internet", "short": "ネット・決済", "label": "ネット・キャッシュレス", "members": ["4385.T", "4755.T", "3994.T", "4015.T"], "stocks": ["paycloud-4015"]},
     {"id": "jp-machinery", "short": "機械", "label": "機械・ロボット", "members": ["6954.T", "6506.T", "6273.T", "6301.T"], "stocks": []},
+    {"id": "jp-telecom-ai", "short": "通信・AI投資", "label": "通信・AI投資（ソフトバンクG）", "members": ["9984.T", "9434.T", "9432.T", "9433.T"], "stocks": []},
+    {"id": "jp-shipping", "short": "海運", "label": "海運", "members": ["9101.T", "9104.T", "9107.T"], "stocks": []},
+    {"id": "jp-retail", "short": "小売", "label": "小売・消費", "members": ["9983.T", "3382.T", "8267.T", "7453.T"], "stocks": []},
+    {"id": "jp-insurance", "short": "保険・証券", "label": "保険・証券", "members": ["8766.T", "8725.T", "8604.T", "8601.T"], "stocks": []},
+    {"id": "jp-materials", "short": "鉄鋼・非鉄", "label": "鉄鋼・非鉄", "members": ["5401.T", "5411.T", "5713.T", "5706.T"], "stocks": []},
 ]
 
 # Display names for basket members (theme detail shows each stock's share of traded value).
@@ -126,6 +131,11 @@ JP_NAMES = {
     "4502.T": "武田薬品", "4568.T": "第一三共", "4519.T": "中外製薬", "4503.T": "アステラス",
     "8801.T": "三井不動産", "8802.T": "三菱地所", "8830.T": "住友不動産",
     "4385.T": "メルカリ", "4755.T": "楽天", "3994.T": "マネーフォワード", "4015.T": "ペイクラウド",
+    "9984.T": "ソフトバンクG", "9434.T": "ソフトバンク", "9432.T": "NTT", "9433.T": "KDDI",
+    "9101.T": "日本郵船", "9104.T": "商船三井", "9107.T": "川崎汽船",
+    "9983.T": "ファーストリテイリング", "3382.T": "セブン&アイ", "8267.T": "イオン", "7453.T": "良品計画",
+    "8766.T": "東京海上", "8725.T": "MS&AD", "8604.T": "野村HD", "8601.T": "大和証券",
+    "5401.T": "日本製鉄", "5411.T": "JFE", "5713.T": "住友金属鉱山", "5706.T": "三井金属",
     "6954.T": "ファナック", "6506.T": "安川電機", "6273.T": "SMC", "6301.T": "コマツ",
 }
 
@@ -463,7 +473,8 @@ def main() -> int:
             combined = combine_flows(got, equal_weight=True)
             if combined:
                 jp_raw.append(({**spec, "symbol": "・".join(c.removesuffix(".T") for c in codes),
-                                "weighting": "equal", "breakdown": member_breakdown(codes, got)}, combined))
+                                "weighting": "equal", "breakdown": member_breakdown(codes, got),
+                                "valueDailyRaw5d": round(sum(f["value"] for flows in got for f in flows[-SHORT_WINDOW:]) / SHORT_WINDOW)}, combined))
         else:
             errors[spec["id"]] = "skipped: fewer than 2 members fetched"
     themes_jp, baseline_jp, themes_jp_status = build_theme_set(jp_raw, errors, max(3, len(THEMES_JP) - 3), previous, "themesJp", "JPY")
