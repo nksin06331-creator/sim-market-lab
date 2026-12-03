@@ -25,7 +25,9 @@
         <h2 id="flow-title">マーケット資金フロー</h2>
         <p id="flow-updated" class="flow-updated">資金フローを確認しています</p>
       </div>
-      <div class="flow-grid">
+      <div id="flow-summary" class="flow-summary"></div>
+      <button id="flow-expand" class="flow-expand" type="button" aria-expanded="false" aria-controls="flow-grid">グラフと全テーマを見る</button>
+      <div id="flow-grid" class="flow-grid">
         <article class="flow-card" aria-labelledby="flow-market-title">
           <div class="flow-card-head">
             <h3 id="flow-market-title">市場全体の資金流入・流出</h3>
@@ -43,16 +45,22 @@
               <div id="flow-line-chart" class="flow-chart"></div>
             </div>
           </div>
-          <p class="flow-note">直近60営業日の推定値。見出しの「買い圧力」は5日間の売買代金のうち買い寄りが何％多かったかです。売買代金を終値の位置（高値〜安値のどこで引けたか）で買い・売りに配分した差額を日次で表示し、その積み上げを累積として線で示しています。ETFの実際の設定・解約額ではありません。</p>
+          <p class="flow-note">直近60営業日の推定値。見出しの「買い圧力」は5日間の売買代金のうち買い寄りが何％多かったかです。売買代金を終値の位置（前日終値も含めた高値〜安値のどこで引けたか）で買い・売りに配分した差額を日次で表示し、その積み上げを累積として線で示しています。ETFの実際の設定・解約額ではありません。</p>
         </article>
         <article class="flow-card" aria-labelledby="theme-title">
           <div class="flow-card-head">
             <h3 id="theme-title">テーマ別の資金フロー</h3>
-            <div class="flow-tabs" id="theme-mode-tabs" aria-label="表示を切り替え">
-              <button class="flow-tab is-active" type="button" data-mode="amount" aria-pressed="true">金額シェア</button>
-              <button class="flow-tab" type="button" data-mode="trend" aria-pressed="false">勢い（流入率）</button>
+            <div class="theme-card-tabs">
+              <div class="flow-tabs" id="theme-region-tabs" aria-label="テーマの市場を選択">
+                <button class="flow-tab is-active" type="button" data-region="us" aria-pressed="true">米国</button>
+                <button class="flow-tab" type="button" data-region="jp" aria-pressed="false">日本</button>
+              </div>
+              <div class="flow-tabs" id="theme-mode-tabs" aria-label="表示を切り替え">
+                <button class="flow-tab is-active" type="button" data-mode="amount" aria-pressed="true">金額シェア</button>
+                <button class="flow-tab" type="button" data-mode="trend" aria-pressed="false">勢い（流入率）</button>
+              </div>
             </div>
-            <p class="flow-card-sub theme-sub">米国上場テーマETF <span id="theme-count">—</span>本・直近5営業日・<span id="theme-sub-amount">流入資金の合計＝100％</span><span id="theme-sub-trend" hidden>売買代金に対する流入の割合（前20営業日との比較）</span></p>
+            <p class="flow-card-sub theme-sub"><span id="theme-source">米国上場テーマETF —本</span>・直近5営業日・<span id="theme-sub-amount">流入資金の合計＝100％</span><span id="theme-sub-trend" hidden>売買代金に対する流入の割合（前20営業日との比較）</span></p>
           </div>
           <div id="theme-amount-view">
             <div id="theme-bar" class="theme-bar" aria-label="テーマ別資金シェアの100％積み上げバー"></div>
@@ -73,11 +81,16 @@
                 <p class="flow-chart-title">累積の資金フロー（横線=起点）</p>
                 <div id="theme-line-chart" class="flow-chart"></div>
               </div>
+              <div>
+                <p class="flow-chart-title">流入率の推移（5日平均・横線=0%）</p>
+                <div id="theme-rate-chart" class="flow-chart"></div>
+              </div>
             </div>
+            <div id="theme-stocks" class="theme-stocks" hidden></div>
           </div>
           <ol id="theme-list" class="theme-list"></ol>
           <button id="theme-more" class="theme-more" type="button" aria-expanded="false" aria-controls="theme-list" hidden></button>
-          <p class="flow-note"><span id="theme-note"></span><span id="theme-note-amount">直近5営業日に買い越しになったテーマの買い越し額（推定）の合計を100％として、どのテーマにどれだけ入ったかを示します。流入が大きいテーマほど幅が広く、小さいテーマは「その他」にまとめています。売り越しのテーマは一覧の下位にマイナスで表示します。金額は売買代金を買い寄り・売り寄りに分けた差額で、ETFに実際に入ったお金ではありません。規模の大きいテーマほど動く金額も大きくなります。右端の％は流入率（純流入÷そのテーマの売買代金）です。</span><span id="theme-note-trend" hidden>流入率＝純流入（推定）÷売買代金。テーマの規模に左右されず、どれだけ買いに偏っているかを示します。直近5営業日と前20営業日の流入率を比べ、全テーマの中央値より大きく上がったテーマを「新たに流入」（流出・横ばいから流入へ）や「加速」、上がり方が中央値より大きく劣るテーマを「出遅れ」としています（流入率自体は上がっていても、他のテーマほどお金が集まっていない状態です）。市場全体が動いた分は差し引いて、テーマ間の資金の移動を見ています。</span></p>
+          <p class="flow-note"><span id="theme-note"></span><span id="theme-note-region"></span><span id="theme-note-amount">直近5営業日に買い越しになったテーマの買い越し額（推定）の合計を100％として、どのテーマにどれだけ入ったかを示します。流入が大きいテーマほど幅が広く、小さいテーマは「その他」にまとめています。売り越しのテーマは一覧の下位にマイナスで表示します。金額は売買代金を買い寄り・売り寄りに分けた差額で、ETFに実際に入ったお金ではありません。規模の大きいテーマほど動く金額も大きくなります。右端の％は流入率（純流入÷そのテーマの売買代金）です。</span><span id="theme-note-trend" hidden>流入率＝純流入（推定）÷売買代金。テーマの規模に左右されず、どれだけ買いに偏っているかを示します。直近5営業日と前20営業日の流入率を比べ、全テーマの中央値より大きく上がったテーマを「新たに流入」（流出・横ばいから流入へ）や「加速」、上がり方が中央値より大きく劣るテーマを「出遅れ」としています（流入率自体は上がっていても、他のテーマほどお金が集まっていない状態です）。市場全体が動いた分は差し引いて、テーマ間の資金の移動を見ています。</span></p>
         </article>
       </div>
       <div id="flow-tooltip" class="flow-tooltip" role="tooltip" hidden></div>

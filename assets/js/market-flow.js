@@ -4,6 +4,7 @@
 // Display only: these estimates never change report signals or stock ordering.
 (() => {
   const FLOW_URL = "./data/market-flows.json";
+  const STOCKS_URL = "./data/stocks.json";
   const root = document.getElementById("market-flow");
   if (!root) return;
 
@@ -18,6 +19,10 @@
     detailStats: root.querySelector("#theme-detail-stats"),
     detailBars: root.querySelector("#theme-chart"),
     detailLine: root.querySelector("#theme-line-chart"),
+    detailRate: root.querySelector("#theme-rate-chart"),
+    detailStocks: root.querySelector("#theme-stocks"),
+    summary: root.querySelector("#flow-summary"),
+    expand: root.querySelector("#flow-expand"),
     detailHint: root.querySelector("#theme-hint"),
     themeBar: root.querySelector("#theme-bar"),
     themeList: root.querySelector("#theme-list"),
@@ -31,6 +36,15 @@
   try { activeTheme = sessionStorage.getItem("simFlowTheme"); } catch { /* storage unavailable */ }
   let activeMarket = "us";
   try { activeMarket = sessionStorage.getItem("simFlowMarket") || "us"; } catch { /* storage unavailable */ }
+  let themeRegion = "us";
+  try { themeRegion = sessionStorage.getItem("simFlowRegion") === "jp" ? "jp" : "us"; } catch { /* storage unavailable */ }
+  let stocksById = null; // site stocks, for "related stocks" links in theme detail
+
+  // Theme sets: US theme ETFs, and Japanese themes built from baskets of representative stocks.
+  const regionThemes = (region = themeRegion) => (region === "jp" ? data.themesJp : data.themes) || [];
+  const regionBaseline = () => (themeRegion === "jp" ? data.themesJpBaseline : data.themeBaseline);
+  const regionStatus = () => (themeRegion === "jp" ? data.themesJpStatus : data.themesStatus);
+  const allThemes = () => [...(data.themes || []), ...(data.themesJp || [])];
 
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -238,12 +252,78 @@
     renderLine(market, els.lineChart);
   }
 
+  // Rolling 5-day inflow rate (net / traded value). Above the 0% line = buying outweighs selling.
+  // Shows whether a theme's move is a lasting trend or a one-off spike.
+  function renderRateLine(theme, el) {
+    const series = theme.rateSeries || [];
+    if (series.length < 2) { el.innerHTML = '<p class="flow-chart-empty">推移データがありません</p>'; return; }
+    const width = Math.max(280, Math.round(el.clientWidth || 640));
+    const height = width < 480 ? 150 : 180;
+    const pad = { top: 12, right: 10, bottom: 22, left: 34 };
+    const plotW = width - pad.left - pad.right;
+    const plotH = height - pad.top - pad.bottom;
+    const values = series.map((p) => p.rate);
+    const hi = Math.max(0.1, ...values);
+    const lo = Math.min(-0.1, ...values);
+    const span = hi - lo || 1;
+    const x = (i) => pad.left + (i / (series.length - 1)) * plotW;
+    const y = (v) => pad.top + ((hi - v) / span) * plotH;
+    const zeroY = y(0);
+    const line = `M${series.map((p, i) => `${x(i).toFixed(1)},${y(p.rate).toFixed(1)}`).join("L")}`;
+    const area = `${line}L${x(series.length - 1).toFixed(1)},${zeroY.toFixed(1)}L${x(0).toFixed(1)},${zeroY.toFixed(1)}Z`;
+    const uid = `${el.id}-${theme.id}`;
+    const tickEvery = Math.ceil(series.length / 5);
+    const ticks = series.map((point, i) => (i % tickEvery === 0 || i === series.length - 1)
+      ? `<text x="${x(i).toFixed(1)}" y="${height - 6}" text-anchor="${i === 0 ? "start" : i === series.length - 1 ? "end" : "middle"}">${formatShortDate(point.date)}</text>` : "").join("");
+    const last = series[series.length - 1];
+    el.innerHTML = `
+      <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(theme.label)}の流入率（5日平均）の推移。最新 ${pct(last.rate)}。">
+        <defs>
+          <clipPath id="${uid}-above"><rect x="0" y="0" width="${width}" height="${zeroY.toFixed(1)}"></rect></clipPath>
+          <clipPath id="${uid}-below"><rect x="0" y="${zeroY.toFixed(1)}" width="${width}" height="${(height - zeroY).toFixed(1)}"></rect></clipPath>
+        </defs>
+        <path class="area-in" d="${area}" clip-path="url(#${uid}-above)"></path>
+        <path class="area-out" d="${area}" clip-path="url(#${uid}-below)"></path>
+        <line class="zero" x1="${pad.left}" x2="${width - pad.right}" y1="${zeroY.toFixed(1)}" y2="${zeroY.toFixed(1)}"></line>
+        <text class="axis-label" x="${pad.left - 4}" y="${(y(hi) + 4).toFixed(1)}" text-anchor="end">${pct(hi)}</text>
+        <text class="axis-label" x="${pad.left - 4}" y="${(zeroY + 3).toFixed(1)}" text-anchor="end">0%</text>
+        <text class="axis-label" x="${pad.left - 4}" y="${y(lo).toFixed(1)}" text-anchor="end">${pct(lo)}</text>
+        <path class="flow-line" d="${line}"></path>
+        <circle class="flow-end" cx="${x(series.length - 1).toFixed(1)}" cy="${y(last.rate).toFixed(1)}" r="4"></circle>
+        <g class="crosshair" hidden><line y1="${pad.top}" y2="${pad.top + plotH}"></line><circle r="4"></circle></g>
+        <g class="ticks">${ticks}</g>
+        <rect class="hit" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}"></rect>
+      </svg>`;
+    const svg = el.querySelector("svg");
+    const hit = svg.querySelector(".hit");
+    const cross = svg.querySelector(".crosshair");
+    const pick = (event) => {
+      const box = svg.getBoundingClientRect();
+      const px = ((event.clientX - box.left) / box.width) * width;
+      const i = Math.max(0, Math.min(series.length - 1, Math.round(((px - pad.left) / plotW) * (series.length - 1))));
+      const point = series[i];
+      cross.hidden = false;
+      cross.querySelector("line").setAttribute("x1", x(i));
+      cross.querySelector("line").setAttribute("x2", x(i));
+      cross.querySelector("circle").setAttribute("cx", x(i));
+      cross.querySelector("circle").setAttribute("cy", y(point.rate));
+      showTooltip(event, `<strong>${escapeHtml(point.date)}まで5日</strong><span>流入率 ${pct(point.rate)}</span>`);
+    };
+    hit.addEventListener("pointermove", pick);
+    hit.addEventListener("pointerdown", pick);
+    hit.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "touch") return;
+      cross.hidden = true;
+      hideTooltip();
+    });
+  }
+
   const mobileQuery = window.matchMedia("(max-width: 760px)");
 
   // The bar shows the biggest inflow themes by name; the rest of the inflow is folded into
   // "その他" so every visible segment is wide enough to label (fewer, wider on phones).
   function renderThemeBar() {
-    const themes = data.themes || [];
+    const themes = regionThemes();
     const inflow = themes.filter((t) => t.share > 0);
     if (!inflow.length) {
       els.themeBar.innerHTML = '<p class="theme-bar-empty">直近5日は資金が流入しているテーマがありません</p>';
@@ -310,6 +390,10 @@
     reversing: { label: "流出に転換", cls: "rev" }
   };
   const trendOf = (theme) => TRENDS[theme.trend] || TRENDS.steady;
+  // How many trading days in a row the theme has carried its current label (needs history).
+  const streakText = (theme) => (theme.trend && theme.trend !== "steady" && theme.trendStreak >= 2
+    ? `${theme.trendStreak >= 10 ? "10日以上" : `${theme.trendStreak}日`}連続` : "");
+  const surgeText = (theme) => (typeof theme.volumeSurge === "number" ? `平常の${theme.volumeSurge.toFixed(1)}倍` : "—");
   const pts = (diff) => `${diff > 0 ? "+" : diff < 0 ? "−" : "±"}${Math.abs(Math.round((diff || 0) * 100))}pt`;
   const pct = (ratio) => `${ratio > 0 ? "+" : ratio < 0 ? "−" : "±"}${Math.abs(Math.round((ratio || 0) * 100))}%`;
 
@@ -327,6 +411,19 @@
         renderThemes();
       };
     });
+    const regionTabs = root.querySelector("#theme-region-tabs");
+    regionTabs.hidden = !(data.themesJp || []).length;
+    regionTabs.querySelectorAll(".flow-tab").forEach((button) => {
+      const on = button.dataset.region === themeRegion;
+      button.classList.toggle("is-active", on);
+      button.setAttribute("aria-pressed", String(on));
+      button.onclick = () => {
+        themeRegion = button.dataset.region;
+        try { sessionStorage.setItem("simFlowRegion", themeRegion); } catch { /* ignore */ }
+        renderThemes();
+        if (!regionThemes().some((t) => t.id === activeTheme)) renderThemeDetail(false);
+      };
+    });
     root.querySelector("#theme-amount-view").hidden = themeMode !== "amount";
     root.querySelector("#theme-trend-view").hidden = themeMode !== "trend";
     els.themeList.classList.toggle("mode-trend", themeMode === "trend");
@@ -337,20 +434,26 @@
   function renderTrendSummary(themes) {
     const rising = themes.filter((t) => t.trend === "new" || t.trend === "accelerating").slice(0, 5);
     const falling = themes.filter((t) => t.trend === "reversing" || t.trend === "fading").slice(-3).reverse();
-    const chip = (t) => `<button type="button" class="trend-chip is-${trendOf(t).cls}" data-id="${escapeHtml(t.id)}">${escapeHtml(t.short || t.label)}<small>${pct(t.flowRatioPrior20d)}→${pct(t.flowRatio5d)}・中央値比${pts(t.flowAccelVsThemes)}</small></button>`;
+    const hot = themes.filter((t) => t.attention && !rising.includes(t)).slice(0, 3);
+    const chip = (t) => {
+      const extra = [streakText(t) ? `${trendOf(t).label}${streakText(t)}` : "", t.attention ? "売買急増" : ""].filter(Boolean).join("・");
+      return `<button type="button" class="trend-chip is-${trendOf(t).cls}" data-id="${escapeHtml(t.id)}">${escapeHtml(t.short || t.label)}${extra ? `<em>${extra}</em>` : ""}<small>${pct(t.flowRatioPrior20d)}→${pct(t.flowRatio5d)}・中央値比${pts(t.flowAccelVsThemes)}</small></button>`;
+    };
     const view = root.querySelector("#theme-trend-view");
-    const base = data.themeBaseline;
-    const baseline = base ? `<p class="trend-baseline">比較の基準（${(data.themes || []).length}テーマの中央値）: 流入率 ${pct(base.flowRatioPrior20d)} → ${pct(base.flowRatio5d)}（変化 ${pts(base.flowAccel)}）。これより大きく上がったテーマが「加速・新たに流入」です。</p>` : "";
+    const base = regionBaseline();
+    const hotGroup = hot.length ? `<div class="trend-group"><p class="trend-heading is-hot">売買代金が急に増えているテーマ</p><div class="trend-chips">${hot.map(chip).join("")}</div></div>` : "";
+    const baseline = base ? `<p class="trend-baseline">比較の基準（${themes.length}テーマの中央値）: 流入率 ${pct(base.flowRatioPrior20d)} → ${pct(base.flowRatio5d)}（変化 ${pts(base.flowAccel)}）。これより大きく上がったテーマが「加速・新たに流入」です。</p>` : "";
     view.innerHTML = `${baseline}
       <div class="trend-group"><p class="trend-heading is-up">資金が向かい始めているテーマ</p>
         <div class="trend-chips">${rising.length ? rising.map(chip).join("") : '<span class="trend-none">目立った加速はありません</span>'}</div></div>
       <div class="trend-group"><p class="trend-heading is-down">出遅れている・勢いが落ちているテーマ</p>
-        <div class="trend-chips">${falling.length ? falling.map(chip).join("") : '<span class="trend-none">目立った減速はありません</span>'}</div></div>`;
+        <div class="trend-chips">${falling.length ? falling.map(chip).join("") : '<span class="trend-none">目立った減速はありません</span>'}</div></div>${hotGroup}`;
     view.querySelectorAll(".trend-chip").forEach((node) => bindSelect(node, node.dataset.id));
   }
 
   function renderThemes() {
-    const all = data.themes || [];
+    if (themeRegion === "jp" && !(data.themesJp || []).length) themeRegion = "us";
+    const all = regionThemes();
     if (!all.length) {
       els.themeBar.innerHTML = "";
       els.themeList.innerHTML = '<li class="theme-empty">テーマデータを取得できませんでした</li>';
@@ -371,12 +474,12 @@
       return `<li class="theme-row${index >= 10 ? " is-extra" : ""}" data-id="${escapeHtml(theme.id)}" tabindex="0" role="button" aria-label="${escapeHtml(theme.label)}の資金フローを表示">
           <span class="theme-rank">${index + 1}</span>
           <span class="theme-swatch is-${trendMode ? trend.cls : inflow ? "in" : "out"}" aria-hidden="true"></span>
-          <span class="theme-name">${escapeHtml(theme.label)} <small>${escapeHtml(theme.symbol)}</small></span>
+          <span class="theme-name">${escapeHtml(theme.label)}${theme.attention ? ' <span class="attention-badge" title="売買代金が平常の1.5倍以上で、買いが優勢">売買急増</span>' : ""} <small>${escapeHtml(theme.symbol)}</small></span>
           <span class="theme-share amount-only">${inflow ? `${theme.share.toFixed(1)}%` : "—"}</span>
           <span class="theme-amount amount-only is-${inflow ? "in" : "out"}">${formatMoney(theme.net5d, theme.currency)}</span>
           <span class="theme-state amount-only is-${state.key}" title="流入率（5日の純流入÷売買代金）">${pct(theme.flowRatio5d)}</span>
           <span class="theme-rate trend-only" title="流入率（前20日→直近5日）">${pct(theme.flowRatioPrior20d)}<span aria-hidden="true">→</span><strong class="is-${state.key}">${pct(theme.flowRatio5d)}</strong></span>
-          <span class="trend-badge trend-only is-${trend.cls}">${trend.label}</span>
+          <span class="trend-badge trend-only is-${trend.cls}">${trend.label}${streakText(theme) ? `<small>${streakText(theme)}</small>` : ""}</span>
         </li>`;
     }).join("");
     els.themeList.querySelectorAll(".theme-row").forEach((row) => bindSelect(row, row.dataset.id));
@@ -392,12 +495,16 @@
         more.textContent = expanded ? "上位10テーマだけ表示" : `すべてのテーマを見る（${themes.length}）`;
       };
     }
-    root.querySelector("#theme-count").textContent = String(all.length);
+    root.querySelector("#theme-source").textContent = themeRegion === "jp"
+      ? `日本株テーマ ${all.length}（代表銘柄の合計）` : `米国上場テーマETF ${all.length}本`;
+    root.querySelector("#theme-note-region").textContent = themeRegion === "jp"
+      ? "日本株テーマはETFではなく、各テーマの代表銘柄3〜5社の売買を合計した推定です。売買代金の大きい銘柄（例: 半導体のキオクシア）ほど金額シェアに強く効くため、規模に左右されない「勢い（流入率）」もあわせて見てください。"
+      : "半導体（SMH）など時価総額加重のETFは大型株の比重が高く、AI・ソフトウェアなど他テーマと銘柄が重なることがあります。ロボット（ROBO）とクラウド（WCLD）は重なりを減らすため均等配分型のETFを使っています。";
     root.querySelector("#theme-sub-amount").hidden = trendMode;
     root.querySelector("#theme-sub-trend").hidden = !trendMode;
     root.querySelector("#theme-note-amount").hidden = trendMode;
     root.querySelector("#theme-note-trend").hidden = !trendMode;
-    if (data.themesStatus === "stale") els.themeNote.textContent = "最新の取得に失敗したため前回値を表示しています。";
+    els.themeNote.textContent = regionStatus() === "stale" ? "最新の取得に失敗したため前回値を表示しています。" : "";
     if (activeTheme && all.some((t) => t.id === activeTheme)) renderThemeDetail(false);
   }
 
@@ -415,7 +522,7 @@
   }
 
   function renderThemeDetail(scroll) {
-    const theme = (data.themes || []).find((t) => t.id === activeTheme);
+    const theme = regionThemes().find((t) => t.id === activeTheme);
     root.querySelectorAll(".theme-seg, .theme-row, .trend-chip").forEach((node) => {
       const on = Boolean(theme) && node.dataset.id === theme.id;
       node.classList.toggle("is-selected", on);
@@ -435,10 +542,100 @@
       <div><dt>直近5日</dt><dd class="is-${short.key}">${short.label}（買い越し ${formatMoney(theme.net5d ?? 0, theme.currency)}）</dd></div>
       <div><dt>20日</dt><dd class="is-${long.key}">${long.label}（${formatMoney(theme.net20d ?? 0, theme.currency)}）</dd></div>
       <div><dt>流入率</dt><dd>${typeof theme.flowRatioPrior20d === "number" ? `${pct(theme.flowRatioPrior20d)} → ` : ""}<span class="is-${short.key}">${pct(theme.flowRatio5d)}</span>${theme.trend ? `（${trendOf(theme).label}${typeof theme.flowAccelVsThemes === "number" ? `・中央値比 ${pts(theme.flowAccelVsThemes)}` : ""}）` : ""}</dd></div>
-      <div><dt>流入シェア</dt><dd>${theme.share > 0 ? `${theme.share.toFixed(1)}%` : "—（流出）"}</dd></div>`;
+      <div><dt>流入シェア</dt><dd>${theme.share > 0 ? `${theme.share.toFixed(1)}%` : "—（流出）"}</dd></div>
+      ${Array.isArray(theme.trendHistory) ? `<div><dt>勢いの履歴（10日）</dt><dd>${trendHistoryHtml(theme)}${streakText(theme) ? ` ${trendOf(theme).label}${streakText(theme)}` : ""}<span class="trend-history-note">右が最新・緑=流入へ／赤=流出へ</span></dd></div>` : ""}
+      ${typeof theme.volumeSurge === "number" ? `<div><dt>売買代金</dt><dd class="${theme.attention ? "is-hot" : ""}">${surgeText(theme)}${theme.attention ? "（注目度が急上昇）" : ""}</dd></div>` : ""}`;
     renderBars(theme, els.detailBars);
     renderLine(theme, els.detailLine);
+    renderRateLine(theme, els.detailRate);
+    renderRelatedStocks(theme);
     if (scroll) els.detail.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  // Oldest → newest, one square per trading day, coloured by that day's trend label.
+  function trendHistoryHtml(theme) {
+    const cells = theme.trendHistory.map((key, i) => {
+      const t = TRENDS[key] || TRENDS.steady;
+      const back = theme.trendHistory.length - 1 - i;
+      return `<span class="trend-cell is-${t.cls}" title="${back ? `${back}日前` : "最新"}: ${t.label}"></span>`;
+    }).join("");
+    return `<span class="trend-history" role="img" aria-label="直近10営業日の勢い: ${theme.trendHistory.map((k) => (TRENDS[k] || TRENDS.steady).label).join("、")}">${cells}</span>`;
+  }
+
+  function renderRelatedStocks(theme) {
+    const ids = theme.stocks || [];
+    const stocks = stocksById ? ids.map((id) => stocksById.get(id)).filter(Boolean) : [];
+    els.detailStocks.hidden = !stocks.length;
+    if (!stocks.length) { els.detailStocks.innerHTML = ""; return; }
+    els.detailStocks.innerHTML = `<p class="theme-stocks-title">このテーマに関連する掲載銘柄</p>
+      <ul>${stocks.map((stock) => {
+        const report = stock.reports?.company;
+        const label = `${escapeHtml(stock.name)} <small>${escapeHtml(stock.ticker || "")}</small>`;
+        return `<li>${report?.available && report.path ? `<a href="${escapeHtml(report.path)}">${label}</a>` : `<span>${label}</span>`}</li>`;
+      }).join("")}</ul>`;
+  }
+
+  async function loadStocks() {
+    try {
+      const response = await fetch(STOCKS_URL, { cache: "no-cache" });
+      if (!response.ok) return;
+      const payload = await response.json();
+      stocksById = new Map((payload.stocks || []).map((stock) => [stock.id, stock]));
+      if (activeTheme) renderThemeDetail(false);
+    } catch { /* related stocks are optional */ }
+  }
+
+  // Phones: a two-line summary first, so the stock list is not pushed far down the page.
+  // The full charts and theme list open with "グラフと全テーマを見る".
+  let expanded = false;
+  try { expanded = sessionStorage.getItem("simFlowExpanded") === "1"; } catch { /* storage unavailable */ }
+
+  function setExpanded(next) {
+    expanded = next;
+    try { sessionStorage.setItem("simFlowExpanded", next ? "1" : "0"); } catch { /* ignore */ }
+    root.classList.toggle("is-expanded", expanded);
+    els.expand.setAttribute("aria-expanded", String(expanded));
+    els.expand.textContent = expanded ? "要約だけ表示" : "グラフと全テーマを見る";
+    if (expanded) {
+      renderChart(data.markets.find((m) => m.id === activeMarket));
+      if (themeMode === "amount") renderThemeBar();
+      if (activeTheme) renderThemeDetail(false);
+    }
+  }
+
+  function renderSummary() {
+    const rows = data.markets.map((market) => {
+      const state = flowState(market.flowRatio5d);
+      const word = state.key === "in" ? "買い優勢" : state.key === "out" ? "売り優勢" : "拮抗";
+      return `<div class="summary-market"><span>${escapeHtml(market.label)}</span><strong class="is-${state.key}">${word}</strong><span>買い圧力 ${formatPct(market.flowRatio5d)}</span></div>`;
+    }).join("");
+    const picks = [];
+    for (const region of ["us", "jp"]) {
+      const themes = regionThemes(region);
+      const rising = themes.filter((t) => t.trend === "new" || t.trend === "accelerating")
+        .sort((a, b) => (b.flowAccelVsThemes ?? 0) - (a.flowAccelVsThemes ?? 0)).slice(0, 2);
+      rising.forEach((t) => picks.push({ theme: t, region }));
+    }
+    const chips = picks.map(({ theme, region }) => `<button type="button" class="summary-chip" data-id="${escapeHtml(theme.id)}" data-region="${region}">
+        <span>${region === "jp" ? "日本" : "米国"}</span>${escapeHtml(theme.short || theme.label)}<small>${trendOf(theme).label}${streakText(theme) ? `・${streakText(theme)}` : ""}</small></button>`).join("");
+    els.summary.innerHTML = `<div class="summary-markets">${rows}</div>
+      <p class="summary-heading">資金が向かい始めているテーマ</p>
+      <div class="summary-chips">${chips || '<span class="trend-none">目立った加速はありません</span>'}</div>`;
+    els.summary.querySelectorAll(".summary-chip").forEach((node) => {
+      node.addEventListener("click", () => {
+        themeRegion = node.dataset.region;
+        themeMode = "trend";
+        activeTheme = node.dataset.id;
+        try {
+          sessionStorage.setItem("simFlowRegion", themeRegion);
+          sessionStorage.setItem("simFlowThemeMode", themeMode);
+          sessionStorage.setItem("simFlowTheme", activeTheme);
+        } catch { /* ignore */ }
+        setExpanded(true);
+        renderThemes();
+        renderThemeDetail(true);
+      });
+    });
   }
 
   function renderUpdated() {
@@ -455,6 +652,10 @@
       if (!Array.isArray(data.markets) || !data.markets.length) throw new Error("no market data");
       renderMarket();
       renderThemes();
+      renderSummary();
+      els.expand.addEventListener("click", () => setExpanded(!expanded));
+      setExpanded(expanded);
+      loadStocks();
       mobileQuery.addEventListener?.("change", () => { if (themeMode === "amount") renderThemeBar(); renderThemeDetail(false); });
       renderUpdated();
       root.classList.remove("is-loading");
