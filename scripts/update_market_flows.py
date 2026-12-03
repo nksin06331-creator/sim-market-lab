@@ -12,7 +12,7 @@ Method (estimate, not reported fund flows):
   Positive net means money flowed in on balance, negative means it flowed out.
 
   Market panel: broad-market ETFs (S&P 500 for the US, TOPIX for Japan).
-  Theme bar: each theme ETF's buy ratio over the last 5 trading days
+  Theme bar: each of ~30 US-listed theme ETFs's buy ratio over the last 5 trading days
   (buy / (buy + sell), 0-1) normalised so that all themes sum to 100.
   A theme with more buying pressure gets a wider share; equal pressure
   gives equal shares. Raw traded value is not used for the share, because
@@ -52,14 +52,36 @@ MARKETS = [
 THEMES = [
     {"id": "semiconductor", "short": "半導体", "label": "半導体", "symbol": "SMH"},
     {"id": "software", "short": "AIソフト", "label": "AI・ソフトウェア", "symbol": "IGV"},
+    {"id": "cloud", "short": "クラウド", "label": "クラウド", "symbol": "SKYY"},
     {"id": "cybersecurity", "short": "サイバー", "label": "サイバーセキュリティ", "symbol": "CIBR"},
+    {"id": "robotics", "short": "ロボット", "label": "ロボティクス・AI", "symbol": "BOTZ"},
     {"id": "quantum", "short": "量子", "label": "量子コンピュータ", "symbol": "QTUM"},
+    {"id": "fintech", "short": "フィンテック", "label": "フィンテック", "symbol": "FINX"},
+    {"id": "crypto", "short": "暗号資産", "label": "ビットコイン", "symbol": "IBIT"},
+    {"id": "internet", "short": "ネット", "label": "インターネット", "symbol": "FDN"},
+    {"id": "china-tech", "short": "中国ネット", "label": "中国インターネット", "symbol": "KWEB"},
     {"id": "space", "short": "宇宙", "label": "宇宙", "symbol": "UFO"},
     {"id": "defense", "short": "防衛", "label": "防衛・航空", "symbol": "ITA"},
     {"id": "nuclear", "short": "原子力", "label": "原子力・ウラン", "symbol": "URA"},
     {"id": "grid", "short": "電力網", "label": "電力インフラ", "symbol": "GRID"},
+    {"id": "infrastructure", "short": "インフラ", "label": "米国インフラ", "symbol": "PAVE"},
+    {"id": "clean-energy", "short": "クリーン", "label": "クリーンエネルギー", "symbol": "ICLN"},
+    {"id": "solar", "short": "太陽光", "label": "太陽光", "symbol": "TAN"},
+    {"id": "battery", "short": "EV電池", "label": "EV・リチウム電池", "symbol": "LIT"},
+    {"id": "oil-gas", "short": "石油", "label": "石油・ガス", "symbol": "XLE"},
+    {"id": "gold-miners", "short": "金鉱株", "label": "金鉱株", "symbol": "GDX"},
+    {"id": "metals-mining", "short": "資源", "label": "金属・鉱業", "symbol": "XME"},
     {"id": "biotech", "short": "バイオ", "label": "バイオ", "symbol": "XBI"},
     {"id": "healthcare", "short": "医療", "label": "ヘルスケア", "symbol": "XLV"},
+    {"id": "medical-devices", "short": "医療機器", "label": "医療機器", "symbol": "IHI"},
+    {"id": "banks", "short": "銀行", "label": "大手銀行", "symbol": "KBE"},
+    {"id": "regional-banks", "short": "地銀", "label": "地方銀行", "symbol": "KRE"},
+    {"id": "reit", "short": "REIT", "label": "不動産REIT", "symbol": "VNQ"},
+    {"id": "homebuilders", "short": "住宅", "label": "住宅建設", "symbol": "ITB"},
+    {"id": "retail", "short": "小売", "label": "小売", "symbol": "XRT"},
+    {"id": "consumer-staples", "short": "必需品", "label": "生活必需品", "symbol": "XLP"},
+    {"id": "utilities", "short": "公益", "label": "公益（電力・ガス）", "symbol": "XLU"},
+    {"id": "transport", "short": "運輸", "label": "運輸", "symbol": "IYT"},
 ]
 
 

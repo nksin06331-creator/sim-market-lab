@@ -39,10 +39,11 @@
         <article class="flow-card" aria-labelledby="theme-title">
           <div class="flow-card-head">
             <h3 id="theme-title">テーマ別の資金シェア</h3>
-            <p class="flow-card-sub">米国上場テーマETF・全体＝100％・直近5営業日</p>
+            <p class="flow-card-sub">米国上場テーマETF <span id="theme-count">—</span>本・全体＝100％・直近5営業日</p>
           </div>
           <div id="theme-bar" class="theme-bar" aria-label="テーマ別資金シェアの100％積み上げバー"></div>
           <ol id="theme-list" class="theme-list"></ol>
+          <button id="theme-more" class="theme-more" type="button" aria-expanded="false" aria-controls="theme-list" hidden></button>
           <p class="flow-note"><span id="theme-note"></span>各テーマETFの買い比率を合計100％に正規化。買いが強いテーマほど幅が広がります。色は流入超（緑）・流出超（赤）、▲▼は前20営業日比のシェア変化です。</p>
         </article>
       </div>
