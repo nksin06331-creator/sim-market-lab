@@ -212,6 +212,70 @@
     renderLine(market, els.lineChart);
   }
 
+  const mobileQuery = window.matchMedia("(max-width: 760px)");
+
+  // The bar shows the biggest inflow themes by name; the rest of the inflow is folded into
+  // "その他" so every visible segment is wide enough to label (fewer, wider on phones).
+  function renderThemeBar() {
+    const themes = data.themes || [];
+    const inflow = themes.filter((t) => t.share > 0);
+    if (!inflow.length) {
+      els.themeBar.innerHTML = '<p class="theme-bar-empty">直近5日は資金が流入しているテーマがありません</p>';
+      return;
+    }
+    const mobile = mobileQuery.matches;
+    const maxShown = mobile ? 5 : 10;
+    const minShare = mobile ? 8 : 3;
+    const shown = [];
+    for (const theme of inflow) {
+      if (shown.length >= maxShown || (shown.length > 0 && theme.share < minShare)) break;
+      shown.push(theme);
+    }
+    const rest = inflow.slice(shown.length);
+    const restShare = rest.reduce((sum, t) => sum + t.share, 0);
+
+    const segments = shown.map((theme) => {
+      return `<div class="theme-seg is-in" style="flex-grow:${theme.share}" tabindex="0" role="button"
+          data-id="${escapeHtml(theme.id)}" aria-label="${escapeHtml(theme.label)} 流入シェア${theme.share.toFixed(1)}%">
+          <span class="theme-seg-name">${escapeHtml(theme.short || theme.label)}</span><span class="theme-seg-share">${theme.share.toFixed(0)}%</span>
+        </div>`;
+    });
+    if (rest.length) {
+      segments.push(`<div class="theme-seg is-other" style="flex-grow:${restShare}" tabindex="0" role="button" data-other="1"
+          aria-label="その他${rest.length}テーマ ${restShare.toFixed(1)}%">
+          <span class="theme-seg-name">その他${rest.length}</span><span class="theme-seg-share">${restShare.toFixed(0)}%</span>
+        </div>`);
+    }
+    els.themeBar.innerHTML = segments.join("");
+
+    els.themeBar.querySelectorAll(".theme-seg").forEach((seg) => {
+      let html;
+      if (seg.dataset.other) {
+        html = `<strong>その他 ${rest.length}テーマ</strong><span>${rest.map((t) => escapeHtml(t.short || t.label)).join("・")}</span>`;
+        seg.addEventListener("click", () => {
+          els.themeList.classList.add("is-expanded");
+          const more = root.querySelector("#theme-more");
+          if (more) { more.setAttribute("aria-expanded", "true"); more.textContent = "上位10テーマだけ表示"; }
+          els.themeList.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        });
+      } else {
+        const theme = themes.find((t) => t.id === seg.dataset.id);
+        html = `<strong>${escapeHtml(theme.label)}（${escapeHtml(theme.symbol)}）</strong>`
+          + `<span>流入シェア ${theme.share.toFixed(1)}%</span>`
+          + `<span>5日の流入額 ${formatMoney(theme.net5d, theme.currency)}</span>`;
+        bindSelect(seg, theme.id);
+      }
+      seg.addEventListener("pointermove", (event) => showTooltip(event, html));
+      seg.addEventListener("pointerleave", hideTooltip);
+      const fit = () => {
+        seg.classList.toggle("is-compact", seg.clientWidth < 44);
+        seg.classList.toggle("is-narrow", seg.clientWidth < 28);
+      };
+      fit();
+      new ResizeObserver(fit).observe(seg);
+    });
+  }
+
   function renderThemes() {
     const themes = data.themes || [];
     if (!themes.length) {
@@ -219,47 +283,17 @@
       els.themeList.innerHTML = '<li class="theme-empty">テーマデータを取得できませんでした</li>';
       return;
     }
-    // Color shows direction (inflow green / outflow red); intensity follows strength.
-    els.themeBar.innerHTML = themes.map((theme) => {
-      const state = flowState(theme.flowRatio5d);
-      const strength = Math.min(1, Math.abs(theme.flowRatio5d) / 0.6);
-      const alpha = state.key === "flat" ? 1 : (0.35 + 0.65 * strength).toFixed(2);
-      const dim = state.key !== "flat" && Number(alpha) < 0.6 ? " is-dim" : "";
-      return `<div class="theme-seg is-${state.key}${dim}" style="flex-grow:${theme.share};--seg-alpha:${alpha}" tabindex="0" role="button"
-          data-id="${escapeHtml(theme.id)}" aria-label="${escapeHtml(theme.label)} ${theme.share.toFixed(1)}%">
-          <span class="theme-seg-name">${escapeHtml(theme.short || theme.label)}</span><span class="theme-seg-share">${theme.share.toFixed(1)}%</span>
-        </div>`;
-    }).join("");
-
-    els.themeBar.querySelectorAll(".theme-seg").forEach((seg) => {
-      const theme = themes.find((t) => t.id === seg.dataset.id);
-      const state = flowState(theme.flowRatio5d);
-      const html = `<strong>${escapeHtml(theme.label)}（${escapeHtml(theme.symbol)}）</strong>`
-        + `<span>シェア ${theme.share.toFixed(1)}%（前20日比 ${theme.shareChange >= 0 ? "+" : "−"}${Math.abs(theme.shareChange).toFixed(1)}pt）</span>`
-        + `<span>買い圧力 ${formatPct(theme.flowRatio5d)}・${state.label}</span>`;
-      seg.addEventListener("pointermove", (event) => showTooltip(event, html));
-      seg.addEventListener("pointerleave", hideTooltip);
-      bindSelect(seg, theme.id);
-      // Hide the inside label when the segment is too narrow to hold it.
-      const fit = () => {
-        seg.classList.toggle("is-compact", seg.clientWidth < 36);
-        seg.classList.toggle("is-narrow", seg.clientWidth < 26);
-      };
-      fit();
-      new ResizeObserver(fit).observe(seg);
-    });
+    renderThemeBar();
 
     els.themeList.innerHTML = themes.map((theme, index) => {
       const state = flowState(theme.flowRatio5d);
-      const delta = theme.shareChange;
-      const deltaCls = delta > 0.05 ? "up" : delta < -0.05 ? "down" : "flat";
-      const arrow = deltaCls === "up" ? "▲" : deltaCls === "down" ? "▼" : "±";
+      const inflow = theme.net5d > 0;
       return `<li class="theme-row${index >= 10 ? " is-extra" : ""}" data-id="${escapeHtml(theme.id)}" tabindex="0" role="button" aria-label="${escapeHtml(theme.label)}の資金フローを表示">
           <span class="theme-rank">${index + 1}</span>
-          <span class="theme-swatch is-${state.key}" aria-hidden="true"></span>
+          <span class="theme-swatch is-${inflow ? "in" : "out"}" aria-hidden="true"></span>
           <span class="theme-name">${escapeHtml(theme.label)} <small>${escapeHtml(theme.symbol)}</small></span>
-          <span class="theme-share">${theme.share.toFixed(1)}%</span>
-          <span class="theme-delta is-${deltaCls}" title="前20日比">${arrow}${Math.abs(delta).toFixed(1)}pt</span>
+          <span class="theme-share">${inflow ? `${theme.share.toFixed(1)}%` : "—"}</span>
+          <span class="theme-amount is-${inflow ? "in" : "out"}">${formatMoney(theme.net5d, theme.currency)}</span>
           <span class="theme-state is-${state.key}">${state.label}</span>
         </li>`;
     }).join("");
@@ -277,6 +311,7 @@
     root.querySelector("#theme-count").textContent = String(themes.length);
     if (data.themesStatus === "stale") els.themeNote.textContent = "最新の取得に失敗したため前回値を表示しています。";
     if (activeTheme && themes.some((t) => t.id === activeTheme)) renderThemeDetail(false);
+    mobileQuery.addEventListener?.("change", () => { renderThemeBar(); renderThemeDetail(false); });
   }
 
   function bindSelect(node, id) {
@@ -312,7 +347,7 @@
     els.detailStats.innerHTML = `
       <div><dt>直近5日</dt><dd class="is-${short.key}">${short.label} ${formatMoney(theme.net5d ?? 0, theme.currency)}</dd></div>
       <div><dt>20日</dt><dd class="is-${long.key}">${long.label} ${formatMoney(theme.net20d ?? 0, theme.currency)}</dd></div>
-      <div><dt>シェア</dt><dd>${theme.share.toFixed(1)}%</dd></div>`;
+      <div><dt>流入シェア</dt><dd>${theme.share > 0 ? `${theme.share.toFixed(1)}%` : "—（流出）"}</dd></div>`;
     renderBars(theme, els.detailBars);
     renderLine(theme, els.detailLine);
     if (scroll) els.detail.scrollIntoView({ block: "nearest", behavior: "smooth" });

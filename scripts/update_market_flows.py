@@ -12,11 +12,12 @@ Method (estimate, not reported fund flows):
   Positive net means money flowed in on balance, negative means it flowed out.
 
   Market panel: broad-market ETFs (S&P 500 for the US, TOPIX for Japan).
-  Theme bar: each of ~30 US-listed theme ETFs's buy ratio over the last 5 trading days
-  (buy / (buy + sell), 0-1) normalised so that all themes sum to 100.
-  A theme with more buying pressure gets a wider share; equal pressure
-  gives equal shares. Raw traded value is not used for the share, because
-  ETF size would otherwise dominate the result.
+  Theme bar: the estimated net inflow of ~30 US-listed theme ETFs over the
+  last 5 trading days. Total inflow across the themes that took in money = 100;
+  each inflow theme's share is its slice of that money, so the themes money is
+  moving into clearly widen. Themes with net outflow get 0 and are listed as
+  outflows. Larger ETFs move more money, so big themes (e.g. semiconductors)
+  naturally take bigger slices.
 
 These figures are informational and never feed report signals.
 """
@@ -119,8 +120,7 @@ def fetch_bars(symbol: str) -> list[dict[str, Any]]:
     session_end = finite((((result.get("meta") or {}).get("currentTradingPeriod") or {}).get("regular") or {}).get("end"))
     if bars and session_end and time.time() < session_end:
         session_date = datetime.fromtimestamp(session_end, tz=timezone.utc).date().isoformat()
-        last_ts = (result.get("timestamp") or [0])[-1]
-        if datetime.fromtimestamp(last_ts, tz=timezone.utc).date().isoformat() == session_date or bars[-1]["date"] == session_date:
+        if bars[-1]["date"] == session_date:
             bars.pop()
     if len(bars) < LONG_WINDOW:
         raise ValueError(f"not enough bars ({len(bars)})")
@@ -174,10 +174,11 @@ def build_market(spec: dict[str, Any], bars: list[dict[str, Any]]) -> dict[str, 
     }
 
 
-def normalise(themes: list[dict[str, Any]], key: str, out: str) -> None:
-    total = sum(theme[key] for theme in themes)
+def inflow_share(themes: list[dict[str, Any]], key: str, out: str) -> None:
+    """Share of the total net inflow (themes with outflow count as 0)."""
+    total = sum(max(0, theme[key]) for theme in themes)
     for theme in themes:
-        theme[out] = round(theme[key] / total * 100, 2) if total else round(100 / len(themes), 2)
+        theme[out] = round(max(0, theme[key]) / total * 100, 2) if total > 0 else 0.0
 
 
 def build_themes(results: list[tuple[dict[str, Any], list[dict[str, Any]]]]) -> list[dict[str, Any]]:
@@ -185,7 +186,6 @@ def build_themes(results: list[tuple[dict[str, Any], list[dict[str, Any]]]]) -> 
     for spec, bars in results:
         short = window_stats(bars, SHORT_WINDOW)
         long = window_stats(bars, LONG_WINDOW)
-        prior = window_stats(bars[:-SHORT_WINDOW], LONG_WINDOW)
         themes.append({
             **spec,
             "currency": "USD",
@@ -195,14 +195,10 @@ def build_themes(results: list[tuple[dict[str, Any], list[dict[str, Any]]]]) -> 
             "net5d": round(short["net"]),
             "net20d": round(long["net"]),
             "flowRatio20d": round(long["flowRatio"], 4),
-            "buyRatioPrior20d": round(prior["buyRatio"], 4),
             "series": flow_series(bars, with_close=False),
         })
-    normalise(themes, "buyRatio5d", "share")
-    normalise(themes, "buyRatioPrior20d", "sharePrior")
-    for theme in themes:
-        theme["shareChange"] = round(theme["share"] - theme["sharePrior"], 2)
-    themes.sort(key=lambda t: t["share"], reverse=True)
+    inflow_share(themes, "net5d", "share")
+    themes.sort(key=lambda t: t["net5d"], reverse=True)
     return themes
 
 
