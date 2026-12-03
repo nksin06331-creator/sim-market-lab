@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T23:40:19.091630+00:00",
+  "generatedAt": "2026-12-03T00:03:23.985270+00:00",
   "source": "Yahoo Finance chart endpoint (ETF daily bars, provisional)",
   "method": "etf-close-location-money-flow-v1",
   "windows": {
@@ -763,6 +763,32 @@
   "themesStatus": "ok",
   "themes": [
     {
+      "id": "cloud",
+      "short": "クラウド",
+      "label": "クラウド",
+      "symbol": "SKYY",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.857,
+      "flowRatio5d": 0.714,
+      "buyRatioPrior20d": 0.4569,
+      "share": 4.08,
+      "sharePrior": 3.42,
+      "shareChange": 0.66
+    },
+    {
+      "id": "robotics",
+      "short": "ロボット",
+      "label": "ロボティクス・AI",
+      "symbol": "BOTZ",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.8563,
+      "flowRatio5d": 0.7125,
+      "buyRatioPrior20d": 0.3238,
+      "share": 4.08,
+      "sharePrior": 2.42,
+      "shareChange": 1.66
+    },
+    {
       "id": "defense",
       "short": "防衛",
       "label": "防衛・航空",
@@ -771,9 +797,22 @@
       "buyRatio5d": 0.8359,
       "flowRatio5d": 0.6718,
       "buyRatioPrior20d": 0.4406,
-      "share": 11.22,
-      "sharePrior": 10.84,
-      "shareChange": 0.38
+      "share": 3.98,
+      "sharePrior": 3.3,
+      "shareChange": 0.68
+    },
+    {
+      "id": "internet",
+      "short": "ネット",
+      "label": "インターネット",
+      "symbol": "FDN",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.834,
+      "flowRatio5d": 0.6679,
+      "buyRatioPrior20d": 0.3803,
+      "share": 3.97,
+      "sharePrior": 2.85,
+      "shareChange": 1.12
     },
     {
       "id": "space",
@@ -784,9 +823,9 @@
       "buyRatio5d": 0.8322,
       "flowRatio5d": 0.6645,
       "buyRatioPrior20d": 0.4072,
-      "share": 11.17,
-      "sharePrior": 10.02,
-      "shareChange": 1.15
+      "share": 3.96,
+      "sharePrior": 3.05,
+      "shareChange": 0.91
     },
     {
       "id": "biotech",
@@ -797,9 +836,9 @@
       "buyRatio5d": 0.8229,
       "flowRatio5d": 0.6459,
       "buyRatioPrior20d": 0.4985,
-      "share": 11.04,
-      "sharePrior": 12.26,
-      "shareChange": -1.22
+      "share": 3.92,
+      "sharePrior": 3.73,
+      "shareChange": 0.19
     },
     {
       "id": "cybersecurity",
@@ -810,9 +849,9 @@
       "buyRatio5d": 0.8083,
       "flowRatio5d": 0.6166,
       "buyRatioPrior20d": 0.384,
-      "share": 10.85,
-      "sharePrior": 9.45,
-      "shareChange": 1.4
+      "share": 3.85,
+      "sharePrior": 2.87,
+      "shareChange": 0.98
     },
     {
       "id": "quantum",
@@ -823,9 +862,22 @@
       "buyRatio5d": 0.8089,
       "flowRatio5d": 0.6178,
       "buyRatioPrior20d": 0.3625,
-      "share": 10.85,
-      "sharePrior": 8.92,
-      "shareChange": 1.93
+      "share": 3.85,
+      "sharePrior": 2.71,
+      "shareChange": 1.14
+    },
+    {
+      "id": "clean-energy",
+      "short": "クリーン",
+      "label": "クリーンエネルギー",
+      "symbol": "ICLN",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.8085,
+      "flowRatio5d": 0.617,
+      "buyRatioPrior20d": 0.3932,
+      "share": 3.85,
+      "sharePrior": 2.94,
+      "shareChange": 0.91
     },
     {
       "id": "nuclear",
@@ -836,9 +888,22 @@
       "buyRatio5d": 0.7731,
       "flowRatio5d": 0.5461,
       "buyRatioPrior20d": 0.3827,
-      "share": 10.37,
-      "sharePrior": 9.41,
-      "shareChange": 0.96
+      "share": 3.68,
+      "sharePrior": 2.86,
+      "shareChange": 0.82
+    },
+    {
+      "id": "battery",
+      "short": "EV電池",
+      "label": "EV・リチウム電池",
+      "symbol": "LIT",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.7697,
+      "flowRatio5d": 0.5395,
+      "buyRatioPrior20d": 0.3345,
+      "share": 3.67,
+      "sharePrior": 2.5,
+      "shareChange": 1.17
     },
     {
       "id": "semiconductor",
@@ -849,9 +914,22 @@
       "buyRatio5d": 0.7604,
       "flowRatio5d": 0.5208,
       "buyRatioPrior20d": 0.3871,
-      "share": 10.2,
-      "sharePrior": 9.52,
-      "shareChange": 0.68
+      "share": 3.62,
+      "sharePrior": 2.9,
+      "shareChange": 0.72
+    },
+    {
+      "id": "gold-miners",
+      "short": "金鉱株",
+      "label": "金鉱株",
+      "symbol": "GDX",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.7538,
+      "flowRatio5d": 0.5076,
+      "buyRatioPrior20d": 0.4046,
+      "share": 3.59,
+      "sharePrior": 3.03,
+      "shareChange": 0.56
     },
     {
       "id": "software",
@@ -862,9 +940,87 @@
       "buyRatio5d": 0.7465,
       "flowRatio5d": 0.493,
       "buyRatioPrior20d": 0.4115,
-      "share": 10.02,
-      "sharePrior": 10.12,
-      "shareChange": -0.1
+      "share": 3.56,
+      "sharePrior": 3.08,
+      "shareChange": 0.48
+    },
+    {
+      "id": "infrastructure",
+      "short": "インフラ",
+      "label": "米国インフラ",
+      "symbol": "PAVE",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.7382,
+      "flowRatio5d": 0.4765,
+      "buyRatioPrior20d": 0.4085,
+      "share": 3.52,
+      "sharePrior": 3.06,
+      "shareChange": 0.46
+    },
+    {
+      "id": "metals-mining",
+      "short": "資源",
+      "label": "金属・鉱業",
+      "symbol": "XME",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.7286,
+      "flowRatio5d": 0.4571,
+      "buyRatioPrior20d": 0.3812,
+      "share": 3.47,
+      "sharePrior": 2.85,
+      "shareChange": 0.62
+    },
+    {
+      "id": "solar",
+      "short": "太陽光",
+      "label": "太陽光",
+      "symbol": "TAN",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.7266,
+      "flowRatio5d": 0.4531,
+      "buyRatioPrior20d": 0.3825,
+      "share": 3.46,
+      "sharePrior": 2.86,
+      "shareChange": 0.6
+    },
+    {
+      "id": "transport",
+      "short": "運輸",
+      "label": "運輸",
+      "symbol": "IYT",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.7243,
+      "flowRatio5d": 0.4487,
+      "buyRatioPrior20d": 0.4526,
+      "share": 3.45,
+      "sharePrior": 3.39,
+      "shareChange": 0.06
+    },
+    {
+      "id": "utilities",
+      "short": "公益",
+      "label": "公益（電力・ガス）",
+      "symbol": "XLU",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.7131,
+      "flowRatio5d": 0.4262,
+      "buyRatioPrior20d": 0.5137,
+      "share": 3.4,
+      "sharePrior": 3.84,
+      "shareChange": -0.44
+    },
+    {
+      "id": "fintech",
+      "short": "フィンテック",
+      "label": "フィンテック",
+      "symbol": "FINX",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.6491,
+      "flowRatio5d": 0.2982,
+      "buyRatioPrior20d": 0.4107,
+      "share": 3.09,
+      "sharePrior": 3.07,
+      "shareChange": 0.02
     },
     {
       "id": "grid",
@@ -875,9 +1031,74 @@
       "buyRatio5d": 0.6181,
       "flowRatio5d": 0.2362,
       "buyRatioPrior20d": 0.3553,
-      "share": 8.29,
-      "sharePrior": 8.74,
-      "shareChange": -0.45
+      "share": 2.94,
+      "sharePrior": 2.66,
+      "shareChange": 0.28
+    },
+    {
+      "id": "china-tech",
+      "short": "中国ネット",
+      "label": "中国インターネット",
+      "symbol": "KWEB",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.5718,
+      "flowRatio5d": 0.1436,
+      "buyRatioPrior20d": 0.3731,
+      "share": 2.72,
+      "sharePrior": 2.79,
+      "shareChange": -0.07
+    },
+    {
+      "id": "reit",
+      "short": "REIT",
+      "label": "不動産REIT",
+      "symbol": "VNQ",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.5212,
+      "flowRatio5d": 0.0424,
+      "buyRatioPrior20d": 0.5649,
+      "share": 2.48,
+      "sharePrior": 4.23,
+      "shareChange": -1.75
+    },
+    {
+      "id": "crypto",
+      "short": "暗号資産",
+      "label": "ビットコイン",
+      "symbol": "IBIT",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.5019,
+      "flowRatio5d": 0.0037,
+      "buyRatioPrior20d": 0.3963,
+      "share": 2.39,
+      "sharePrior": 2.97,
+      "shareChange": -0.58
+    },
+    {
+      "id": "retail",
+      "short": "小売",
+      "label": "小売",
+      "symbol": "XRT",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.4968,
+      "flowRatio5d": -0.0064,
+      "buyRatioPrior20d": 0.4615,
+      "share": 2.37,
+      "sharePrior": 3.45,
+      "shareChange": -1.08
+    },
+    {
+      "id": "consumer-staples",
+      "short": "必需品",
+      "label": "生活必需品",
+      "symbol": "XLP",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.4864,
+      "flowRatio5d": -0.0272,
+      "buyRatioPrior20d": 0.4936,
+      "share": 2.32,
+      "sharePrior": 3.69,
+      "shareChange": -1.37
     },
     {
       "id": "healthcare",
@@ -888,9 +1109,74 @@
       "buyRatio5d": 0.4461,
       "flowRatio5d": -0.1079,
       "buyRatioPrior20d": 0.4358,
-      "share": 5.99,
-      "sharePrior": 10.72,
-      "shareChange": -4.73
+      "share": 2.12,
+      "sharePrior": 3.26,
+      "shareChange": -1.14
+    },
+    {
+      "id": "medical-devices",
+      "short": "医療機器",
+      "label": "医療機器",
+      "symbol": "IHI",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.4268,
+      "flowRatio5d": -0.1464,
+      "buyRatioPrior20d": 0.5373,
+      "share": 2.03,
+      "sharePrior": 4.02,
+      "shareChange": -1.99
+    },
+    {
+      "id": "banks",
+      "short": "銀行",
+      "label": "大手銀行",
+      "symbol": "KBE",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.3883,
+      "flowRatio5d": -0.2234,
+      "buyRatioPrior20d": 0.3966,
+      "share": 1.85,
+      "sharePrior": 2.97,
+      "shareChange": -1.12
+    },
+    {
+      "id": "homebuilders",
+      "short": "住宅",
+      "label": "住宅建設",
+      "symbol": "ITB",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.3872,
+      "flowRatio5d": -0.2256,
+      "buyRatioPrior20d": 0.5163,
+      "share": 1.84,
+      "sharePrior": 3.86,
+      "shareChange": -2.02
+    },
+    {
+      "id": "regional-banks",
+      "short": "地銀",
+      "label": "地方銀行",
+      "symbol": "KRE",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.3247,
+      "flowRatio5d": -0.3506,
+      "buyRatioPrior20d": 0.3607,
+      "share": 1.55,
+      "sharePrior": 2.7,
+      "shareChange": -1.15
+    },
+    {
+      "id": "oil-gas",
+      "short": "石油",
+      "label": "石油・ガス",
+      "symbol": "XLE",
+      "asOf": "2026-12-02",
+      "buyRatio5d": 0.2815,
+      "flowRatio5d": -0.437,
+      "buyRatioPrior20d": 0.3537,
+      "share": 1.34,
+      "sharePrior": 2.65,
+      "shareChange": -1.31
     }
   ]
 }

@@ -165,8 +165,8 @@
       seg.addEventListener("pointerleave", hideTooltip);
       // Hide the inside label when the segment is too narrow to hold it.
       const fit = () => {
-        seg.classList.toggle("is-compact", seg.clientWidth < 52);
-        seg.classList.toggle("is-narrow", seg.clientWidth < 40);
+        seg.classList.toggle("is-compact", seg.clientWidth < 36);
+        seg.classList.toggle("is-narrow", seg.clientWidth < 26);
       };
       fit();
       new ResizeObserver(fit).observe(seg);
@@ -176,8 +176,8 @@
       const state = flowState(theme.flowRatio5d);
       const delta = theme.shareChange;
       const deltaCls = delta > 0.05 ? "up" : delta < -0.05 ? "down" : "flat";
-      const arrow = deltaCls === "up" ? "▲" : deltaCls === "down" ? "▼" : "―";
-      return `<li>
+      const arrow = deltaCls === "up" ? "▲" : deltaCls === "down" ? "▼" : "±";
+      return `<li${index >= 10 ? ' class="is-extra"' : ""}>
           <span class="theme-rank">${index + 1}</span>
           <span class="theme-swatch is-${state.key}" aria-hidden="true"></span>
           <span class="theme-name">${escapeHtml(theme.label)} <small>${escapeHtml(theme.symbol)}</small></span>
@@ -186,6 +186,17 @@
           <span class="theme-state is-${state.key}">${state.label}</span>
         </li>`;
     }).join("");
+    const more = root.querySelector("#theme-more");
+    if (more) {
+      more.hidden = themes.length <= 10;
+      more.textContent = `すべてのテーマを見る（${themes.length}）`;
+      more.onclick = () => {
+        const expanded = els.themeList.classList.toggle("is-expanded");
+        more.setAttribute("aria-expanded", String(expanded));
+        more.textContent = expanded ? "上位10テーマだけ表示" : `すべてのテーマを見る（${themes.length}）`;
+      };
+    }
+    root.querySelector("#theme-count").textContent = String(themes.length);
     if (data.themesStatus === "stale") els.themeNote.textContent = "最新の取得に失敗したため前回値を表示しています。";
   }
 
