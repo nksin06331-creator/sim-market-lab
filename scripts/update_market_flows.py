@@ -205,13 +205,50 @@ def trend_label(now: float, prior: float, rel_accel: float) -> str:
     return "steady"
 
 
+def median(values: list[float]) -> float:
+    ordered = sorted(values)
+    if not ordered:
+        return 0.0
+    mid = len(ordered) // 2
+    return ordered[mid] if len(ordered) % 2 else (ordered[mid - 1] + ordered[mid]) / 2
+
+
+def align_theme_dates(results, errors: dict[str, str]):
+    """Make every theme end on the same trading day so 5-day windows compare like with like.
+
+    Yahoo can leave the latest close empty for a few hours after the close, so one ETF may
+    end a day earlier than the rest. Use the most common last date: trim themes that run
+    past it and drop (as an error) themes that end before it.
+    """
+    if not results:
+        return results
+    counts: dict[str, int] = {}
+    for _, bars in results:
+        counts[bars[-1]["date"]] = counts.get(bars[-1]["date"], 0) + 1
+    target = max(counts, key=lambda d: (counts[d], d))
+    aligned = []
+    for spec, bars in results:
+        trimmed = [bar for bar in bars if bar["date"] <= target]
+        if trimmed and trimmed[-1]["date"] == target and len(trimmed) >= LONG_WINDOW + SHORT_WINDOW:
+            aligned.append((spec, trimmed))
+        else:
+            errors[spec["symbol"]] = f"skipped: data ends {bars[-1]['date']}, others end {target}"
+    return aligned
+
+
+def theme_baseline(themes: list[dict[str, Any]]) -> dict[str, float]:
+    return {
+        "flowRatio5d": round(median([t["flowRatio5d"] for t in themes]), 4),
+        "flowRatioPrior20d": round(median([t["flowRatioPrior20d"] for t in themes]), 4),
+        "flowAccel": round(median([t["flowAccel"] for t in themes]), 4),
+    }
+
+
 def build_themes(results: list[tuple[dict[str, Any], list[dict[str, Any]]]]) -> list[dict[str, Any]]:
-    accels = sorted(
+    bench_accel = median([
         window_stats(bars, SHORT_WINDOW)["flowRatio"] - window_stats(bars[:-SHORT_WINDOW], LONG_WINDOW)["flowRatio"]
         for _, bars in results
-    )
-    mid = len(accels) // 2
-    bench_accel = (accels[mid] if len(accels) % 2 else (accels[mid - 1] + accels[mid]) / 2) if accels else 0.0
+    ])
     themes = []
     for spec, bars in results:
         short = window_stats(bars, SHORT_WINDOW)
@@ -256,7 +293,7 @@ def main() -> int:
     previous = json.loads(OUTPUT_PATH.read_text(encoding="utf-8")) if OUTPUT_PATH.exists() else {}
     errors: dict[str, str] = {}
     market_results = fetch_all(MARKETS, previous, errors)
-    theme_results = fetch_all(THEMES, previous, errors)
+    theme_results = align_theme_dates(fetch_all(THEMES, previous, errors), errors)
 
     markets = [build_market(spec, bars) for spec, bars in market_results]
     # Keep the last valid market panel if a fetch failed, marked stale.
@@ -272,9 +309,11 @@ def main() -> int:
     if len(theme_results) >= max(3, len(THEMES) - 2):
         themes = build_themes(theme_results)
         themes_status = "ok"
+        baseline = theme_baseline(themes)
     else:
         themes = previous.get("themes") or []
         themes_status = "stale"
+        baseline = previous.get("themeBaseline")
 
     output = {
         "schemaVersion": 1,
@@ -287,6 +326,7 @@ def main() -> int:
         "markets": markets,
         "themesStatus": themes_status,
         "themes": themes,
+        "themeBaseline": baseline,
     }
     with OUTPUT_PATH.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(output, handle, ensure_ascii=False, separators=(",", ":"))

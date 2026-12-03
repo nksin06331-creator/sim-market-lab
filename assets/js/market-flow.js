@@ -65,7 +65,16 @@
     if (y < 4) y = event.clientY - box.top + 16;
     els.tooltip.style.transform = `translate(${Math.max(4, x)}px, ${y}px)`;
   }
-  const hideTooltip = () => { els.tooltip.hidden = true; };
+  const hideTooltip = () => {
+    els.tooltip.hidden = true;
+    root.querySelectorAll(".hit.is-hover").forEach((node) => node.classList.remove("is-hover"));
+    root.querySelectorAll(".crosshair").forEach((node) => { node.hidden = true; });
+  };
+  // On phones a tapped value stays until the next tap elsewhere or a scroll.
+  document.addEventListener("pointerdown", (event) => {
+    if (!event.target.closest?.(".flow-chart .hit, .theme-seg")) hideTooltip();
+  });
+  window.addEventListener("scroll", () => { if (!els.tooltip.hidden) hideTooltip(); }, { passive: true });
 
   function renderTabs() {
     els.tabs.innerHTML = "";
@@ -92,13 +101,15 @@
     const long = flowState(market.flowRatio20d);
 
     els.verdict.className = `flow-verdict is-${short.key}`;
+    // Lead with the size-neutral buying pressure. The dollar figure is buy-leaning minus
+    // sell-leaning traded value, not money that entered the fund, so it stays secondary.
     els.verdict.innerHTML = `
       <span class="flow-verdict-label">直近5日</span>
-      <strong>${short.key === "in" ? "資金流入" : short.key === "out" ? "資金流出" : "流入・流出が拮抗"}</strong>
-      <span class="flow-verdict-value">${formatMoney(market.net5d, market.currency)}</span>`;
+      <strong>${short.key === "in" ? "買い優勢（資金流入）" : short.key === "out" ? "売り優勢（資金流出）" : "売り買い拮抗"}</strong>
+      <span class="flow-verdict-value">買い圧力 ${formatPct(market.flowRatio5d)}</span>`;
     els.stats.innerHTML = `
-      <div><dt>買い圧力（5日）</dt><dd>${formatPct(market.flowRatio5d)}</dd></div>
-      <div><dt>20日</dt><dd class="is-${long.key}">${long.label} ${formatMoney(market.net20d, market.currency)}</dd></div>
+      <div><dt>20日</dt><dd class="is-${long.key}">${long.label}（${formatPct(market.flowRatio20d)}）</dd></div>
+      <div><dt>買い越し額（推定・5日）</dt><dd>${formatMoney(market.net5d, market.currency)}</dd></div>
       <div><dt>対象</dt><dd>${escapeHtml(market.proxy)}${market.status === "stale" ? ' <span class="stale-badge">前回値</span>' : ""}</dd></div>`;
     renderChart(market);
   }
@@ -139,9 +150,19 @@
 
     el.querySelectorAll(".hit").forEach((hit) => {
       const point = series[Number(hit.dataset.index)];
-      const html = `<strong>${escapeHtml(point.date)}</strong><span>${point.net >= 0 ? "流入超" : "流出超"} ${formatMoney(point.net, market.currency)}</span>`;
-      hit.addEventListener("pointermove", (event) => { hit.classList.add("is-hover"); showTooltip(event, html); });
-      hit.addEventListener("pointerleave", () => { hit.classList.remove("is-hover"); hideTooltip(); });
+      const html = `<strong>${escapeHtml(point.date)}</strong><span>${point.net >= 0 ? "買い越し" : "売り越し"} ${formatMoney(point.net, market.currency)}（推定）</span>`;
+      const show = (event) => {
+        el.querySelectorAll(".hit.is-hover").forEach((node) => node.classList.remove("is-hover"));
+        hit.classList.add("is-hover");
+        showTooltip(event, html);
+      };
+      hit.addEventListener("pointermove", show);
+      hit.addEventListener("pointerdown", show);
+      hit.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "touch") return; // keep the tapped value visible on phones
+        hit.classList.remove("is-hover");
+        hideTooltip();
+      });
     });
   }
 
@@ -179,7 +200,6 @@
         <path class="area-in" d="${area}" clip-path="url(#${uid}-above)"></path>
         <path class="area-out" d="${area}" clip-path="url(#${uid}-below)"></path>
         <line class="zero" x1="${pad.left}" x2="${width - pad.right}" y1="${zeroY.toFixed(1)}" y2="${zeroY.toFixed(1)}"></line>
-        <text class="axis-label" x="${pad.left}" y="${(zeroY - 5).toFixed(1)}">0（${formatShortDate(series[0].date)}起点）</text>
         <path class="flow-line" d="${line}"></path>
         <circle class="flow-end" cx="${x(series.length - 1).toFixed(1)}" cy="${y(last.cumulative).toFixed(1)}" r="4"></circle>
         <g class="crosshair" hidden><line y1="${pad.top}" y2="${pad.top + plotH}"></line><circle r="4"></circle></g>
@@ -190,7 +210,7 @@
     const svg = el.querySelector("svg");
     const hit = svg.querySelector(".hit");
     const cross = svg.querySelector(".crosshair");
-    hit.addEventListener("pointermove", (event) => {
+    const pick = (event) => {
       const box = svg.getBoundingClientRect();
       const px = ((event.clientX - box.left) / box.width) * width;
       const i = Math.max(0, Math.min(series.length - 1, Math.round(((px - pad.left) / plotW) * (series.length - 1))));
@@ -201,10 +221,16 @@
       cross.querySelector("circle").setAttribute("cx", x(i));
       cross.querySelector("circle").setAttribute("cy", y(point.cumulative));
       showTooltip(event, `<strong>${escapeHtml(point.date)}</strong>`
-        + `<span>累積 ${formatMoney(point.cumulative, market.currency)}</span>`
-        + `<span>当日 ${point.net >= 0 ? "流入超" : "流出超"} ${formatMoney(point.net, market.currency)}</span>`);
+        + `<span>累積 ${formatMoney(point.cumulative, market.currency)}（推定）</span>`
+        + `<span>当日 ${point.net >= 0 ? "買い越し" : "売り越し"} ${formatMoney(point.net, market.currency)}</span>`);
+    };
+    hit.addEventListener("pointermove", pick);
+    hit.addEventListener("pointerdown", pick);
+    hit.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "touch") return;
+      cross.hidden = true;
+      hideTooltip();
     });
-    hit.addEventListener("pointerleave", () => { cross.hidden = true; hideTooltip(); });
   }
 
   function renderChart(market) {
@@ -262,7 +288,7 @@
         const theme = themes.find((t) => t.id === seg.dataset.id);
         html = `<strong>${escapeHtml(theme.label)}（${escapeHtml(theme.symbol)}）</strong>`
           + `<span>流入シェア ${theme.share.toFixed(1)}%</span>`
-          + `<span>5日の流入額 ${formatMoney(theme.net5d, theme.currency)}</span>`;
+          + `<span>5日の買い越し額 ${formatMoney(theme.net5d, theme.currency)}（推定）</span>`;
         bindSelect(seg, theme.id);
       }
       seg.addEventListener("pointermove", (event) => showTooltip(event, html));
@@ -284,6 +310,7 @@
     reversing: { label: "流出に転換", cls: "rev" }
   };
   const trendOf = (theme) => TRENDS[theme.trend] || TRENDS.steady;
+  const pts = (diff) => `${diff > 0 ? "+" : diff < 0 ? "−" : "±"}${Math.abs(Math.round((diff || 0) * 100))}pt`;
   const pct = (ratio) => `${ratio > 0 ? "+" : ratio < 0 ? "−" : "±"}${Math.abs(Math.round((ratio || 0) * 100))}%`;
 
   let themeMode = "amount";
@@ -310,9 +337,11 @@
   function renderTrendSummary(themes) {
     const rising = themes.filter((t) => t.trend === "new" || t.trend === "accelerating").slice(0, 5);
     const falling = themes.filter((t) => t.trend === "reversing" || t.trend === "fading").slice(-3).reverse();
-    const chip = (t) => `<button type="button" class="trend-chip is-${trendOf(t).cls}" data-id="${escapeHtml(t.id)}">${escapeHtml(t.short || t.label)}<small>${pct(t.flowRatioPrior20d)}→${pct(t.flowRatio5d)}</small></button>`;
+    const chip = (t) => `<button type="button" class="trend-chip is-${trendOf(t).cls}" data-id="${escapeHtml(t.id)}">${escapeHtml(t.short || t.label)}<small>${pct(t.flowRatioPrior20d)}→${pct(t.flowRatio5d)}・中央値比${pts(t.flowAccelVsThemes)}</small></button>`;
     const view = root.querySelector("#theme-trend-view");
-    view.innerHTML = `
+    const base = data.themeBaseline;
+    const baseline = base ? `<p class="trend-baseline">比較の基準（${(data.themes || []).length}テーマの中央値）: 流入率 ${pct(base.flowRatioPrior20d)} → ${pct(base.flowRatio5d)}（変化 ${pts(base.flowAccel)}）。これより大きく上がったテーマが「加速・新たに流入」です。</p>` : "";
+    view.innerHTML = `${baseline}
       <div class="trend-group"><p class="trend-heading is-up">資金が向かい始めているテーマ</p>
         <div class="trend-chips">${rising.length ? rising.map(chip).join("") : '<span class="trend-none">目立った加速はありません</span>'}</div></div>
       <div class="trend-group"><p class="trend-heading is-down">出遅れている・勢いが落ちているテーマ</p>
@@ -403,9 +432,9 @@
     const long = flowState(theme.flowRatio20d ?? 0);
     els.detailTitle.innerHTML = `${escapeHtml(theme.label)} <small>${escapeHtml(theme.symbol)}</small>`;
     els.detailStats.innerHTML = `
-      <div><dt>直近5日</dt><dd class="is-${short.key}">${short.label} ${formatMoney(theme.net5d ?? 0, theme.currency)}</dd></div>
-      <div><dt>20日</dt><dd class="is-${long.key}">${long.label} ${formatMoney(theme.net20d ?? 0, theme.currency)}</dd></div>
-      <div><dt>流入率</dt><dd>${typeof theme.flowRatioPrior20d === "number" ? `${pct(theme.flowRatioPrior20d)} → ` : ""}<span class="is-${short.key}">${pct(theme.flowRatio5d)}</span>${theme.trend ? `（${trendOf(theme).label}）` : ""}</dd></div>
+      <div><dt>直近5日</dt><dd class="is-${short.key}">${short.label}（買い越し ${formatMoney(theme.net5d ?? 0, theme.currency)}）</dd></div>
+      <div><dt>20日</dt><dd class="is-${long.key}">${long.label}（${formatMoney(theme.net20d ?? 0, theme.currency)}）</dd></div>
+      <div><dt>流入率</dt><dd>${typeof theme.flowRatioPrior20d === "number" ? `${pct(theme.flowRatioPrior20d)} → ` : ""}<span class="is-${short.key}">${pct(theme.flowRatio5d)}</span>${theme.trend ? `（${trendOf(theme).label}${typeof theme.flowAccelVsThemes === "number" ? `・中央値比 ${pts(theme.flowAccelVsThemes)}` : ""}）` : ""}</dd></div>
       <div><dt>流入シェア</dt><dd>${theme.share > 0 ? `${theme.share.toFixed(1)}%` : "—（流出）"}</dd></div>`;
     renderBars(theme, els.detailBars);
     renderLine(theme, els.detailLine);
