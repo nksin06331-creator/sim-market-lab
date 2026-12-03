@@ -39,6 +39,15 @@ class MarketFlowTests(unittest.TestCase):
         b = [{"date": "d2", "buy": 4.0, "sell": 0.0, "value": 4.0}]
         self.assertEqual(flows.combine_flows([a, b]), [{"date": "d2", "buy": 5.0, "sell": 1.0, "value": 6.0}])
 
+    def test_combine_flows_equal_weight_stops_one_stock_dominating(self):
+        big = [{"date": "d1", "buy": 900.0, "sell": 100.0, "value": 1000.0}]
+        small = [{"date": "d1", "buy": 20.0, "sell": 80.0, "value": 100.0}]
+        raw = flows.combine_flows([big, small])[0]
+        equal = flows.combine_flows([big, small], equal_weight=True)[0]
+        self.assertAlmostEqual(raw["value"], equal["value"])  # basket size kept
+        self.assertGreater((raw["buy"] - raw["sell"]) / raw["value"], 0.6)
+        self.assertAlmostEqual((equal["buy"] - equal["sell"]) / equal["value"], (0.8 - 0.6) / 2)
+
     def test_volume_surge(self):
         series = [{"date": str(i), "buy": 0.0, "sell": 0.0, "value": 100.0} for i in range(60)]
         series += [{"date": f"r{i}", "buy": 0.0, "sell": 0.0, "value": 200.0} for i in range(5)]

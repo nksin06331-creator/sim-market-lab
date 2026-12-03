@@ -40,7 +40,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_PATH = ROOT / "data" / "market-flows.json"
 SOURCE_NAME = "Yahoo Finance chart endpoint (ETF daily bars, provisional)"
-METHOD = "true-range-close-location-money-flow-v2"
+METHOD = "true-range-close-location-money-flow-v3-equal-weight-baskets"
 
 HISTORY_DAYS = 60
 SHORT_WINDOW = 5
@@ -111,6 +111,24 @@ THEMES_JP = [
     {"id": "jp-machinery", "short": "機械", "label": "機械・ロボット", "members": ["6954.T", "6506.T", "6273.T", "6301.T"], "stocks": []},
 ]
 
+# Display names for basket members (theme detail shows each stock's share of traded value).
+JP_NAMES = {
+    "8035.T": "東京エレクトロン", "6857.T": "アドバンテスト", "6920.T": "レーザーテック", "285A.T": "キオクシア", "6146.T": "ディスコ",
+    "5801.T": "古河電工", "5802.T": "住友電工", "5803.T": "フジクラ",
+    "6981.T": "村田製作所", "6762.T": "TDK", "6971.T": "京セラ", "6861.T": "キーエンス",
+    "7011.T": "三菱重工", "7012.T": "川崎重工", "7013.T": "IHI",
+    "9348.T": "ispace", "186A.T": "アストロスケール",
+    "9501.T": "東京電力", "9503.T": "関西電力", "9506.T": "東北電力",
+    "8306.T": "三菱UFJ", "8316.T": "三井住友", "8411.T": "みずほ",
+    "8058.T": "三菱商事", "8031.T": "三井物産", "8001.T": "伊藤忠", "8053.T": "住友商事",
+    "7203.T": "トヨタ", "7267.T": "ホンダ", "7201.T": "日産", "6902.T": "デンソー",
+    "7974.T": "任天堂", "9697.T": "カプコン", "9684.T": "スクエニ", "6758.T": "ソニー",
+    "4502.T": "武田薬品", "4568.T": "第一三共", "4519.T": "中外製薬", "4503.T": "アステラス",
+    "8801.T": "三井不動産", "8802.T": "三菱地所", "8830.T": "住友不動産",
+    "4385.T": "メルカリ", "4755.T": "楽天", "3994.T": "マネーフォワード", "4015.T": "ペイクラウド",
+    "6954.T": "ファナック", "6506.T": "安川電機", "6273.T": "SMC", "6301.T": "コマツ",
+}
+
 
 def finite(value: Any) -> float | None:
     try:
@@ -171,22 +189,46 @@ def daily_flows(bars: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return flows
 
 
-def combine_flows(members: list[list[dict[str, Any]]]) -> list[dict[str, Any]]:
-    """Add the flows of a basket's members on the dates all of them traded."""
+def combine_flows(members: list[list[dict[str, Any]]], equal_weight: bool = False) -> list[dict[str, Any]]:
+    """Add the flows of a basket's members on the dates all of them traded.
+
+    With equal_weight, each member is scaled so its average daily traded value equals the
+    basket's average member. One heavily traded stock (e.g. Kioxia in Japanese semis) then
+    counts as one stock, not as most of the theme, while the basket's total size is kept.
+    """
     if not members:
         return []
     common = set(f["date"] for f in members[0])
     for flows in members[1:]:
         common &= set(f["date"] for f in flows)
+    weights = [1.0] * len(members)
+    if equal_weight:
+        averages = [sum(f["value"] for f in flows if f["date"] in common) / max(1, len(common)) for flows in members]
+        mean = sum(averages) / len(averages)
+        weights = [mean / avg if avg else 0.0 for avg in averages]
     totals: dict[str, dict[str, Any]] = {}
-    for flows in members:
+    for weight, flows in zip(weights, members):
         for f in flows:
             if f["date"] in common:
                 t = totals.setdefault(f["date"], {"date": f["date"], "buy": 0.0, "sell": 0.0, "value": 0.0})
-                t["buy"] += f["buy"]
-                t["sell"] += f["sell"]
-                t["value"] += f["value"]
+                t["buy"] += f["buy"] * weight
+                t["sell"] += f["sell"] * weight
+                t["value"] += f["value"] * weight
     return [totals[d] for d in sorted(totals)]
+
+
+def member_breakdown(codes: list[str], members: list[list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    """Each member's share of the basket's actual (unweighted) traded value over the last 5 days."""
+    rows = []
+    for code, flows in zip(codes, members):
+        part = flows[-SHORT_WINDOW:]
+        value = sum(f["value"] for f in part)
+        net = sum(f["buy"] - f["sell"] for f in part)
+        rows.append({"code": code.removesuffix(".T"), "name": JP_NAMES.get(code, code.removesuffix(".T")), "value": value, "net": net})
+    total = sum(r["value"] for r in rows) or 1.0
+    out = [{"code": r["code"], "name": r["name"], "valueShare": round(r["value"] / total * 100, 1),
+            "flowRatio5d": round(r["net"] / r["value"], 4) if r["value"] else 0.0} for r in rows]
+    return sorted(out, key=lambda r: -r["valueShare"])
 
 
 def window_stats(flows: list[dict[str, Any]], days: int) -> dict[str, float]:
@@ -347,6 +389,7 @@ def build_themes(results: list[tuple[dict[str, Any], list[dict[str, Any]]]], cur
             **public,
             "currency": currency,
             "asOf": flows[-1]["date"],
+            "valueDaily5d": round(sum(f["value"] for f in flows[-SHORT_WINDOW:]) / SHORT_WINDOW),
             "buyRatio5d": round(short["buyRatio"], 4),
             "flowRatio5d": round(short["flowRatio"], 4),
             "net5d": round(short["net"]),
@@ -414,11 +457,13 @@ def main() -> int:
     member_flows = {spec["symbol"]: daily_flows(bars) for spec, bars in fetch_all([{"symbol": s} for s in symbols], previous, errors)}
     jp_raw = []
     for spec in THEMES_JP:
-        got = [member_flows[s] for s in spec["members"] if s in member_flows]
+        codes = [s for s in spec["members"] if s in member_flows]
+        got = [member_flows[s] for s in codes]
         if len(got) >= 2:
-            combined = combine_flows(got)
+            combined = combine_flows(got, equal_weight=True)
             if combined:
-                jp_raw.append(({**spec, "symbol": "・".join(s.removesuffix(".T") for s in spec["members"] if s in member_flows)}, combined))
+                jp_raw.append(({**spec, "symbol": "・".join(c.removesuffix(".T") for c in codes),
+                                "weighting": "equal", "breakdown": member_breakdown(codes, got)}, combined))
         else:
             errors[spec["id"]] = "skipped: fewer than 2 members fetched"
     themes_jp, baseline_jp, themes_jp_status = build_theme_set(jp_raw, errors, max(3, len(THEMES_JP) - 3), previous, "themesJp", "JPY")

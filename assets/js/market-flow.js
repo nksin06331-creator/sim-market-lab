@@ -342,7 +342,7 @@
 
     const segments = shown.map((theme) => {
       return `<div class="theme-seg is-in" style="flex-grow:${theme.share}" tabindex="0" role="button"
-          data-id="${escapeHtml(theme.id)}" aria-label="${escapeHtml(theme.label)} 流入シェア${theme.share.toFixed(1)}%">
+          data-id="${escapeHtml(theme.id)}" aria-label="${escapeHtml(theme.label)} 流入テーマ内の内訳${theme.share.toFixed(1)}%">
           <span class="theme-seg-name">${escapeHtml(theme.short || theme.label)}</span><span class="theme-seg-share">${theme.share.toFixed(0)}%</span>
         </div>`;
     });
@@ -353,6 +353,7 @@
         </div>`);
     }
     els.themeBar.innerHTML = segments.join("");
+    renderBarCaption(themes, inflow);
 
     els.themeBar.querySelectorAll(".theme-seg").forEach((seg) => {
       let html;
@@ -367,7 +368,8 @@
       } else {
         const theme = themes.find((t) => t.id === seg.dataset.id);
         html = `<strong>${escapeHtml(theme.label)}（${escapeHtml(theme.symbol)}）</strong>`
-          + `<span>流入シェア ${theme.share.toFixed(1)}%</span>`
+          + `<span>流入テーマ内の内訳 ${theme.share.toFixed(1)}%</span>`
+          + (typeof theme.valueDaily5d === "number" ? `<span>1日の売買代金 約${formatValue(theme.valueDaily5d, theme.currency)}</span>` : "")
           + `<span>5日の買い越し額 ${formatMoney(theme.net5d, theme.currency)}（推定）</span>`;
         bindSelect(seg, theme.id);
       }
@@ -380,6 +382,37 @@
       fit();
       new ResizeObserver(fit).observe(seg);
     });
+  }
+
+  const formatValue = (value, currency) => formatMoney(value, currency).replace(/^\+/, "");
+  const median = (values) => {
+    const sorted = [...values].sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  };
+
+  // Say what the 100% is, and why a theme can take most of it: the estimate grows with how much
+  // the theme trades, so a heavily traded theme dominates even when its buying is not the strongest.
+  function renderBarCaption(themes, inflow) {
+    const caption = root.querySelector("#theme-bar-caption");
+    const currency = themes[0]?.currency;
+    const inTotal = inflow.reduce((sum, t) => sum + t.net5d, 0);
+    const outflow = themes.filter((t) => t.net5d < 0);
+    const outTotal = outflow.reduce((sum, t) => sum + t.net5d, 0);
+    let text = `100％＝買い越しになった${inflow.length}テーマの推定額の合計（${formatMoney(inTotal, currency)}）。`
+      + (outflow.length ? `売り越しの${outflow.length}テーマ（${formatMoney(outTotal, currency)}）は含みません。` : "");
+    const top = inflow[0];
+    const values = themes.map((t) => t.valueDaily5d).filter((v) => typeof v === "number" && v > 0);
+    if (top && top.share >= 40 && typeof top.valueDaily5d === "number" && values.length > 2) {
+      const typical = median(values);
+      const times = top.valueDaily5d / typical;
+      const byRate = [...themes].sort((a, b) => b.flowRatio5d - a.flowRatio5d);
+      const rank = byRate.indexOf(top) + 1;
+      text += `<strong>${escapeHtml(top.short || top.label)}が大きいのは、1日の売買代金が約${formatValue(top.valueDaily5d, currency)}と、`
+        + `ほかのテーマ（中央値 約${formatValue(typical, currency)}）の約${times >= 10 ? Math.round(times) : times.toFixed(1)}倍あるためです。</strong>`
+        + `売買代金に対する買いの偏り（流入率 ${pct(top.flowRatio5d)}）は${themes.length}テーマ中${rank}位${rank > 1 ? `で、${escapeHtml(byRate[0].short || byRate[0].label)}（${pct(byRate[0].flowRatio5d)}）のほうが強く買われています` : "です"}。`;
+    }
+    caption.innerHTML = text;
   }
 
   const TRENDS = {
@@ -498,7 +531,7 @@
     root.querySelector("#theme-source").textContent = themeRegion === "jp"
       ? `日本株テーマ ${all.length}（代表銘柄の合計）` : `米国上場テーマETF ${all.length}本`;
     root.querySelector("#theme-note-region").textContent = themeRegion === "jp"
-      ? "日本株テーマはETFではなく、各テーマの代表銘柄3〜5社の売買を合計した推定です。売買代金の大きい銘柄（例: 半導体のキオクシア）ほど金額シェアに強く効くため、規模に左右されない「勢い（流入率）」もあわせて見てください。"
+      ? "日本株テーマはETFではなく、各テーマの代表銘柄2〜5社を同じ重みで合算した推定です（1銘柄に引っ張られないように）。金額の内訳はテーマ全体の売買代金の大きさに比例するため、売買の多い半導体などが大きく出ます。どれだけ買いに偏っているかは「勢い（流入率）」で比べてください。"
       : "半導体（SMH）など時価総額加重のETFは大型株の比重が高く、AI・ソフトウェアなど他テーマと銘柄が重なることがあります。ロボット（ROBO）とクラウド（WCLD）は重なりを減らすため均等配分型のETFを使っています。";
     root.querySelector("#theme-sub-amount").hidden = trendMode;
     root.querySelector("#theme-sub-trend").hidden = !trendMode;
@@ -542,13 +575,15 @@
       <div><dt>直近5日</dt><dd class="is-${short.key}">${short.label}（買い越し ${formatMoney(theme.net5d ?? 0, theme.currency)}）</dd></div>
       <div><dt>20日</dt><dd class="is-${long.key}">${long.label}（${formatMoney(theme.net20d ?? 0, theme.currency)}）</dd></div>
       <div><dt>流入率</dt><dd>${typeof theme.flowRatioPrior20d === "number" ? `${pct(theme.flowRatioPrior20d)} → ` : ""}<span class="is-${short.key}">${pct(theme.flowRatio5d)}</span>${theme.trend ? `（${trendOf(theme).label}${typeof theme.flowAccelVsThemes === "number" ? `・中央値比 ${pts(theme.flowAccelVsThemes)}` : ""}）` : ""}</dd></div>
-      <div><dt>流入シェア</dt><dd>${theme.share > 0 ? `${theme.share.toFixed(1)}%` : "—（流出）"}</dd></div>
+      <div><dt>流入テーマ内の内訳</dt><dd>${theme.share > 0 ? `${theme.share.toFixed(1)}%` : "—（売り越し）"}</dd></div>
+      ${typeof theme.valueDaily5d === "number" ? `<div><dt>1日の売買代金</dt><dd>約${formatValue(theme.valueDaily5d, theme.currency)}</dd></div>` : ""}
       ${Array.isArray(theme.trendHistory) ? `<div><dt>勢いの履歴（10日）</dt><dd>${trendHistoryHtml(theme)}${streakText(theme) ? ` ${trendOf(theme).label}${streakText(theme)}` : ""}<span class="trend-history-note">右が最新・緑=流入へ／赤=流出へ</span></dd></div>` : ""}
       ${typeof theme.volumeSurge === "number" ? `<div><dt>売買代金</dt><dd class="${theme.attention ? "is-hot" : ""}">${surgeText(theme)}${theme.attention ? "（注目度が急上昇）" : ""}</dd></div>` : ""}`;
     renderBars(theme, els.detailBars);
     renderLine(theme, els.detailLine);
     renderRateLine(theme, els.detailRate);
     renderRelatedStocks(theme);
+    renderBreakdown(theme);
     if (scroll) els.detail.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
@@ -560,6 +595,25 @@
       return `<span class="trend-cell is-${t.cls}" title="${back ? `${back}日前` : "最新"}: ${t.label}"></span>`;
     }).join("");
     return `<span class="trend-history" role="img" aria-label="直近10営業日の勢い: ${theme.trendHistory.map((k) => (TRENDS[k] || TRENDS.steady).label).join("、")}">${cells}</span>`;
+  }
+
+  // Japanese baskets: which stocks make up the theme's trading. The flow itself is equal-weighted,
+  // so a dominant stock is shown here rather than silently driving the theme.
+  function renderBreakdown(theme) {
+    let box = els.detail.querySelector(".theme-breakdown");
+    if (!Array.isArray(theme.breakdown) || !theme.breakdown.length) { box?.remove(); return; }
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "theme-breakdown";
+      els.detailStocks.before(box);
+    }
+    const lead = theme.breakdown[0];
+    box.innerHTML = `<p class="theme-stocks-title">構成銘柄の売買代金の内訳（直近5日）${lead.valueShare >= 50 ? `<span class="breakdown-warn">${escapeHtml(lead.name)}が${Math.round(lead.valueShare)}%</span>` : ""}</p>
+      <ul>${theme.breakdown.map((m) => {
+        const state = flowState(m.flowRatio5d);
+        return `<li><span class="breakdown-bar" style="--w:${m.valueShare}%"></span><span class="breakdown-name">${escapeHtml(m.name)}</span><span class="breakdown-share">${m.valueShare.toFixed(0)}%</span><span class="breakdown-rate is-${state.key}">流入率 ${pct(m.flowRatio5d)}</span></li>`;
+      }).join("")}</ul>
+      <p class="breakdown-note">テーマの資金フローは各銘柄を同じ重みで合算しています（売買代金の大きい1銘柄に引っ張られないように）。</p>`;
   }
 
   function renderRelatedStocks(theme) {
