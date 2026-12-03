@@ -13,6 +13,12 @@
     stats: root.querySelector("#flow-stats"),
     chart: root.querySelector("#flow-chart"),
     lineChart: root.querySelector("#flow-line-chart"),
+    detail: root.querySelector("#theme-detail"),
+    detailTitle: root.querySelector("#theme-detail-title"),
+    detailStats: root.querySelector("#theme-detail-stats"),
+    detailBars: root.querySelector("#theme-chart"),
+    detailLine: root.querySelector("#theme-line-chart"),
+    detailHint: root.querySelector("#theme-hint"),
     themeBar: root.querySelector("#theme-bar"),
     themeList: root.querySelector("#theme-list"),
     themeNote: root.querySelector("#theme-note"),
@@ -21,6 +27,8 @@
   };
 
   let data = null;
+  let activeTheme = null;
+  try { activeTheme = sessionStorage.getItem("simFlowTheme"); } catch { /* storage unavailable */ }
   let activeMarket = "us";
   try { activeMarket = sessionStorage.getItem("simFlowMarket") || "us"; } catch { /* storage unavailable */ }
 
@@ -95,9 +103,9 @@
     renderChart(market);
   }
 
-  function renderBars(market) {
+  function renderBars(market, el) {
     const series = market.series;
-    const width = Math.max(280, Math.round(els.chart.clientWidth || 640));
+    const width = Math.max(280, Math.round(el.clientWidth || 640));
     const height = width < 480 ? 150 : 180;
     const pad = { top: 10, right: 8, bottom: 22, left: 8 };
     const plotW = width - pad.left - pad.right;
@@ -120,7 +128,7 @@
     const ticks = series.map((point, i) => (i % tickEvery === 0 || i === series.length - 1)
       ? `<text x="${(pad.left + i * step + step / 2).toFixed(1)}" y="${height - 6}" text-anchor="middle">${formatShortDate(point.date)}</text>` : "").join("");
 
-    els.chart.innerHTML = `
+    el.innerHTML = `
       <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(market.label)}の日次資金フロー推定（直近${series.length}営業日）。緑は流入超、赤は流出超。">
         <line class="zero" x1="${pad.left}" x2="${width - pad.right}" y1="${zeroY}" y2="${zeroY}"></line>
         <text class="axis-label" x="${pad.left}" y="${pad.top + 8}">流入</text>
@@ -129,7 +137,7 @@
         <g class="ticks">${ticks}</g>
       </svg>`;
 
-    els.chart.querySelectorAll(".hit").forEach((hit) => {
+    el.querySelectorAll(".hit").forEach((hit) => {
       const point = series[Number(hit.dataset.index)];
       const html = `<strong>${escapeHtml(point.date)}</strong><span>${point.net >= 0 ? "流入超" : "流出超"} ${formatMoney(point.net, market.currency)}</span>`;
       hit.addEventListener("pointermove", (event) => { hit.classList.add("is-hover"); showTooltip(event, html); });
@@ -137,10 +145,10 @@
     });
   }
 
-  function renderLine(market) {
+  function renderLine(market, el) {
     // Cumulative estimated net flow over the window: a rising line means money is coming in.
     const series = market.series;
-    const width = Math.max(280, Math.round(els.lineChart.clientWidth || 640));
+    const width = Math.max(280, Math.round(el.clientWidth || 640));
     const height = width < 480 ? 150 : 180;
     const pad = { top: 12, right: 10, bottom: 22, left: 10 };
     const plotW = width - pad.left - pad.right;
@@ -155,14 +163,14 @@
     const pts = series.map((p, i) => `${x(i).toFixed(1)},${y(p.cumulative).toFixed(1)}`);
     const line = `M${pts.join("L")}`;
     const area = `${line}L${x(series.length - 1).toFixed(1)},${zeroY.toFixed(1)}L${x(0).toFixed(1)},${zeroY.toFixed(1)}Z`;
-    const uid = `flow-line-${market.id}`;
+    const uid = `${el.id}-${market.id}`;
 
     const tickEvery = Math.ceil(series.length / 6);
     const ticks = series.map((point, i) => (i % tickEvery === 0 || i === series.length - 1)
       ? `<text x="${x(i).toFixed(1)}" y="${height - 6}" text-anchor="${i === 0 ? "start" : i === series.length - 1 ? "end" : "middle"}">${formatShortDate(point.date)}</text>` : "").join("");
     const last = series[series.length - 1];
 
-    els.lineChart.innerHTML = `
+    el.innerHTML = `
       <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(market.label)}の累積資金フロー推定（直近${series.length}営業日）。線が上がると流入、下がると流出。最新 ${formatMoney(last.cumulative, market.currency)}。">
         <defs>
           <clipPath id="${uid}-above"><rect x="0" y="0" width="${width}" height="${zeroY.toFixed(1)}"></rect></clipPath>
@@ -179,7 +187,7 @@
         <rect class="hit" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}"></rect>
       </svg>`;
 
-    const svg = els.lineChart.querySelector("svg");
+    const svg = el.querySelector("svg");
     const hit = svg.querySelector(".hit");
     const cross = svg.querySelector(".crosshair");
     hit.addEventListener("pointermove", (event) => {
@@ -200,8 +208,8 @@
   }
 
   function renderChart(market) {
-    renderBars(market);
-    renderLine(market);
+    renderBars(market, els.chart);
+    renderLine(market, els.lineChart);
   }
 
   function renderThemes() {
@@ -217,7 +225,7 @@
       const strength = Math.min(1, Math.abs(theme.flowRatio5d) / 0.6);
       const alpha = state.key === "flat" ? 1 : (0.35 + 0.65 * strength).toFixed(2);
       const dim = state.key !== "flat" && Number(alpha) < 0.6 ? " is-dim" : "";
-      return `<div class="theme-seg is-${state.key}${dim}" style="flex-grow:${theme.share};--seg-alpha:${alpha}" tabindex="0"
+      return `<div class="theme-seg is-${state.key}${dim}" style="flex-grow:${theme.share};--seg-alpha:${alpha}" tabindex="0" role="button"
           data-id="${escapeHtml(theme.id)}" aria-label="${escapeHtml(theme.label)} ${theme.share.toFixed(1)}%">
           <span class="theme-seg-name">${escapeHtml(theme.short || theme.label)}</span><span class="theme-seg-share">${theme.share.toFixed(1)}%</span>
         </div>`;
@@ -231,6 +239,7 @@
         + `<span>買い圧力 ${formatPct(theme.flowRatio5d)}・${state.label}</span>`;
       seg.addEventListener("pointermove", (event) => showTooltip(event, html));
       seg.addEventListener("pointerleave", hideTooltip);
+      bindSelect(seg, theme.id);
       // Hide the inside label when the segment is too narrow to hold it.
       const fit = () => {
         seg.classList.toggle("is-compact", seg.clientWidth < 36);
@@ -245,7 +254,7 @@
       const delta = theme.shareChange;
       const deltaCls = delta > 0.05 ? "up" : delta < -0.05 ? "down" : "flat";
       const arrow = deltaCls === "up" ? "▲" : deltaCls === "down" ? "▼" : "±";
-      return `<li${index >= 10 ? ' class="is-extra"' : ""}>
+      return `<li class="theme-row${index >= 10 ? " is-extra" : ""}" data-id="${escapeHtml(theme.id)}" tabindex="0" role="button" aria-label="${escapeHtml(theme.label)}の資金フローを表示">
           <span class="theme-rank">${index + 1}</span>
           <span class="theme-swatch is-${state.key}" aria-hidden="true"></span>
           <span class="theme-name">${escapeHtml(theme.label)} <small>${escapeHtml(theme.symbol)}</small></span>
@@ -254,6 +263,7 @@
           <span class="theme-state is-${state.key}">${state.label}</span>
         </li>`;
     }).join("");
+    els.themeList.querySelectorAll(".theme-row").forEach((row) => bindSelect(row, row.dataset.id));
     const more = root.querySelector("#theme-more");
     if (more) {
       more.hidden = themes.length <= 10;
@@ -266,6 +276,46 @@
     }
     root.querySelector("#theme-count").textContent = String(themes.length);
     if (data.themesStatus === "stale") els.themeNote.textContent = "最新の取得に失敗したため前回値を表示しています。";
+    if (activeTheme && themes.some((t) => t.id === activeTheme)) renderThemeDetail(false);
+  }
+
+  function bindSelect(node, id) {
+    const select = () => {
+      activeTheme = activeTheme === id ? null : id;
+      try { activeTheme ? sessionStorage.setItem("simFlowTheme", activeTheme) : sessionStorage.removeItem("simFlowTheme"); } catch { /* ignore */ }
+      hideTooltip();
+      renderThemeDetail(true);
+    };
+    node.addEventListener("click", select);
+    node.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(); }
+    });
+  }
+
+  function renderThemeDetail(scroll) {
+    const theme = (data.themes || []).find((t) => t.id === activeTheme);
+    root.querySelectorAll(".theme-seg, .theme-row").forEach((node) => {
+      const on = Boolean(theme) && node.dataset.id === theme.id;
+      node.classList.toggle("is-selected", on);
+      node.setAttribute("aria-pressed", String(on));
+    });
+    if (!theme || !Array.isArray(theme.series) || !theme.series.length) {
+      els.detail.hidden = true;
+      els.detailHint.hidden = false;
+      return;
+    }
+    els.detail.hidden = false;
+    els.detailHint.hidden = true;
+    const short = flowState(theme.flowRatio5d);
+    const long = flowState(theme.flowRatio20d ?? 0);
+    els.detailTitle.innerHTML = `${escapeHtml(theme.label)} <small>${escapeHtml(theme.symbol)}</small>`;
+    els.detailStats.innerHTML = `
+      <div><dt>直近5日</dt><dd class="is-${short.key}">${short.label} ${formatMoney(theme.net5d ?? 0, theme.currency)}</dd></div>
+      <div><dt>20日</dt><dd class="is-${long.key}">${long.label} ${formatMoney(theme.net20d ?? 0, theme.currency)}</dd></div>
+      <div><dt>シェア</dt><dd>${theme.share.toFixed(1)}%</dd></div>`;
+    renderBars(theme, els.detailBars);
+    renderLine(theme, els.detailLine);
+    if (scroll) els.detail.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
   function renderUpdated() {
@@ -294,7 +344,11 @@
   let resizeTimer = 0;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { if (data) renderChart(data.markets.find((m) => m.id === activeMarket)); }, 150);
+    resizeTimer = setTimeout(() => {
+      if (!data) return;
+      renderChart(data.markets.find((m) => m.id === activeMarket));
+      if (activeTheme) renderThemeDetail(false);
+    }, 150);
   });
 
   init();

@@ -114,6 +114,14 @@ def fetch_bars(symbol: str) -> list[dict[str, Any]]:
         if volume <= 0:
             continue
         bars.append({"date": datetime.fromtimestamp(ts, tz=timezone.utc).date().isoformat(), "high": high, "low": low, "close": close, "volume": volume})
+    # The scheduled run can start while a market is still trading. A half-finished day would
+    # distort the flow split, so drop the last bar until its regular session has closed.
+    session_end = finite((((result.get("meta") or {}).get("currentTradingPeriod") or {}).get("regular") or {}).get("end"))
+    if bars and session_end and time.time() < session_end:
+        session_date = datetime.fromtimestamp(session_end, tz=timezone.utc).date().isoformat()
+        last_ts = (result.get("timestamp") or [0])[-1]
+        if datetime.fromtimestamp(last_ts, tz=timezone.utc).date().isoformat() == session_date or bars[-1]["date"] == session_date:
+            bars.pop()
     if len(bars) < LONG_WINDOW:
         raise ValueError(f"not enough bars ({len(bars)})")
     return bars
@@ -138,14 +146,21 @@ def window_stats(bars: list[dict[str, Any]], days: int) -> dict[str, float]:
     return {"net": buy - sell, "buyRatio": buy / total if total else 0.5, "flowRatio": (buy - sell) / total if total else 0.0}
 
 
-def build_market(spec: dict[str, Any], bars: list[dict[str, Any]]) -> dict[str, Any]:
-    recent = bars[-HISTORY_DAYS:]
+def flow_series(bars: list[dict[str, Any]], with_close: bool = True) -> list[dict[str, Any]]:
     series = []
     cumulative = 0.0
-    for bar in recent:
+    for bar in bars[-HISTORY_DAYS:]:
         buy, sell = split_flow(bar)
         cumulative += buy - sell
-        series.append({"date": bar["date"], "net": round(buy - sell), "cumulative": round(cumulative), "close": round(bar["close"], 4)})
+        point = {"date": bar["date"], "net": round(buy - sell), "cumulative": round(cumulative)}
+        if with_close:
+            point["close"] = round(bar["close"], 4)
+        series.append(point)
+    return series
+
+
+def build_market(spec: dict[str, Any], bars: list[dict[str, Any]]) -> dict[str, Any]:
+    series = flow_series(bars)
     short = window_stats(bars, SHORT_WINDOW)
     long = window_stats(bars, LONG_WINDOW)
     return {
@@ -169,13 +184,19 @@ def build_themes(results: list[tuple[dict[str, Any], list[dict[str, Any]]]]) -> 
     themes = []
     for spec, bars in results:
         short = window_stats(bars, SHORT_WINDOW)
+        long = window_stats(bars, LONG_WINDOW)
         prior = window_stats(bars[:-SHORT_WINDOW], LONG_WINDOW)
         themes.append({
             **spec,
+            "currency": "USD",
             "asOf": bars[-1]["date"],
             "buyRatio5d": round(short["buyRatio"], 4),
             "flowRatio5d": round(short["flowRatio"], 4),
+            "net5d": round(short["net"]),
+            "net20d": round(long["net"]),
+            "flowRatio20d": round(long["flowRatio"], 4),
             "buyRatioPrior20d": round(prior["buyRatio"], 4),
+            "series": flow_series(bars, with_close=False),
         })
     normalise(themes, "buyRatio5d", "share")
     normalise(themes, "buyRatioPrior20d", "sharePrior")
@@ -235,7 +256,7 @@ def main() -> int:
         "themes": themes,
     }
     with OUTPUT_PATH.open("w", encoding="utf-8", newline="\n") as handle:
-        json.dump(output, handle, ensure_ascii=False, indent=2)
+        json.dump(output, handle, ensure_ascii=False, separators=(",", ":"))
         handle.write("\n")
     return 0 if not errors else 1
 
