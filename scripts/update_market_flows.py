@@ -181,11 +181,44 @@ def inflow_share(themes: list[dict[str, Any]], key: str, out: str) -> None:
         theme[out] = round(max(0, theme[key]) / total * 100, 2) if total > 0 else 0.0
 
 
+def trend_label(now: float, prior: float, rel_accel: float) -> str:
+    """Momentum of a theme vs the market.
+
+    rate = net flow / traded value (size-neutral, -1..1), last 5 days vs the 20 days before.
+    rel_accel = the theme's change in rate minus the median change across all themes, so a
+    market-wide swing does not make every theme look like a new trend; what is left is
+    rotation between themes.
+      new         : was flat/outflow (<= 0), now clearly inflow (>= +10%) and rose >= 15 points more than the median theme
+      accelerating: inflow now and rate rose >= 15 points more than the median theme
+      reversing   : was inflow, now clearly outflow (<= -10%)
+      fading      : rate fell >= 15 points relative to the median theme
+      steady      : otherwise
+    """
+    if prior <= 0 and now >= 0.10 and rel_accel >= 0.15:
+        return "new"
+    if prior > 0 and now <= -0.10:
+        return "reversing"
+    if now > 0 and rel_accel >= 0.15:
+        return "accelerating"
+    if rel_accel <= -0.15:
+        return "fading"
+    return "steady"
+
+
 def build_themes(results: list[tuple[dict[str, Any], list[dict[str, Any]]]]) -> list[dict[str, Any]]:
+    accels = sorted(
+        window_stats(bars, SHORT_WINDOW)["flowRatio"] - window_stats(bars[:-SHORT_WINDOW], LONG_WINDOW)["flowRatio"]
+        for _, bars in results
+    )
+    mid = len(accels) // 2
+    bench_accel = (accels[mid] if len(accels) % 2 else (accels[mid - 1] + accels[mid]) / 2) if accels else 0.0
     themes = []
     for spec, bars in results:
         short = window_stats(bars, SHORT_WINDOW)
         long = window_stats(bars, LONG_WINDOW)
+        prior = window_stats(bars[:-SHORT_WINDOW], LONG_WINDOW)
+        accel = short["flowRatio"] - prior["flowRatio"]
+        rel_accel = accel - bench_accel
         themes.append({
             **spec,
             "currency": "USD",
@@ -195,6 +228,10 @@ def build_themes(results: list[tuple[dict[str, Any], list[dict[str, Any]]]]) -> 
             "net5d": round(short["net"]),
             "net20d": round(long["net"]),
             "flowRatio20d": round(long["flowRatio"], 4),
+            "flowRatioPrior20d": round(prior["flowRatio"], 4),
+            "flowAccel": round(accel, 4),
+            "flowAccelVsThemes": round(rel_accel, 4),
+            "trend": trend_label(short["flowRatio"], prior["flowRatio"], rel_accel),
             "series": flow_series(bars, with_close=False),
         })
     inflow_share(themes, "net5d", "share")
