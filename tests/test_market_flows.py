@@ -55,6 +55,11 @@ class MarketFlowTests(unittest.TestCase):
         self.assertAlmostEqual(day["value"], (8704012 + 165186 + 137544) * 1e6)
         self.assertIsNone(flows.parse_jpx_status(text, "202612031200"))
 
+    def test_flow_percentile_ranks_latest_window(self):
+        days = [{"date": str(i), "buy": 40.0, "sell": 60.0, "value": 100.0} for i in range(60)]
+        days += [{"date": f"r{i}", "buy": 90.0, "sell": 10.0, "value": 100.0} for i in range(5)]
+        self.assertEqual(flows.flow_percentile(days), 1.0)
+
     def test_volume_surge(self):
         series = [{"date": str(i), "buy": 0.0, "sell": 0.0, "value": 100.0} for i in range(60)]
         series += [{"date": f"r{i}", "buy": 0.0, "sell": 0.0, "value": 200.0} for i in range(5)]
