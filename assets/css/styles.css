@@ -6,7 +6,7 @@
   --line-soft: #1b2a21;
   --text: #f5f8f4;
   --muted: #9aa99d;
-  --subtle: #66766a;
+  --subtle: #829385;
   --accent: #79ee5f;
   --accent-dark: #0b190d;
   --negative: #ff6b72;
@@ -720,3 +720,25 @@ a { color: inherit; }
 @media (max-width: 360px) {
   .flow-tab { padding: 0 9px; font-size: 13px; }
 }
+
+/* Review fixes (2026-12-04): bar colours follow buying/selling, rarity of the reading, short names. */
+.theme-seg.is-buy::before { background: var(--positive); }
+.theme-seg.is-sell::before { background: var(--negative); }
+.theme-seg.is-even::before { background: #a7b5aa; }
+.theme-seg.is-buy, .theme-seg.is-sell, .theme-seg.is-even { color: #04110a; }
+.theme-swatch.is-flat { background: #a7b5aa; }
+.flow-verdict-rank { padding: 2px 8px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 700; }
+.summary-market small { grid-column: 1 / -1; margin-top: -4px; color: var(--subtle); font-size: 11px; text-align: right; }
+.theme-name .name-short { display: none; }
+@media (max-width: 760px) {
+  .theme-name .name-full { display: none; }
+  .theme-name .name-short { display: inline; }
+}
+.caption-legend { flex-wrap: wrap; white-space: normal; }
+.caption-legend .theme-swatch { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .theme-list .theme-name { white-space: normal; line-height: 1.25; }
+}
+.caption-legend { gap: 2px 10px; }
+.legend-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.caption-legend .theme-swatch + .theme-swatch, .caption-legend .theme-swatch.is-out { margin-left: 0; }
