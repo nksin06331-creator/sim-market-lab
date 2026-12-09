@@ -28,7 +28,8 @@ This repository contains the public SiM MARKET LAB static website and its stock-
 
 ## Verification
 
-- After regenerating reports, run `python scripts/apply_report_ui.py` to preserve shared reading controls.
+- After regenerating reports, run `python scripts/rebase_catalyst_impacts.py` so catalyst outcome prices start from the current price (v6.2 rule 05 §6) and carry the separate post-announcement reaction guide, then run `python scripts/apply_report_ui.py` to preserve shared reading controls.
+- When new earnings dates are confirmed, add them to `data/report-inputs/earnings-dates-*.json` and run `python scripts/build_event_reactions.py`. Leave unconfirmed dates out instead of estimating them.
 - Run `python scripts/validate_site.py`; publishing must stop if it reports an error.
 - Parse every changed JSON file.
 - Run `python scripts/update_prices.py` when network access is available.
