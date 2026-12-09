@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "method": "three-report-weighted-synthesis-v1",
-  "updatedAt": "2026-12-01T04:03:56.986245+00:00",
+  "updatedAt": "2026-12-09T21:28:10.672124+00:00",
   "signals": {
     "kioxia-285a": {
       "position": 42.0,
@@ -242,6 +242,18 @@
       },
       "reportRevision": "ast-spacemobile-asts-2026-12-01-v1",
       "summary": "事業別SOTPの条件付き評価。高い成長期待と実現・資金・規制リスクを総合。会社の成功確率や売買推奨ではない。"
+    },
+    "planet-labs-pl": {
+      "position": 63.6,
+      "zone": "中立",
+      "asOf": "2026-12-09",
+      "components": {
+        "valuation": 74.0,
+        "catalysts": 50,
+        "businessRisk": 45
+      },
+      "reportRevision": "planet-labs-pl-2026-12-09-v1",
+      "summary": "事業別SOTP（データ購読・衛星サービス）の条件付き評価。3Q決算前の時点で、継続型データ事業と衛星サービスの成長、転換社債・株式報酬の希薄化を総合。会社の成功確率や売買推奨ではない。"
     }
   }
 }
