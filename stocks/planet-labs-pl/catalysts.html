@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="プラネット・ラボ（PL）の今後のカタリスト、予定時期、株価への影響、今の株価に入っている期待を整理したレポート">
+<title>プラネット・ラボ（PL）｜カタリストレポート</title>
+
+<style>
+:root{--accent:#6EE24E;--accent-bright:#8BF56B;--accent-tint:rgba(110,226,78,.12);--accent-line:rgba(110,226,78,.38);--bg:#0a0c0a;--surface:#141815;--surface-2:#1b201c;--ink:#f1f5f1;--muted:#8a948a;--line:rgba(255,255,255,.09);--amber:#fbbf24;--red:#f87171;--blue:#60a5fa;--shadow:0 18px 48px rgba(0,0,0,.28);--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(100% 80% at 50% -10%,#12251a 0%,#0b0f0c 45%,var(--bg) 76%);color:var(--ink);font-family:'Noto Sans JP',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.75;overflow-x:hidden;-webkit-text-size-adjust:100%}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:radial-gradient(var(--accent) 1px,transparent 1.5px);background-size:18px 18px;mask-image:linear-gradient(#000,transparent 72%)}a{color:var(--accent)}.wrap{max-width:1040px;margin:auto;padding:0 20px}
+.hero{position:relative;color:#fff;padding:52px 0 34px;border-bottom:1px solid var(--line);overflow:hidden}.hero:after{content:"SiM";position:absolute;right:-18px;top:-18px;font-size:clamp(96px,22vw,230px);font-weight:900;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px rgba(110,226,78,.10);pointer-events:none}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--accent-line);border-radius:999px;font-size:11px;letter-spacing:.14em;color:var(--accent);background:var(--accent-tint);font-weight:800}.eyebrow:before{content:"●";font-size:8px}.hero h1{position:relative;z-index:1;font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:-.05em;margin:20px 0 10px;font-weight:900;max-width:900px}.hero h1 small{display:inline-block;font-size:.29em;padding:6px 11px;border-radius:8px;background:var(--accent);color:#06210a;vertical-align:middle;letter-spacing:0}.sub{color:#b9c1b9;position:relative;z-index:1;font-size:14px}
+.verdict{position:relative;z-index:1;display:grid;grid-template-columns:1.5fr .5fr;gap:14px;margin-top:24px}.verdict-main,.priced-score{border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.verdict-main{background:linear-gradient(145deg,rgba(110,226,78,.12),rgba(110,226,78,.03)),var(--surface)}.priced-score{background:var(--accent);color:#06210a;display:flex;flex-direction:column;justify-content:center}.status{font-size:clamp(24px,4vw,38px);line-height:1.2;font-weight:900;letter-spacing:-.035em;margin-top:8px}.priced-score b{font-size:clamp(28px,4vw,48px);line-height:1.05;display:block;letter-spacing:-.05em}.priced-score small{color:#173b1e;font-weight:800}
+.kpis{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.kpi{min-height:120px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:hidden}.kpi:after{content:"";position:absolute;width:66px;height:66px;border-radius:50%;right:-28px;bottom:-32px;background:var(--accent);opacity:.09}.kpi span{font-size:11px;color:var(--muted);font-weight:700}.kpi b{font-size:clamp(19px,3vw,27px);display:block;margin-top:6px;letter-spacing:-.035em}.kpi small{color:#bfc7bf;font-size:12px}
+.hero-tags{position:relative;z-index:1;margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}.hero-tags span{background:var(--accent-tint);border:1px solid var(--accent-line);color:var(--accent);padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.report-nav{position:sticky;top:0;z-index:50;background:rgba(10,12,10,.90);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.report-nav .wrap{display:flex;gap:8px;overflow:auto;padding-top:9px;padding-bottom:9px}.report-nav button,.report-nav .nav-current{appearance:none;white-space:nowrap;text-decoration:none;background:var(--surface);border:1px solid var(--line);color:#fff;padding:7px 12px;border-radius:999px;font:700 12px/1.75 'Noto Sans JP',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.report-nav button{cursor:pointer}.report-nav button:hover,.report-nav button:focus-visible,.report-nav .nav-current{border-color:var(--accent);color:var(--accent);background:var(--accent-tint)}.report-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding:24px 0 72px}section{margin:16px 0}.card{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px;padding:22px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-72px;top:-76px;background:var(--accent);filter:blur(12px);opacity:.08}h2{position:relative;z-index:1;font-size:clamp(22px,3vw,30px);line-height:1.25;letter-spacing:-.035em;margin:0 0 9px;font-weight:900;padding-bottom:10px}h2:after{content:"";position:absolute;left:0;bottom:0;width:40px;height:3px;background:var(--accent);border-radius:3px}h3{margin:0 0 8px;font-size:18px}.lead{color:var(--muted);margin-top:0}.small{font-size:12px;color:var(--muted)}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.notice{border:1px solid rgba(251,191,36,.35);border-left:4px solid var(--amber);background:rgba(251,191,36,.08);padding:14px 16px;border-radius:12px}.fail{border-color:rgba(248,113,113,.45);border-left-color:var(--red);background:rgba(248,113,113,.08)}
+.pill,.chip{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:var(--accent-tint);border:1px solid var(--accent-line);color:var(--accent);font-weight:800;font-size:11px}.chip.amber{color:var(--amber);border-color:rgba(251,191,36,.34);background:rgba(251,191,36,.08)}.chip.red{color:var(--red);border-color:rgba(248,113,113,.34);background:rgba(248,113,113,.08)}.chip.blue{color:var(--blue);border-color:rgba(96,165,250,.34);background:rgba(96,165,250,.08)}
+.priced{padding:18px;background:#101410;border:1px solid var(--line);border-radius:14px}.priced-head{display:flex;justify-content:space-between;gap:12px;align-items:end}.priced-head b{font-size:28px;letter-spacing:-.04em}.range-meter{height:12px;background:#0d100d;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:11px;position:relative}.range-band{display:block;height:100%;position:absolute;background:linear-gradient(90deg,var(--amber),var(--accent));border-radius:999px;min-width:4px}.priced.unknown{border-style:dashed;color:var(--muted)}
+.surprise{border-top:1px solid var(--line);padding:14px 0}.surprise:first-child{border-top:0}.surprise b{display:block}.surprise p{margin:4px 0;color:var(--muted)}.up{color:var(--accent)}.down{color:var(--red)}.flat{color:var(--amber)}
+.timeline{position:relative;margin-top:18px}.timeline:before{content:"";position:absolute;left:92px;top:8px;bottom:8px;width:1px;background:var(--accent-line)}.time-row{display:grid;grid-template-columns:78px 24px 1fr;gap:12px;align-items:start;margin:0 0 18px}.time-date{text-align:right;color:var(--muted);font-size:12px;font-weight:800;padding-top:3px}.time-dot{width:13px;height:13px;border-radius:50%;background:var(--accent);border:3px solid #0a0c0a;box-shadow:0 0 0 1px var(--accent-line);margin:5px auto 0;position:relative;z-index:2}.time-body{background:#101410;border:1px solid var(--line);border-radius:13px;padding:13px 15px}.time-body p{margin:4px 0;color:var(--muted);font-size:13px}.time-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.catalyst-card{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px;padding:22px;margin:16px 0;position:relative;overflow:hidden}.catalyst-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}.catalyst-head{display:flex;justify-content:space-between;gap:16px;align-items:start}.catalyst-head h3{font-size:clamp(20px,3vw,28px);line-height:1.35;margin:8px 0}.chips{display:flex;gap:7px;flex-wrap:wrap}.date-box{min-width:180px;text-align:right}.date-box b{display:block;color:var(--accent);font-size:18px}.date-box span{font-size:11px;color:var(--muted)}
+.mechanism{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.mechanism span{padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#101410;font-size:12px}.mechanism i{font-style:normal;color:var(--accent)}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.outcome{background:#101410;border:1px solid var(--line);border-radius:14px;padding:15px}.outcome.success{border-top:4px solid var(--accent)}.outcome.inline{border-top:4px solid var(--amber)}.outcome.failure{border-top:4px solid var(--red)}.outcome b{font-size:14px}.impact{font-size:24px;font-weight:900;letter-spacing:-.04em;margin:7px 0}.outcome p{font-size:12px;color:var(--muted);margin:6px 0}.outcome ul{padding-left:18px;margin:8px 0;font-size:12px}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:10px}.evidence>div{background:#101410;border:1px solid var(--line);border-radius:12px;padding:14px}.evidence h4{margin:0 0 8px}.evidence ul{padding-left:18px;margin:0;color:var(--muted);font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.fact{border-top:1px solid var(--line);padding:11px 0}.fact span{display:block;color:var(--muted);font-size:11px}.fact b{font-size:13px}
+.signal{border-top:1px solid var(--line);padding:14px 0}.signal:first-child{border-top:0}.signal div{display:flex;justify-content:space-between;gap:12px}.signal p{margin:4px 0;color:var(--muted);font-size:14px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#101410}table{border-collapse:collapse;width:100%;min-width:760px}th,td{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}th{font-size:11px;color:var(--accent);background:#0f120f;position:sticky;top:0}td{font-size:13px}
+details{border:1px solid var(--line);background:#101410;border-radius:12px;padding:0;margin:10px 0;overflow:hidden}summary{font-weight:800;cursor:pointer;padding:14px 16px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:right;color:var(--accent);font-size:20px;line-height:1}details[open] summary:after{content:"−"}details>p,details>ul,details>div{padding:0 16px 16px;margin:0;color:#c4ccc4}footer{color:var(--muted);font-size:12px;margin-top:28px;padding:20px 0 0;border-top:1px solid var(--line)}
+@media(max-width:800px){.verdict,.grid-2,.evidence{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.outcomes{grid-template-columns:1fr}.catalyst-head{display:block}.date-box{text-align:left;margin-top:10px}.facts{grid-template-columns:1fr}.timeline:before{left:75px}.time-row{grid-template-columns:62px 18px 1fr;gap:8px}}
+@media(max-width:520px){body{font-size:14px;line-height:1.66;overflow-wrap:anywhere}.wrap{padding:0 12px}.hero{padding:22px 0 18px}.eyebrow{padding:4px 10px;font-size:10px}.hero h1{font-size:30px;line-height:1.18;margin:12px 0 7px}.hero h1 small{padding:4px 8px}.sub{font-size:11px;line-height:1.55}.verdict{margin-top:12px;gap:8px}.verdict-main,.priced-score{padding:14px;border-radius:12px}.status{font-size:22px;margin-top:5px}.verdict-main p{margin:7px 0}.priced-score{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px}.priced-score b{font-size:26px}.priced-score small{font-size:10px}.kpis{gap:6px;margin-top:8px}.kpi{padding:10px;min-height:86px;border-radius:11px}.kpi span,.kpi small{font-size:10px;line-height:1.45}.kpi b{font-size:16px;line-height:1.35;margin-top:3px}.hero-tags{margin-top:9px;gap:5px}.hero-tags span{padding:4px 7px;font-size:10px}.report-nav .wrap{padding-top:6px;padding-bottom:6px}.report-nav button,.report-nav .nav-current{min-height:44px;padding:6px 10px;font-size:11px}main{padding:14px 0 42px}section{margin:10px 0;scroll-margin-top:58px}.card,.catalyst-card{padding:14px;border-radius:12px}.grid-2,.evidence,.outcomes{gap:8px}.catalyst-card{margin:10px 0}.catalyst-head h3{font-size:20px;margin:6px 0}.date-box b{font-size:16px}.mechanism{margin:10px 0}.mechanism span{padding:6px 8px;font-size:11px}.outcome{padding:12px;border-radius:11px}.impact{font-size:20px;margin:5px 0}.timeline:before{left:55px}.time-row{grid-template-columns:44px 14px 1fr;gap:6px;margin-bottom:12px}.time-date{font-size:9px}.time-body{padding:10px 11px}.time-body p,.outcome p{font-size:11px;line-height:1.55}.priced{padding:13px}.priced-head b{font-size:23px}h2{font-size:20px;margin-bottom:7px;padding-bottom:8px}h3{font-size:16px}.lead{font-size:14px;line-height:1.65}.notice{padding:11px 12px}.table-wrap table{min-width:620px}th,td{padding:8px;font-size:11px}summary{min-height:44px;padding:11px 12px}details>p,details>ul,details>div{padding:0 12px 12px}.small{font-size:11px}}
+@media print{body{background:#fff;color:#111}body:before,.hero:after{display:none}.report-nav{position:static}.hero,.card,.catalyst-card,.kpi,.outcome,.time-body,details,.table-wrap{background:#fff!important;color:#111!important;box-shadow:none!important}.hero{border-bottom:2px solid #111}.sub,.lead,.small,.surprise p,.time-body p,.outcome p,.signal p,footer{color:#555!important}.card,.catalyst-card,.kpi,.outcome,details{break-inside:avoid}}
+</style>
+<link rel="stylesheet" href="../../lab/assets/css/report-ui.css">
+<script src="../../lab/assets/js/report-ui.js" defer></script>
+</head>
+
+<body data-report-kind="catalysts" data-stock-ticker="PL" data-price-source="../../data/prices.json">
+<nav class="report-backbar" aria-label="サイトナビゲーション"><div class="wrap"><a href="../../index.html">← 銘柄一覧へ戻る</a></div></nav>
+<!--
+  SiM MARKET LAB / CATALYST TEMPLATE v1.0
+  CSSと骨格は変更せず、{{ }} の値と指定された動的ブロックだけを置換する。
+  ライブ更新対象は現在株価のみ。分析値は評価基準日時点で固定する。
+-->
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">S<span style="color:#fff">i</span>M MARKET LAB / CATALYST WATCH</div>
+    <h1>プラネット・ラボ <small>PL</small></h1>
+    <div class="sub">NYSE／USD｜評価基準日 2026-12-09｜最終更新 2026-12-09</div>
+
+    <div class="verdict">
+      <div class="verdict-main">
+        <span class="pill">今後の材料を先読み</span>
+        <div class="status">決算・衛星サービス・新衛星とAIの3材料を確認</div>
+        <p>事業の進展と株価に入った期待を分けます。確定日が確認できない材料は予定日を作りません。</p>
+        <p class="sub">良い結果でも基準価格以下の試算となり得ます。価格幅は2027年末の条件付き評価で、発表直後の反応予測ではありません。</p>
+      </div>
+      <div class="priced-score">
+        <small>今の株価に入っている期待（推定）</small>
+        <b>52〜72%</b>
+        <small>共通SOTPによる条件付き推定｜推定の確かさ 低い</small>
+      </div>
+    </div>
+
+    <div class="analysis-basis"><p><strong>計算に使った基準株価：$11.82</strong> ／ 2026-12-09T21:00:03+00:00 時点値（分析基準値）</p><p>シナリオ・騰落率・参考スコアはこの基準で固定。現在株価の更新では再計算しません。</p></div>
+<div class="kpis">
+      <div class="kpi">
+        <span>現在株価 <em style="font-style:normal;color:var(--accent);font-size:10px">LIVE</em></span>
+        <b data-live-price>$11.82</b>
+        <small data-live-price-date>2026-12-09T21:00:03+00:00 時点値（分析基準値）</small>
+      </div>
+      <div class="kpi">
+        <span>次の主要カタリスト</span>
+        <b>12月10日の3Q決算と通期見通しの更新</b>
+        <small>2026-12-10（米国時間）発表予定</small>
+      </div>
+      <div class="kpi">
+        <span>日程の確度</span>
+        <b>発表予定日は報道で確認（中程度）</b>
+        <small>確定日・会社目標・当方推定を分離</small>
+      </div>
+      <div class="kpi">
+        <span>掲載カタリスト</span>
+        <b>3件</b>
+        <small>今後18か月＋重要な長期材料</small>
+      </div>
+    </div>
+
+    <div class="hero-tags">
+      <span>内容と時期</span>
+      <span>成功・中立・失敗</span>
+      <span>株価に入った期待は幅で表示</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><p class="notice">将来売上・利益率・倍率・資金・株式数は当方仮定です。政府・防衛向け売上への依存と予算・便宜解約条項、衛星サービスの大型案件の引渡し時期で四半期売上が大きく振れること、Pelican・Tanager等の打上げと性能のリスク、高解像度画像での他社との競争、株式報酬・ATM・転換社債による希薄化、AI関連の新製品の収益化の不確実性が主要リスク。株価は52週高値51.76ドルから大きく下落しており、宇宙関連株全体の評価見直しの影響も受けている。[S1,S7]</p></div>
+
+
+<nav class="report-nav">
+  <div class="wrap">
+    <span class="nav-current" aria-current="page">カタリスト</span>
+    <button type="button" data-scroll-target="timeline">時系列</button>
+    <button type="button" data-scroll-target="priced-in">期待の入り方</button>
+    <button type="button" data-scroll-target="details">詳細</button>
+    <button type="button" data-scroll-target="watch">観測項目</button>
+    <button type="button" data-scroll-target="sources">出典</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="grid-2" id="priced-in">
+    <div class="card">
+      <h2>今の株価、どこまで期待済み？</h2>
+      <div class="priced"><div class="priced-head"><b>52〜72%</b><span>当方モデルの条件付き逆算</span></div><p>共通の全事業・資金条件を1群にまとめ、失敗側株主価値2.05十億ドル、成功側6.19十億ドルから逆算。中心61.6%。表示幅は中心±10ポイントを0〜100へ制限し、統計区間・成功率ではない。 現在の評価株式と各ケースの将来株式が違うため、株価帯の位置とは一致しない。</p></div>
+      <p class="small">計算方法：共通の全事業・資金条件を1群にまとめ、失敗側株主価値2.05十億ドル、成功側6.19十億ドルから逆算。中心61.6%。表示幅は中心±10ポイントを0〜100へ制限し、統計区間・成功率ではない。 現在の評価株式と各ケースの将来株式が違うため、株価帯の位置とは一致しない。</p>
+      <p class="notice"><b>注意：</b>期待がどれだけ株価に入っているかは推定です。この分析値は2026-12-09時点で固定されます。</p>
+    </div>
+    <div class="card">
+      <h2>予想との差が株価を動かす</h2>
+      <div class="surprise">
+        <b class="up">上方サプライズの条件</b>
+        <p>事業KPIと利益率が当方標準を上回り、資金・規制・設備の制約を吸収できる。</p>
+      </div>
+      <div class="surprise">
+        <b class="down">下方サプライズの条件</b>
+        <p>売上が増えても単価・利益率・投資・株式数の条件が悪化し、1株価値に結び付かない。</p>
+      </div>
+      <div class="surprise">
+        <b class="flat">最大リスク</b>
+        <p>政府・防衛向け売上への依存と予算・便宜解約条項、衛星サービスの大型案件の引渡し時期で四半期売上が大きく振れること、Pelican・Tanager等の打上げと性能のリスク、高解像度画像での他社との競争、株式報酬・ATM・転換社債による希薄化、AI関連の新製品の収益化の不確実性が主要リスク。株価は52週高値51.76ドルから大きく下落しており、宇宙関連株全体の評価見直しの影響も受けている。[S1,S7]</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="timeline">
+    <h2>これから何が、いつ起きる？</h2>
+    <p class="lead">確定日を優先し、会社目標と当方推定は分けて表示します。</p>
+    <div class="timeline">
+      <div class="time-row"><div class="time-date">2026-12-10</div><div class="time-dot"></div><div class="time-body"><b>12月10日の3Q決算と通期見通しの更新</b><p>決算発表と通期見通しの更新。</p></div></div><div class="time-row"><div class="time-date">進行中</div><div class="time-dot"></div><div class="time-body"><b>各国向け衛星サービスの受注と引渡し</b><p>各決算・公式開示で確認。確定日は未確認。</p></div></div><div class="time-row"><div class="time-date">進行中</div><div class="time-dot"></div><div class="time-body"><b>Pelican・Tanager配備とAI解析の収益化</b><p>各決算・公式開示で確認。確定日は未確認。</p></div></div>
+    </div>
+  </section>
+
+  <section id="details">
+    <div class="card">
+      <h2>今後の予定を1件ずつ確認</h2>
+      <p class="lead">結果の良し悪しではなく、市場予想との差と企業価値への伝わり方を見ます。</p>
+    </div>
+    <article class="catalyst-card" id="c1"><div class="catalyst-head"><h3>12月10日の3Q決算と通期見通しの更新</h3><span class="chip">重要度5</span></div><p>2026-12-10（米国時間）発表予定</p><p>8〜10月の3Q決算を12月10日に発表予定。会社は3Q売上1.01〜1.05億ドル、調整後EBITDA−600万〜−100万ドルを見込む。2Qの衛星引渡しの反動を除いたデータ購読の伸び、受注残（バックログ）、通期見通しの修正が、FY2028の売上の土台を決める。</p><p><strong>観測：</strong>3Q売上と会社見通しとの差、バックログ・RPO、継続型ACV比率、通期売上・調整後EBITDA見通し</p><div class="outcomes"><div class="outcome"><h4>期待以上</h4><div class="impact">$10.03〜$10.46</div><p>基準価格比 -15.2%〜-11.5%</p><p>3Q売上が見通し上限を超え、バックログ拡大と通期見通しの上方修正が続く。FY2028のデータ購読・解析売上4.55〜4.8億ドル側。</p><details><summary>計算入力</summary><p>2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.46十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。 上限：データ購読・解析（継続型）：売上0.48十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。</p></details></div><div class="outcome"><h4>ほぼ想定どおり</h4><div class="impact">$9.42〜$9.77</div><p>基準価格比 -20.3%〜-17.4%</p><p>見通しの範囲内で、通期見通しも維持。データ購読・解析売上4.2〜4.4億ドル。</p><details><summary>計算入力</summary><p>2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.42十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。 上限：データ購読・解析（継続型）：売上0.44十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。</p></details></div><div class="outcome"><h4>期待外れ・遅延</h4><div class="impact">$8.81〜$9.16</div><p>基準価格比 -25.5%〜-22.5%</p><p>売上未達や受注の遅れで通期見通しを下げる。データ購読・解析売上3.85〜4.05億ドル側。</p><details><summary>計算入力</summary><p>2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.39十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。 上限：データ購読・解析（継続型）：売上0.41十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。</p></details></div></div><details><summary>個別の期待割合を出さない理由</summary><p>理由：複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。</p><p>不足情報：材料別の増分営業CFと設備費、重複を除いた顧客・売上と独立価値</p><p>次に確認：事業別収益と設備・資金開示、公式な顧客・運行・開発実績</p><p>再計算：材料を除いたセグメント価値と追加時の価値を同じ倍率・株式・資金条件で再評価できた段階で、基準時価総額との差から個別期待を逆算する。</p></details><details><summary>手法・反証・資金</summary><ul><li>同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。</li><li>対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。</li><li>同時点の独立した市場予想改定データを取得していない。</li><li>発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。</li><li>事業構成・規制・資本条件が一致する同業イベント標本を確認していない。</li></ul><p>既存期待が高い場合は事業が進んでも価格を支えない。基準価格との差は短期反応の予測ではなく、当方の条件付き価値との比較。</p><p>7月末の現金・同等物4.151億ドル＋短期投資4.503億＝8.654億ドル（別に制限現金850万）。上期の営業CFは6,840万、設備投資・社内ソフト4,710万でFCFは2,130万ドルの黒字。2Qに株式のATM売出しで約1.2億ドル（平均約31.95ドル）を調達した。会社は通期設備投資1.00〜1.15億ドルを見込む。転換社債4.6億ドルの満期は2030年10月。これは資金枯渇日の予測ではない。[S1] 将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。</p><p>出典：[S1,S2]／更新条件：決算・公式な事業、規制、資本政策の変化。</p></details></article><article class="catalyst-card" id="c2"><div class="catalyst-head"><h3>各国向け衛星サービスの受注と引渡し</h3><span class="chip">重要度4</span></div><p>進行中／各決算・公式開示で確認。確定日は未確認</p><p>スウェーデン軍など各国政府向けに専用衛星と撮影能力を提供する大型契約が、FY2026以降の成長と受注残を押し上げた。ベルリン工場の稼働で欧州の政府需要に応える体制を整えている。新規受注と予定どおりの引渡しが、衛星サービス売上の大きさを決める。</p><p><strong>観測：</strong>新規の衛星サービス契約、衛星の引渡し時期、ベルリン工場の生産開始、欧州政府の防衛予算</p><div class="outcomes"><div class="outcome"><h4>期待以上</h4><div class="impact">$9.96〜$10.34</div><p>基準価格比 -15.7%〜-12.6%</p><p>新たな国との大型契約と予定どおりの引渡しが続く。衛星サービス売上1.4〜1.7億ドル側。</p><details><summary>計算入力</summary><p>2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.14十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。 上限：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.17十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。</p></details></div><div class="outcome"><h4>ほぼ想定どおり</h4><div class="impact">$9.47〜$9.72</div><p>基準価格比 -19.9%〜-17.8%</p><p>既存契約の引渡しが中心。衛星サービス売上1.0〜1.2億ドル。</p><details><summary>計算入力</summary><p>2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.10十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。 上限：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.12十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。</p></details></div><div class="outcome"><h4>期待外れ・遅延</h4><div class="impact">$8.97〜$9.22</div><p>基準価格比 -24.1%〜-22.0%</p><p>受注・引渡しの遅れや予算の先送りで、衛星サービス売上0.6〜0.8億ドル側。</p><details><summary>計算入力</summary><p>2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.06十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。 上限：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.08十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。</p></details></div></div><details><summary>個別の期待割合を出さない理由</summary><p>理由：複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。</p><p>不足情報：材料別の増分営業CFと設備費、重複を除いた顧客・売上と独立価値</p><p>次に確認：事業別収益と設備・資金開示、公式な顧客・運行・開発実績</p><p>再計算：材料を除いたセグメント価値と追加時の価値を同じ倍率・株式・資金条件で再評価できた段階で、基準時価総額との差から個別期待を逆算する。</p></details><details><summary>手法・反証・資金</summary><ul><li>同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。</li><li>対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。</li><li>同時点の独立した市場予想改定データを取得していない。</li><li>発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。</li><li>事業構成・規制・資本条件が一致する同業イベント標本を確認していない。</li></ul><p>既存期待が高い場合は事業が進んでも価格を支えない。基準価格との差は短期反応の予測ではなく、当方の条件付き価値との比較。</p><p>7月末の現金・同等物4.151億ドル＋短期投資4.503億＝8.654億ドル（別に制限現金850万）。上期の営業CFは6,840万、設備投資・社内ソフト4,710万でFCFは2,130万ドルの黒字。2Qに株式のATM売出しで約1.2億ドル（平均約31.95ドル）を調達した。会社は通期設備投資1.00〜1.15億ドルを見込む。転換社債4.6億ドルの満期は2030年10月。これは資金枯渇日の予測ではない。[S1] 将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。</p><p>出典：[S1,S2]／更新条件：決算・公式な事業、規制、資本政策の変化。</p></details></article><article class="catalyst-card" id="c3"><div class="catalyst-head"><h3>Pelican・Tanager配備とAI解析の収益化</h3><span class="chip">重要度4</span></div><p>進行中／各決算・公式開示で確認。確定日は未確認</p><p>高解像度のPelicanとハイパースペクトルのTanagerの配備を進め、ベルリン製の最初のPelicanは2027年初めにIsar Aerospaceのロケットで打ち上げる予定。AIで画像を検索・解析する製品を、専門知識のない利用者へ広げられるかが、データ購読の単価と顧客数を左右する。</p><p><strong>観測：</strong>Pelican・Tanagerの打上げと稼働数、AI製品の有料化と利用者数、純ドル維持率、新規顧客数</p><div class="outcomes"><div class="outcome"><h4>期待以上</h4><div class="impact">$10.11〜$10.81</div><p>基準価格比 -14.4%〜-8.6%</p><p>高解像度データとAI製品の採用が想定を上回る。データ購読・解析売上4.6〜5.0億ドル側。</p><details><summary>計算入力</summary><p>2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.46十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。 上限：データ購読・解析（継続型）：売上0.50十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。</p></details></div><div class="outcome"><h4>ほぼ想定どおり</h4><div class="impact">$9.42〜$9.77</div><p>基準価格比 -20.3%〜-17.4%</p><p>配備と製品化が段階的に進む当方標準経路。データ購読・解析売上4.2〜4.4億ドル。</p><details><summary>計算入力</summary><p>2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.42十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。 上限：データ購読・解析（継続型）：売上0.44十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。</p></details></div><div class="outcome"><h4>期待外れ・遅延</h4><div class="impact">$8.55〜$9.07</div><p>基準価格比 -27.7%〜-23.3%</p><p>打上げの遅れや製品の収益化の遅れで、データ購読・解析売上3.7〜4.0億ドル側。</p><details><summary>計算入力</summary><p>2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.37十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。 上限：データ購読・解析（継続型）：売上0.40十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式4.03億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。</p></details></div></div><details><summary>個別の期待割合を出さない理由</summary><p>理由：複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。</p><p>不足情報：材料別の増分営業CFと設備費、重複を除いた顧客・売上と独立価値</p><p>次に確認：事業別収益と設備・資金開示、公式な顧客・運行・開発実績</p><p>再計算：材料を除いたセグメント価値と追加時の価値を同じ倍率・株式・資金条件で再評価できた段階で、基準時価総額との差から個別期待を逆算する。</p></details><details><summary>手法・反証・資金</summary><ul><li>同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。</li><li>対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。</li><li>同時点の独立した市場予想改定データを取得していない。</li><li>発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。</li><li>事業構成・規制・資本条件が一致する同業イベント標本を確認していない。</li></ul><p>既存期待が高い場合は事業が進んでも価格を支えない。基準価格との差は短期反応の予測ではなく、当方の条件付き価値との比較。</p><p>7月末の現金・同等物4.151億ドル＋短期投資4.503億＝8.654億ドル（別に制限現金850万）。上期の営業CFは6,840万、設備投資・社内ソフト4,710万でFCFは2,130万ドルの黒字。2Qに株式のATM売出しで約1.2億ドル（平均約31.95ドル）を調達した。会社は通期設備投資1.00〜1.15億ドルを見込む。転換社債4.6億ドルの満期は2030年10月。これは資金枯渇日の予測ではない。[S1] 将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。</p><p>出典：[S1,S2]／更新条件：決算・公式な事業、規制、資本政策の変化。</p></details></article>
+  </section>
+
+  <section class="card" id="dependencies">
+    <h2>予定のつながりと二重計算防止</h2>
+    <p class="lead">同じ製品・契約・工場の段階イベントは、単純に足し算しません。</p>
+    <p>C1（決算）とC3（新衛星・AI）は同じデータ購読・解析の売上に重なり、C2（衛星サービス）も同じ衛星網・工場・資金を共有するため、全体は共通SOTPの1群で評価します。個別の価格幅・割合は合算しません。</p><p>全体逆算は現在の評価株式、価格シナリオは将来株式を使い、現金条件も変えるため株価帯の位置とは一致しません。</p>
+  </section>
+
+  <section class="card" id="watch">
+    <h2>次に確認する数字</h2>
+    <p class="lead">結果発表を待つだけでなく、前提が変わる先行指標を追います。</p>
+    <div class="signal"><div><b>12月10日の3Q決算と通期見通しの更新</b></div><p>8〜10月の3Q決算を12月10日に発表予定。会社は3Q売上1.01〜1.05億ドル、調整後EBITDA−600万〜−100万ドルを見込む。2Qの衛星引渡しの反動を除いたデータ購読の伸び、受注残（バックログ）、通期見通しの修正が、FY2028の売上の土台を決める。 [S1,S2]</p></div><div class="signal"><div><b>各国向け衛星サービスの受注と引渡し</b></div><p>スウェーデン軍など各国政府向けに専用衛星と撮影能力を提供する大型契約が、FY2026以降の成長と受注残を押し上げた。ベルリン工場の稼働で欧州の政府需要に応える体制を整えている。新規受注と予定どおりの引渡しが、衛星サービス売上の大きさを決める。 [S1,S2]</p></div><div class="signal"><div><b>Pelican・Tanager配備とAI解析の収益化</b></div><p>高解像度のPelicanとハイパースペクトルのTanagerの配備を進め、ベルリン製の最初のPelicanは2027年初めにIsar Aerospaceのロケットで打ち上げる予定。AIで画像を検索・解析する製品を、専門知識のない利用者へ広げられるかが、データ購読の単価と顧客数を左右する。 [S1,S2]</p></div>
+  </section>
+
+  <section class="card" id="assumptions">
+    <h2>使った数字と前提</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="横にスクロールできる表">
+      <table>
+        <thead>
+          <tr><th>項目</th><th>値</th><th>分類</th><th>基準日</th><th>注記</th></tr>
+        </thead>
+        <tbody><tr><td>基準株価</td><td>$11.82</td><td>市場の時点値</td><td>2026-12-09</td><td>2026-12-09T21:00:03+00:00 [S5]</td></tr><tr><td>会社実績</td><td>FY2027の2Q（2026年5〜7月）の売上1.161億ドル（前年比+58%）、GAAP粗利率57%、営業損失1,350万ドル、純損失940万ドル（1株0.03ドル）、調整後EBITDAは1,390万ドルの黒字。上期の営業CFは6,840万、設備投資と社内ソフト計4,710万でFCFは2,130万ドル。2Qはスウェーデン軍向け衛星の引渡しを含む。FY2026通期売上は3.077億ドル（+26%）で、初めて通期の調整後EBITDAとFCFが黒字。[S1,S3]</td><td>公式情報で確認</td><td>2026-12-09</td><td>対象期間と通貨を固定 [S1]</td></tr><tr><td>会社計画</td><td>9月3日時点の会社見通しは、FY2027通期の売上4.30〜4.41億ドル、非GAAP粗利率55〜57%、調整後EBITDA300万〜1,000万ドルの黒字、設備投資1.00〜1.15億ドル。3Q（8〜10月）は売上1.01〜1.05億ドルと2Qより低く、調整後EBITDAは−600万〜−100万ドル。3Q決算は12月10日に発表予定。いずれも会社の見通しで達成保証ではない。[S1,S7]</td><td>会社の計画・予定</td><td>2026-12-09</td><td>達成保証ではない [S1,S2]</td></tr><tr><td>SOTP</td><td>対象は2027年末。FY2028（2027年2月〜2028年1月、ほぼ2027暦年）の事業別売上×EV/Salesを合計し、2027年末の現金・短期投資を加え、最低運転現金1億と転換社債元本4.6億を控除して将来株式で割る。データ購読・解析は継続型契約が中心で粗利率が高い一方、衛星サービスは製造・引渡しを伴い利益率と売上時期の振れが大きいため倍率を低く置く。データ購読・解析の営業利益率は悲観−5%／標準5%／楽観12%と対で読む。売上・倍率・資金・株式数はすべて当方仮定で、会社予想や市場予想ではない。</td><td>当方の条件付き仮定</td><td>2026-12-09</td><td>同業観測倍率ではない。</td></tr><tr><td>株式・財務</td><td>8月27日時点の発行済はClass A 340,354,193株＋Class B 23,493,796株＝363,847,989株。10-Qの潜在株（オプション・RSU等）の明細は未取得のため、株式報酬の潜在株を約2,500万株と仮定し、評価株式を3.888億株とする概算。ワラントは上期に行使・消滅し残っていない（行使収入1.078億ドル）。2030年10月満期0.50%転換社債4.6億ドル（転換価格約11.95ドル、キャップドコール上限18.04ドル、2028年10月20日まで会社は償還不可）は、基準株価11.82ドルが転換価格をわずかに下回るため元本を負債として扱う。楽観ケースでは転換価格を上回るが、キャップドコールが上限まで希薄化を相殺するため、負債扱いと株式転換で1株価値はほぼ同じになる。将来株式は株式報酬と追加ATMを見込み悲観4.08／標準4.03／楽観4.00億株。[S1,S2,S4]</td><td>公式数値＋当方概算</td><td>2026-12-09</td><td>時点と期間平均の違い、報酬の重複に注意。</td></tr><tr><td>資金</td><td>将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。</td><td>当方の条件付き仮定</td><td>2026-12-09</td><td>7月末の現金・同等物4.151億ドル＋短期投資4.503億＝8.654億ドル（別に制限現金850万）。上期の営業CFは6,840万、設備投資・社内ソフト4,710万でFCFは2,130万ドルの黒字。2Qに株式のATM売出しで約1.2億ドル（平均約31.95ドル）を調達した。会社は通期設備投資1.00〜1.15億ドルを見込む。転換社債4.6億ドルの満期は2030年10月。これは資金枯渇日の予測ではない。[S1]</td></tr><tr><td>その他資産</td><td>その他の非事業資産は加算しない。のれん1.427億ドル・無形資産2,840万ドルは事業価値に含まれるため別に加えない。制限現金850万は自由現金から除外し、オペレーティング・リース債務は事業費用として扱い負債に加えない。[S1]</td><td>帳簿値起点の当方計算</td><td>2026-12-09</td><td>取得済み資産・子会社を再加算しない。</td></tr><tr><td>確率</td><td>悲観30%／標準50%／楽観20%</td><td>粗い主観配分</td><td>2026-12-09</td><td>統計的確率や成功率ではない。</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="sources">
+    <h2>根拠と更新履歴</h2>
+    <details open>
+      <summary>主要出典</summary>
+      <div><ul><li><a href="https://s29.q4cdn.com/903184914/files/doc_earnings/2027/q2/earnings-result/PL-Q2-27-Press-Release.pdf" target="_blank" rel="noopener noreferrer">S1：FY2027 2Q決算発表（2026年7月期、財務諸表付き）</a>（公開：2026-09-03／取得：2026-12-09）</li><li><a href="https://www.sec.gov/Archives/edgar/data/1836833/000119312526382016/pl-20260731.htm" target="_blank" rel="noopener noreferrer">S2：FY2027 2Q Form 10-Q（7月期）</a>（公開：2026-09-03／取得：2026-12-09）</li><li><a href="https://s29.q4cdn.com/903184914/files/doc_earnings/2026/q4/earnings-result/PL-Q4-26-Press-Release.pdf" target="_blank" rel="noopener noreferrer">S3：FY2026 4Q・通期決算発表</a>（公開：2026-03-19／取得：2026-12-09）</li><li><a href="https://www.sec.gov/Archives/edgar/data/1836833/000114036125034840/ef20055521_8k.htm" target="_blank" rel="noopener noreferrer">S4：2030年満期0.50%転換社債とキャップドコール（Form 8-K）</a>（公開：2025-09-12／取得：2026-12-09）</li><li><a href="https://www.euronews.com/2026/12/02/planet-labs-opens-berlin-satellite-factory-first-pelican-to-launch-in-early-2027" target="_blank" rel="noopener noreferrer">S6：ベルリン衛星工場の開所と最初のPelican打上げ予定（Euronews）</a>（公開：2026-12-02／取得：2026-12-09）</li><li><a href="https://www.benzinga.com/trading-ideas/movers/26/11/63645356/planet-labs-stock-nears-52-week-low-heres-why" target="_blank" rel="noopener noreferrer">S7：52週安値への接近と12月10日の決算予定（Benzinga）</a>（公開：2026-11-25／取得：2026-12-09）</li><li><a href="https://www.businesswire.com/news/home/20260514665846/en/Planet-Releases-First-Light-from-Latest-Pelican-Launch-Including-Imagery-from-Swedens-First-Sovereign-Satellite" target="_blank" rel="noopener noreferrer">S8：スウェーデン初の主権衛星を含むPelicanの初撮影</a>（公開：2026-05-14／取得：2026-12-09）</li><li><a href="https://query1.finance.yahoo.com/v8/finance/chart/PL?range=3mo&amp;interval=1d" target="_blank" rel="noopener noreferrer">S5：市場価格（日足・時点値）</a>（公開：取得時点で確認／取得：2026-12-09）</li></ul></div>
+    </details>
+    <details>
+      <summary>Validation結果</summary>
+      <div><p>出典ID、算術、確率、日程、依存関係、HTMLを検証。次は分析上の制約です。</p><ul><li>将来の売上・利益率・倍率・確率・資金・株式数は当方仮定で、会社予想や市場予想ではない。</li><li>財務数値は会社の2Q決算発表（財務諸表付き）で確認。発行済株式数と転換社債の条件はSEC提出書類（10-Q・8-K）を検索ツールの抜粋で確認し、原文の全文は取得できなかった。株式報酬の潜在株約2,500万株は概算。</li><li>3Q決算（12月10日発表予定）の前の分析で、発表後に再計算が必要。独立DCF・同業倍率・市場コンセンサスは未取得。</li><li>7月末の現金・同等物4.151億ドル＋短期投資4.503億＝8.654億ドル（別に制限現金850万）。上期の営業CFは6,840万、設備投資・社内ソフト4,710万でFCFは2,130万ドルの黒字。2Qに株式のATM売出しで約1.2億ドル（平均約31.95ドル）を調達した。会社は通期設備投資1.00〜1.15億ドルを見込む。転換社債4.6億ドルの満期は2030年10月。これは資金枯渇日の予測ではない。[S1]</li></ul></div>
+    </details>
+    <details>
+      <summary>更新履歴</summary>
+      <div><p>2026-12-09 初版作成。3レポートは同じ共通データ・固定の分析基準を使用。</p></div>
+    </details>
+  </section>
+
+  <section class="card notice">
+    <h3>免責</h3>
+    <p>情報提供・教育目的の条件付き分析であり、投資助言・売買推奨ではありません。会社実績・見通しと当方仮定を区別してください。分析値は固定し、配当を価格比較へ含めません。</p>
+  </section>
+
+  <footer>分析基準株価$11.82／2026-12-09T21:00:03+00:00。分析基準日2026-12-09。対象2027年末。時点値で終値とは限りません。<br><a href="../../index.html">銘柄一覧へ戻る</a></footer>
+</main>
+
+<script src="../../lab/assets/js/live-report-price.js" defer></script>
+<script>
+document.querySelectorAll('[data-scroll-target]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var target = document.getElementById(button.dataset.scrollTarget);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>

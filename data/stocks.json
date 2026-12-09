@@ -600,6 +600,35 @@
       },
       "reportAsOf": "2026-12-01",
       "reportRevision": "ast-spacemobile-asts-2026-12-01-v1"
+    },
+    {
+      "id": "planet-labs-pl",
+      "order": 21,
+      "ticker": "PL",
+      "quoteSymbol": "PL",
+      "name": "プラネット・ラボ",
+      "nameEn": "Planet Labs PBC",
+      "market": "US",
+      "marketLabel": "米国株",
+      "exchange": "NYSE",
+      "currency": "USD",
+      "sector": "地球観測衛星・地理空間データ",
+      "reports": {
+        "company": {
+          "path": "./stocks/planet-labs-pl/company.html",
+          "available": true
+        },
+        "valuation": {
+          "path": "./stocks/planet-labs-pl/valuation.html",
+          "available": true
+        },
+        "catalysts": {
+          "path": "./stocks/planet-labs-pl/catalysts.html",
+          "available": true
+        }
+      },
+      "reportAsOf": "2026-12-09",
+      "reportRevision": "planet-labs-pl-2026-12-09-v1"
     }
   ]
 }

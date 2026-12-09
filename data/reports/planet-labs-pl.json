@@ -1,0 +1,1434 @@
+{
+  "meta": {
+    "framework_version": "6.2",
+    "schema_version": "1.2",
+    "company_name": "Planet Labs PBC",
+    "ticker": "PL",
+    "exchange": "NYSE",
+    "currency": "USD",
+    "fiscal_year_end": "01-31",
+    "valuation_date": "2026-12-09",
+    "source_cutoff": "2026-12-09T21:30:00+00:00",
+    "generated_at": "2026-12-09T21:30:00+00:00",
+    "price": 11.82,
+    "price_as_of": "2026-12-09T21:00:03+00:00",
+    "benchmark": null
+  },
+  "capital_structure": {
+    "basic_shares": 363847989,
+    "diluted_shares": 388847989,
+    "market_cap": 4596183229.9800005,
+    "cash": 415130000.0,
+    "liquid_securities": 450288000.0,
+    "restricted_cash": 0,
+    "minimum_operating_cash": 100000000.0,
+    "debt": 460000000.0,
+    "preferred_stock": 0,
+    "minority_interest": 0,
+    "other_non_equity_claims": 0,
+    "ttm_operating_cash_flow": null,
+    "ttm_capex": null,
+    "runway_months": null,
+    "source_ids": [
+      "S1",
+      "S2"
+    ],
+    "dilution_notes": [
+      "8月27日時点の発行済はClass A 340,354,193株＋Class B 23,493,796株＝363,847,989株。10-Qの潜在株（オプション・RSU等）の明細は未取得のため、株式報酬の潜在株を約2,500万株と仮定し、評価株式を3.888億株とする概算。ワラントは上期に行使・消滅し残っていない（行使収入1.078億ドル）。2030年10月満期0.50%転換社債4.6億ドル（転換価格約11.95ドル、キャップドコール上限18.04ドル、2028年10月20日まで会社は償還不可）は、基準株価11.82ドルが転換価格をわずかに下回るため元本を負債として扱う。楽観ケースでは転換価格を上回るが、キャップドコールが上限まで希薄化を相殺するため、負債扱いと株式転換で1株価値はほぼ同じになる。将来株式は株式報酬と追加ATMを見込み悲観4.08／標準4.03／楽観4.00億株。[S1,S2,S4]",
+      "将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。",
+      "自由現金は制限現金を含まないためrestricted_cash=0として再控除しない。実際の別建て制限現金は0.01十億ドル。",
+      "その他の非事業資産は加算しない。のれん1.427億ドル・無形資産2,840万ドルは事業価値に含まれるため別に加えない。制限現金850万は自由現金から除外し、オペレーティング・リース債務は事業費用として扱い負債に加えない。[S1]"
+    ]
+  },
+  "claims": [
+    {
+      "id": "IDENTITY",
+      "statement": "米国カリフォルニア州サンフランシスコに本社を置く地球観測衛星会社で、公益法人（PBC）。NYSEのClass A普通株PL。会計年度は1月末締めで、2026年2月〜2027年1月がFY2027。8月27日時点でClass A 340,354,193株、Class B 23,493,796株。[S1,S2]",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "BUSINESS",
+      "statement": "多数の小型衛星（中解像度のSuperDove、高解像度のPelican、物質を見分けるTanager）で地球を高頻度に撮影し、画像データの購読、解析・AIサービス、各国政府向けの専用衛星サービス（衛星の製造・運用と撮影能力の提供）で収益を得る。顧客は防衛・情報機関、民生政府、農業・エネルギー等の企業。年間契約額（ACV）の98%が継続型。[S1,S3]",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "FINANCIAL",
+      "statement": "FY2027の2Q（2026年5〜7月）の売上1.161億ドル（前年比+58%）、GAAP粗利率57%、営業損失1,350万ドル、純損失940万ドル（1株0.03ドル）、調整後EBITDAは1,390万ドルの黒字。上期の営業CFは6,840万、設備投資と社内ソフト計4,710万でFCFは2,130万ドル。2Qはスウェーデン軍向け衛星の引渡しを含む。FY2026通期売上は3.077億ドル（+26%）で、初めて通期の調整後EBITDAとFCFが黒字。[S1,S3]",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "RISK",
+      "statement": "政府・防衛向け売上への依存と予算・便宜解約条項、衛星サービスの大型案件の引渡し時期で四半期売上が大きく振れること、Pelican・Tanager等の打上げと性能のリスク、高解像度画像での他社との競争、株式報酬・ATM・転換社債による希薄化、AI関連の新製品の収益化の不確実性が主要リスク。株価は52週高値51.76ドルから大きく下落しており、宇宙関連株全体の評価見直しの影響も受けている。[S1,S7]",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S7"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "GUIDANCE",
+      "statement": "9月3日時点の会社見通しは、FY2027通期の売上4.30〜4.41億ドル、非GAAP粗利率55〜57%、調整後EBITDA300万〜1,000万ドルの黒字、設備投資1.00〜1.15億ドル。3Q（8〜10月）は売上1.01〜1.05億ドルと2Qより低く、調整後EBITDAは−600万〜−100万ドル。3Q決算は12月10日に発表予定。いずれも会社の見通しで達成保証ではない。[S1,S7]",
+      "classification": "COMPANY_GUIDANCE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S7"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "CAPITAL",
+      "statement": "8月27日時点の発行済はClass A 340,354,193株＋Class B 23,493,796株＝363,847,989株。10-Qの潜在株（オプション・RSU等）の明細は未取得のため、株式報酬の潜在株を約2,500万株と仮定し、評価株式を3.888億株とする概算。ワラントは上期に行使・消滅し残っていない（行使収入1.078億ドル）。2030年10月満期0.50%転換社債4.6億ドル（転換価格約11.95ドル、キャップドコール上限18.04ドル、2028年10月20日まで会社は償還不可）は、基準株価11.82ドルが転換価格をわずかに下回るため元本を負債として扱う。楽観ケースでは転換価格を上回るが、キャップドコールが上限まで希薄化を相殺するため、負債扱いと株式転換で1株価値はほぼ同じになる。将来株式は株式報酬と追加ATMを見込み悲観4.08／標準4.03／楽観4.00億株。[S1,S2,S4]",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "calculation_id": "latest point shares plus disclosed/proxy dilution; securities-by-security TSM unverified",
+      "confidence": "LOW"
+    },
+    {
+      "id": "LIQUIDITY",
+      "statement": "7月末の現金・同等物4.151億ドル＋短期投資4.503億＝8.654億ドル（別に制限現金850万）。上期の営業CFは6,840万、設備投資・社内ソフト4,710万でFCFは2,130万ドルの黒字。2Qに株式のATM売出しで約1.2億ドル（平均約31.95ドル）を調達した。会社は通期設備投資1.00〜1.15億ドルを見込む。転換社債4.6億ドルの満期は2030年10月。これは資金枯渇日の予測ではない。[S1]",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "cash+securities-minimum operating cash; disclosed cash-flow period; no assumed unused-facility cash",
+      "confidence": "LOW"
+    },
+    {
+      "id": "ASSETS",
+      "statement": "その他の非事業資産は加算しない。のれん1.427億ドル・無形資産2,840万ドルは事業価値に含まれるため別に加えない。制限現金850万は自由現金から除外し、オペレーティング・リース債務は事業費用として扱い負債に加えない。[S1]",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1"
+      ],
+      "calculation_id": "disclosed digital assets plus cost and accumulated fair-value gain of the equity investment",
+      "confidence": "LOW"
+    },
+    {
+      "id": "COMPETITION",
+      "statement": "高解像度の衛星画像ではMaxar（現Vantor）、BlackSky、Airbus、SARのICEYE等が比較対象。Planetは陸地を高頻度に撮る中解像度の観測回数と長い過去アーカイブが強みで、高解像度ではPelicanで追う立場。独立した市場シェアと同業倍率は未取得。[S1,S3]",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "calculation_id": "qualitative comparison by customer function; market share and multiples unverified",
+      "confidence": "LOW"
+    },
+    {
+      "id": "MODEL",
+      "statement": "対象は2027年末。FY2028（2027年2月〜2028年1月、ほぼ2027暦年）の事業別売上×EV/Salesを合計し、2027年末の現金・短期投資を加え、最低運転現金1億と転換社債元本4.6億を控除して将来株式で割る。データ購読・解析は継続型契約が中心で粗利率が高い一方、衛星サービスは製造・引渡しを伴い利益率と売上時期の振れが大きいため倍率を低く置く。データ購読・解析の営業利益率は悲観−5%／標準5%／楽観12%と対で読む。売上・倍率・資金・株式数はすべて当方仮定で、会社予想や市場予想ではない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "sum(segment_sales*segment_EV_sales)+future_cash+other_assets-minimum_cash-future_debt-minority, divided by future shares",
+      "confidence": "LOW"
+    },
+    {
+      "id": "FUNDING",
+      "statement": "将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "calculation_id": "future_cash=current_cash+current_securities+OCF-capex+future_debt-current_debt",
+      "confidence": "LOW"
+    },
+    {
+      "id": "PROB",
+      "statement": "悲観30%・標準50%・楽観20%。継続型の契約と黒字化した調整後EBITDAを踏まえ標準を厚く置くが、政府予算と大型案件の時期の不確実性から悲観も30%置く粗い主観配分で、統計的成功率ではない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "subjective 0.30+0.50+0.20=1",
+      "confidence": "LOW"
+    },
+    {
+      "id": "QUOTE",
+      "statement": "基準株価$11.82、時刻2026-12-09T21:00:03+00:00。米国取引時間中の時点値で終値とは限らない。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S5"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "MODEL_BEAR",
+      "statement": "2027年末の悲観：データ購読・解析（継続型）：売上0.40十億ドル×4倍、営業利益率-5% ／ 衛星サービス（各国専用衛星）：売上0.08十億ドル×3倍、営業利益率-10%。自由現金・短期証券0.77十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.408十億株。現在から対象時点までの営業CF−設備投資等の純額を-0.10十億ドルとする現金ブリッジ。新規借入増減0.00十億ドルは現金にも反映する。将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。事業倍率は同業観測値ではなく当方の将来成長・資本収益に対する仮定。営業利益率と合わせて解釈し、最低運転現金を非事業資産として二重に加算しない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "SOTP model; segment revenues*EV/Sales and explicit balance-sheet bridge",
+      "confidence": "LOW"
+    },
+    {
+      "id": "MODEL_BASE",
+      "statement": "2027年末の標準：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。現在から対象時点までの営業CF−設備投資等の純額を-0.00十億ドルとする現金ブリッジ。新規借入増減0.00十億ドルは現金にも反映する。将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。事業倍率は同業観測値ではなく当方の将来成長・資本収益に対する仮定。営業利益率と合わせて解釈し、最低運転現金を非事業資産として二重に加算しない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "SOTP model; segment revenues*EV/Sales and explicit balance-sheet bridge",
+      "confidence": "LOW"
+    },
+    {
+      "id": "MODEL_BULL",
+      "statement": "2027年末の楽観：データ購読・解析（継続型）：売上0.48十億ドル×10倍、営業利益率12% ／ 衛星サービス（各国専用衛星）：売上0.14十億ドル×7倍、営業利益率10%。自由現金・短期証券0.97十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.4十億株。現在から対象時点までの営業CF−設備投資等の純額を0.10十億ドルとする現金ブリッジ。新規借入増減0.00十億ドルは現金にも反映する。将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。事業倍率は同業観測値ではなく当方の将来成長・資本収益に対する仮定。営業利益率と合わせて解釈し、最低運転現金を非事業資産として二重に加算しない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "SOTP model; segment revenues*EV/Sales and explicit balance-sheet bridge",
+      "confidence": "LOW"
+    },
+    {
+      "id": "C1",
+      "statement": "8〜10月の3Q決算を12月10日に発表予定。会社は3Q売上1.01〜1.05億ドル、調整後EBITDA−600万〜−100万ドルを見込む。2Qの衛星引渡しの反動を除いたデータ購読の伸び、受注残（バックログ）、通期見通しの修正が、FY2028の売上の土台を決める。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S7"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "C1_CONDITIONS",
+      "statement": "3Q売上が見通し上限を超え、バックログ拡大と通期見通しの上方修正が続く。FY2028のデータ購読・解析売上4.55〜4.8億ドル側。 ／ 見通しの範囲内で、通期見通しも維持。データ購読・解析売上4.2〜4.4億ドル。 ／ 売上未達や受注の遅れで通期見通しを下げる。データ購読・解析売上3.85〜4.05億ドル側。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "conditional segment revenue ranges; all other base-case inputs fixed",
+      "confidence": "LOW"
+    },
+    {
+      "id": "C2",
+      "statement": "スウェーデン軍など各国政府向けに専用衛星と撮影能力を提供する大型契約が、FY2026以降の成長と受注残を押し上げた。ベルリン工場の稼働で欧州の政府需要に応える体制を整えている。新規受注と予定どおりの引渡しが、衛星サービス売上の大きさを決める。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S8"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "C2_CONDITIONS",
+      "statement": "新たな国との大型契約と予定どおりの引渡しが続く。衛星サービス売上1.4〜1.7億ドル側。 ／ 既存契約の引渡しが中心。衛星サービス売上1.0〜1.2億ドル。 ／ 受注・引渡しの遅れや予算の先送りで、衛星サービス売上0.6〜0.8億ドル側。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "calculation_id": "conditional segment revenue ranges; all other base-case inputs fixed",
+      "confidence": "LOW"
+    },
+    {
+      "id": "C3",
+      "statement": "高解像度のPelicanとハイパースペクトルのTanagerの配備を進め、ベルリン製の最初のPelicanは2027年初めにIsar Aerospaceのロケットで打ち上げる予定。AIで画像を検索・解析する製品を、専門知識のない利用者へ広げられるかが、データ購読の単価と顧客数を左右する。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S6"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "C3_CONDITIONS",
+      "statement": "高解像度データとAI製品の採用が想定を上回る。データ購読・解析売上4.6〜5.0億ドル側。 ／ 配備と製品化が段階的に進む当方標準経路。データ購読・解析売上4.2〜4.4億ドル。 ／ 打上げの遅れや製品の収益化の遅れで、データ購読・解析売上3.7〜4.0億ドル側。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S6"
+      ],
+      "calculation_id": "conditional segment revenue ranges; all other base-case inputs fixed",
+      "confidence": "LOW"
+    },
+    {
+      "id": "SIGNAL",
+      "statement": "現在株価評価74.0、カタリスト50、企業基盤リスク45。60/25/15%で総合63.6、中立。株価スコアは悲観→標準を0→50、標準→楽観を50→100で補間し、売上倍率の主観性と株式報酬・転換社債による希薄化の不確実性で5点加算、0〜100へ制限。カタリスト50は、3Q売上の会社見通しが2Qより低く株価も高値から大きく下げて期待が一部剥落した一方、12月10日の決算と衛星サービス受注で上下どちらにも動き得るとの主観評価。企業基盤リスク45は、8.65億ドルの現金・短期投資、継続型ACV98%、調整後EBITDA黒字の一方、政府向け依存・大型案件の時期・転換社債を抱えることを根拠とする主観評価。日々の株価から自動再計算しない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "piecewise price position +5; valuation*.60+catalysts*.25+businessRisk*.15",
+      "confidence": "LOW"
+    },
+    {
+      "id": "OVERALL",
+      "statement": "共通の全事業・資金条件を1群にまとめ、失敗側株主価値2.05十億ドル、成功側6.19十億ドルから逆算。中心61.6%。表示幅は中心±10ポイントを0〜100へ制限し、統計区間・成功率ではない。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "calculation_id": "(price*current_diluted_shares-bear_equity)/(bull_equity-bear_equity)*100",
+      "confidence": "LOW"
+    },
+    {
+      "id": "SAT_SERVICES",
+      "statement": "FY2026の4Qにスウェーデン軍と複数年・1億ドル台前半の契約を結び、12か月で3件目の衛星サービス契約となった。5月に打ち上げた同国初の主権衛星を2Qに引き渡した。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S3",
+        "S8",
+        "S1"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "BERLIN",
+      "statement": "12月2日にベルリンの衛星工場を開所。ここで作る最初のPelicanは2026年中に完成させ、2027年初めにIsar Aerospaceのロケットで打ち上げる予定と報じられた。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S6",
+        "S1"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    },
+    {
+      "id": "Q3_DATE",
+      "statement": "3Q（8〜10月）決算の発表予定日は2026-12-10（米国時間）。株価は11月下旬に52週安値付近まで下げた。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-09",
+      "source_ids": [
+        "S7"
+      ],
+      "calculation_id": null,
+      "confidence": "HIGH"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "FY2027 2Q決算発表（2026年7月期、財務諸表付き）",
+      "publisher": "Planet Labs PBC",
+      "url": "https://s29.q4cdn.com/903184914/files/doc_earnings/2027/q2/earnings-result/PL-Q2-27-Press-Release.pdf",
+      "published_at": "2026-09-03",
+      "accessed_at": "2026-12-09T21:30:00+00:00",
+      "source_type": "IR",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "IDENTITY",
+        "BUSINESS",
+        "FINANCIAL",
+        "RISK",
+        "GUIDANCE",
+        "CAPITAL",
+        "LIQUIDITY",
+        "ASSETS",
+        "COMPETITION",
+        "MODEL",
+        "FUNDING",
+        "PROB",
+        "MODEL_BEAR",
+        "MODEL_BASE",
+        "MODEL_BULL",
+        "C1",
+        "C1_CONDITIONS",
+        "C2",
+        "C2_CONDITIONS",
+        "C3",
+        "C3_CONDITIONS",
+        "SIGNAL",
+        "OVERALL",
+        "SAT_SERVICES",
+        "BERLIN"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "FY2027 2Q Form 10-Q（7月期）",
+      "publisher": "SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1836833/000119312526382016/pl-20260731.htm",
+      "published_at": "2026-09-03",
+      "accessed_at": "2026-12-09T21:30:00+00:00",
+      "source_type": "FILING",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "IDENTITY",
+        "BUSINESS",
+        "FINANCIAL",
+        "RISK",
+        "GUIDANCE",
+        "CAPITAL",
+        "LIQUIDITY",
+        "COMPETITION",
+        "MODEL",
+        "FUNDING",
+        "PROB",
+        "MODEL_BEAR",
+        "MODEL_BASE",
+        "MODEL_BULL",
+        "C1",
+        "C1_CONDITIONS",
+        "C2",
+        "C2_CONDITIONS",
+        "C3",
+        "C3_CONDITIONS",
+        "SIGNAL",
+        "OVERALL"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "FY2026 4Q・通期決算発表",
+      "publisher": "Planet Labs PBC",
+      "url": "https://s29.q4cdn.com/903184914/files/doc_earnings/2026/q4/earnings-result/PL-Q4-26-Press-Release.pdf",
+      "published_at": "2026-03-19",
+      "accessed_at": "2026-12-09T21:30:00+00:00",
+      "source_type": "IR",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "IDENTITY",
+        "BUSINESS",
+        "COMPETITION",
+        "C2",
+        "C2_CONDITIONS",
+        "SAT_SERVICES"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "2030年満期0.50%転換社債とキャップドコール（Form 8-K）",
+      "publisher": "SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1836833/000114036125034840/ef20055521_8k.htm",
+      "published_at": "2025-09-12",
+      "accessed_at": "2026-12-09T21:30:00+00:00",
+      "source_type": "FILING",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "CAPITAL",
+        "FUNDING"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "ベルリン衛星工場の開所と最初のPelican打上げ予定（Euronews）",
+      "publisher": "Euronews",
+      "url": "https://www.euronews.com/2026/12/02/planet-labs-opens-berlin-satellite-factory-first-pelican-to-launch-in-early-2027",
+      "published_at": "2026-12-02",
+      "accessed_at": "2026-12-09T21:30:00+00:00",
+      "source_type": "NEWS",
+      "is_primary": false,
+      "supports_claim_ids": [
+        "C3",
+        "C3_CONDITIONS",
+        "BERLIN"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "52週安値への接近と12月10日の決算予定（Benzinga）",
+      "publisher": "Benzinga",
+      "url": "https://www.benzinga.com/trading-ideas/movers/26/11/63645356/planet-labs-stock-nears-52-week-low-heres-why",
+      "published_at": "2026-11-25",
+      "accessed_at": "2026-12-09T21:30:00+00:00",
+      "source_type": "NEWS",
+      "is_primary": false,
+      "supports_claim_ids": [
+        "RISK",
+        "GUIDANCE",
+        "C1",
+        "Q3_DATE"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "スウェーデン初の主権衛星を含むPelicanの初撮影",
+      "publisher": "Planet Labs PBC",
+      "url": "https://www.businesswire.com/news/home/20260514665846/en/Planet-Releases-First-Light-from-Latest-Pelican-Launch-Including-Imagery-from-Swedens-First-Sovereign-Satellite",
+      "published_at": "2026-05-14",
+      "accessed_at": "2026-12-09T21:30:00+00:00",
+      "source_type": "IR",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "C2",
+        "SAT_SERVICES"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "市場価格（日足・時点値）",
+      "publisher": "Yahoo Finance",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/PL?range=3mo&interval=1d",
+      "published_at": null,
+      "accessed_at": "2026-12-09T21:30:00+00:00",
+      "source_type": "MARKET_DATA",
+      "is_primary": false,
+      "supports_claim_ids": [
+        "QUOTE"
+      ]
+    }
+  ],
+  "guide": {
+    "tagline": "多数の小型衛星（中解像度のSuperDove、高解像度のPelican、物質を見分けるTanager）で地球を高頻度に撮影し、画像データの購読、解析・AIサービス、各国政府向けの専用衛星サービス（衛星の製造・運用と撮影能力の提供）で収益を得る。顧客は防衛・情報機関、民生政府、農業・エネルギー等の企業。年間契約額（ACV）の98%が継続型。[S1,S3]",
+    "section_claim_ids": {
+      "sec1": [
+        "IDENTITY",
+        "FINANCIAL"
+      ],
+      "sec2": [
+        "BUSINESS",
+        "RISK"
+      ],
+      "sec3": [
+        "BUSINESS",
+        "C1",
+        "C2",
+        "C3",
+        "SAT_SERVICES",
+        "BERLIN"
+      ],
+      "sec4": [
+        "CAPITAL",
+        "LIQUIDITY"
+      ],
+      "sec5": [
+        "COMPETITION"
+      ],
+      "sec6": [
+        "CAPITAL"
+      ],
+      "sec7": [
+        "C1",
+        "C2",
+        "C3",
+        "RISK",
+        "Q3_DATE"
+      ]
+    },
+    "source_ids": [
+      "S1",
+      "S2"
+    ]
+  },
+  "scenario": {
+    "horizon_date": "2027-12-31",
+    "primary_method": "SOTP",
+    "method_explanation": "対象は2027年末。FY2028（2027年2月〜2028年1月、ほぼ2027暦年）の事業別売上×EV/Salesを合計し、2027年末の現金・短期投資を加え、最低運転現金1億と転換社債元本4.6億を控除して将来株式で割る。データ購読・解析は継続型契約が中心で粗利率が高い一方、衛星サービスは製造・引渡しを伴い利益率と売上時期の振れが大きいため倍率を低く置く。データ購読・解析の営業利益率は悲観−5%／標準5%／楽観12%と対で読む。売上・倍率・資金・株式数はすべて当方仮定で、会社予想や市場予想ではない。",
+    "cases": [
+      {
+        "label": "BEAR",
+        "probability": 0.3,
+        "enterprise_value": 1840000000.0,
+        "equity_value": 2045400000.0,
+        "diluted_shares": 408000000.0,
+        "price": 5.0132352941176475,
+        "conditions": [
+          "データ購読・解析（継続型）：売上0.40十億ドル×4倍、営業利益率-5% ／ 衛星サービス（各国専用衛星）：売上0.08十億ドル×3倍、営業利益率-10%。自由現金・短期証券0.77十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.408十億株。",
+          "現在から対象時点までの営業CF−設備投資等の純額を-0.10十億ドルとする現金ブリッジ。新規借入増減0.00十億ドルは現金にも反映する。",
+          "将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。",
+          "事業倍率は同業観測値ではなく当方の将来成長・資本収益に対する仮定。営業利益率と合わせて解釈し、最低運転現金を非事業資産として二重に加算しない。"
+        ],
+        "assumption_claim_ids": [
+          "MODEL",
+          "CAPITAL",
+          "FUNDING",
+          "ASSETS",
+          "PROB"
+        ]
+      },
+      {
+        "label": "BASE",
+        "probability": 0.5,
+        "enterprise_value": 3560000000.0,
+        "equity_value": 3865400000.0,
+        "diluted_shares": 403000000.0,
+        "price": 9.591563275434243,
+        "conditions": [
+          "データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。",
+          "現在から対象時点までの営業CF−設備投資等の純額を-0.00十億ドルとする現金ブリッジ。新規借入増減0.00十億ドルは現金にも反映する。",
+          "将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。",
+          "事業倍率は同業観測値ではなく当方の将来成長・資本収益に対する仮定。営業利益率と合わせて解釈し、最低運転現金を非事業資産として二重に加算しない。"
+        ],
+        "assumption_claim_ids": [
+          "MODEL",
+          "CAPITAL",
+          "FUNDING",
+          "ASSETS",
+          "PROB"
+        ]
+      },
+      {
+        "label": "BULL",
+        "probability": 0.2,
+        "enterprise_value": 5780000000.0,
+        "equity_value": 6185400000.0,
+        "diluted_shares": 400000000.0,
+        "price": 15.4635,
+        "conditions": [
+          "データ購読・解析（継続型）：売上0.48十億ドル×10倍、営業利益率12% ／ 衛星サービス（各国専用衛星）：売上0.14十億ドル×7倍、営業利益率10%。自由現金・短期証券0.97十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.4十億株。",
+          "現在から対象時点までの営業CF−設備投資等の純額を0.10十億ドルとする現金ブリッジ。新規借入増減0.00十億ドルは現金にも反映する。",
+          "将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。",
+          "事業倍率は同業観測値ではなく当方の将来成長・資本収益に対する仮定。営業利益率と合わせて解釈し、最低運転現金を非事業資産として二重に加算しない。"
+        ],
+        "assumption_claim_ids": [
+          "MODEL",
+          "CAPITAL",
+          "FUNDING",
+          "ASSETS",
+          "PROB"
+        ]
+      }
+    ],
+    "computed": {
+      "expected_price": 9.392452225952416,
+      "expected_delta_pct": -20.537629222060783,
+      "raw_band_position_pct": 65.13485445063311,
+      "display_band_position_pct": 65.13485445063311,
+      "endpoint_rr": 0.5352763254547811,
+      "market_score": 65,
+      "own_score": 42,
+      "supplemental_score": 12
+    },
+    "risk_class": "HIGH",
+    "risk_reasons": [
+      "政府・防衛向け売上への依存と予算・便宜解約条項、衛星サービスの大型案件の引渡し時期で四半期売上が大きく振れること、Pelican・Tanager等の打上げと性能のリスク、高解像度画像での他社との競争、株式報酬・ATM・転換社債による希薄化、AI関連の新製品の収益化の不確実性が主要リスク。株価は52週高値51.76ドルから大きく下落しており、宇宙関連株全体の評価見直しの影響も受けている。[S1,S7]",
+      "大きな将来成長・高い売上倍率と未確定の事業化・資金条件に依存する。"
+    ],
+    "major_catalyst_id": "C1",
+    "sensitivity": [
+      {
+        "variable": "全セグメント売上倍率（標準の比率）",
+        "low": 0.8,
+        "base": 1,
+        "high": 1.2,
+        "result_prices": [
+          7.824813895781638,
+          9.591563275434243,
+          11.358312655086849
+        ]
+      },
+      {
+        "variable": "全セグメント売上（標準の比率）",
+        "low": 0.8,
+        "base": 1,
+        "high": 1.2,
+        "result_prices": [
+          7.824813895781638,
+          9.591563275434243,
+          11.358312655086849
+        ]
+      }
+    ],
+    "distribution_method": "THREE_POINT",
+    "monte_carlo": null
+  },
+  "catalyst_report": {
+    "status": "CATALYST_RICH",
+    "next_catalyst_id": "C1",
+    "catalysts": [
+      {
+        "id": "C1",
+        "title": "12月10日の3Q決算と通期見通しの更新",
+        "category": "EARNINGS",
+        "status": "SCHEDULED",
+        "importance": 5,
+        "date": {
+          "display_text": "2026-12-10（米国時間）発表予定",
+          "start_date": "2026-12-10",
+          "end_date": "2026-12-10",
+          "precision": "EXACT",
+          "basis": "CONFIRMED",
+          "confidence": "MEDIUM",
+          "timezone": "America/New_York",
+          "source_ids": [
+            "S7"
+          ]
+        },
+        "plain_language": "8〜10月の3Q決算を12月10日に発表予定。会社は3Q売上1.01〜1.05億ドル、調整後EBITDA−600万〜−100万ドルを見込む。2Qの衛星引渡しの反動を除いたデータ購読の伸び、受注残（バックログ）、通期見通しの修正が、FY2028の売上の土台を決める。",
+        "mechanism": [
+          "事業KPI・費用の変化",
+          "対象事業売上・利益率への接続",
+          "共通SOTPによる条件付き株主価値"
+        ],
+        "outcomes": [
+          {
+            "label": "SUCCESS",
+            "conditions": [
+              "3Q売上が見通し上限を超え、バックログ拡大と通期見通しの上方修正が続く。FY2028のデータ購読・解析売上4.55〜4.8億ドル側。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              10.025806451612903,
+              10.460049627791562
+            ],
+            "price_change_pct_range": [
+              -15.17930243982316,
+              -11.505502302947868
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.46十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。 上限：データ購読・解析（継続型）：売上0.48十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          },
+          {
+            "label": "INLINE",
+            "conditions": [
+              "見通しの範囲内で、通期見通しも維持。データ購読・解析売上4.2〜4.4億ドル。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              9.417866004962779,
+              9.765260545905708
+            ],
+            "price_change_pct_range": [
+              -20.322622631448574,
+              -17.383582521948327
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.42十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。 上限：データ購読・解析（継続型）：売上0.44十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          },
+          {
+            "label": "FAILURE",
+            "conditions": [
+              "売上未達や受注の遅れで通期見通しを下げる。データ購読・解析売上3.85〜4.05億ドル側。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              8.809925558312655,
+              9.157320099255584
+            ],
+            "price_change_pct_range": [
+              -25.465942823073995,
+              -22.526902713573747
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.39十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。 上限：データ購読・解析（継続型）：売上0.41十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          }
+        ],
+        "priced_in": {
+          "quantifiable": false,
+          "method": "QUALITATIVE",
+          "percent_range": null,
+          "raw_implied_pct": null,
+          "event_excluded_equity_value": null,
+          "full_success_incremental_equity_value": null,
+          "confidence": "LOW",
+          "evidence_for": [
+            "FY2027の2Q（2026年5〜7月）の売上1.161億ドル（前年比+58%）、GAAP粗利率57%、営業損失1,350万ドル、純損失940万ドル（1株0.03ドル）、調整後EBITDAは1,390万ドルの黒字。上期の営業CFは6,840万、設備投資と社内ソフト計4,710万でFCFは2,130万ドル。2Qはスウェーデン軍向け衛星の引渡しを含む。FY2026通期売上は3.077億ドル（+26%）で、初めて通期の調整後EBITDAとFCFが黒字。[S1,S3]"
+          ],
+          "evidence_against": [
+            "政府・防衛向け売上への依存と予算・便宜解約条項、衛星サービスの大型案件の引渡し時期で四半期売上が大きく振れること、Pelican・Tanager等の打上げと性能のリスク、高解像度画像での他社との競争、株式報酬・ATM・転換社債による希薄化、AI関連の新製品の収益化の不確実性が主要リスク。株価は52週高値51.76ドルから大きく下落しており、宇宙関連株全体の評価見直しの影響も受けている。[S1,S7]"
+          ],
+          "caveats": [
+            "複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。"
+          ],
+          "non_quantified_explanation": {
+            "reason": "複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。",
+            "missing_information": [
+              "材料別の増分営業CFと設備費",
+              "重複を除いた顧客・売上と独立価値"
+            ],
+            "next_checks": [
+              "事業別収益と設備・資金開示",
+              "公式な顧客・運行・開発実績"
+            ],
+            "recalculation_method": "材料を除いたセグメント価値と追加時の価値を同じ倍率・株式・資金条件で再評価できた段階で、基準時価総額との差から個別期待を逆算する。"
+          }
+        },
+        "dependencies": [],
+        "dependency_group_id": "G1",
+        "leading_indicators": [
+          "3Q売上と会社見通しとの差",
+          "バックログ・RPO",
+          "継続型ACV比率",
+          "通期売上・調整後EBITDA見通し"
+        ],
+        "sell_the_news_risk": "既存期待が高い場合は事業が進んでも価格を支えない。基準価格との差は短期反応の予測ではなく、当方の条件付き価値との比較。",
+        "financing_risk": "7月末の現金・同等物4.151億ドル＋短期投資4.503億＝8.654億ドル（別に制限現金850万）。上期の営業CFは6,840万、設備投資・社内ソフト4,710万でFCFは2,130万ドルの黒字。2Qに株式のATM売出しで約1.2億ドル（平均約31.95ドル）を調達した。会社は通期設備投資1.00〜1.15億ドルを見込む。転換社債4.6億ドルの満期は2030年10月。これは資金枯渇日の予測ではない。[S1] 将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。",
+        "update_triggers": [
+          "事業別決算・会社計画の更新",
+          "規制・安全性・開発・資本政策の重要開示"
+        ],
+        "source_ids": [
+          "S1",
+          "S2",
+          "S7"
+        ],
+        "claim_ids": [
+          "C1",
+          "C1_CONDITIONS",
+          "MODEL",
+          "RISK",
+          "FUNDING",
+          "Q3_DATE"
+        ]
+      },
+      {
+        "id": "C2",
+        "title": "各国向け衛星サービスの受注と引渡し",
+        "category": "CONTRACT",
+        "status": "ONGOING",
+        "importance": 4,
+        "date": {
+          "display_text": "進行中／各決算・公式開示で確認。確定日は未確認",
+          "start_date": null,
+          "end_date": null,
+          "precision": "TBD",
+          "basis": "CONFIRMED",
+          "confidence": "LOW",
+          "timezone": null,
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        "plain_language": "スウェーデン軍など各国政府向けに専用衛星と撮影能力を提供する大型契約が、FY2026以降の成長と受注残を押し上げた。ベルリン工場の稼働で欧州の政府需要に応える体制を整えている。新規受注と予定どおりの引渡しが、衛星サービス売上の大きさを決める。",
+        "mechanism": [
+          "事業KPI・費用の変化",
+          "対象事業売上・利益率への接続",
+          "共通SOTPによる条件付き株主価値"
+        ],
+        "outcomes": [
+          {
+            "label": "SUCCESS",
+            "conditions": [
+              "新たな国との大型契約と予定どおりの引渡しが続く。衛星サービス売上1.4〜1.7億ドル側。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              9.96377171215881,
+              10.335980148883374
+            ],
+            "price_change_pct_range": [
+              -15.704131030805335,
+              -12.555159484912238
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.14十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。 上限：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.17十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          },
+          {
+            "label": "INLINE",
+            "conditions": [
+              "既存契約の引渡しが中心。衛星サービス売上1.0〜1.2億ドル。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              9.467493796526055,
+              9.715632754342431
+            ],
+            "price_change_pct_range": [
+              -19.902759758662814,
+              -17.803445394734084
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.10十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。 上限：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.12十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          },
+          {
+            "label": "FAILURE",
+            "conditions": [
+              "受注・引渡しの遅れや予算の先送りで、衛星サービス売上0.6〜0.8億ドル側。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              8.9712158808933,
+              9.219354838709677
+            ],
+            "price_change_pct_range": [
+              -24.101388486520303,
+              -22.002074122591566
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.06十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。 上限：データ購読・解析（継続型）：売上0.43十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.08十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          }
+        ],
+        "priced_in": {
+          "quantifiable": false,
+          "method": "QUALITATIVE",
+          "percent_range": null,
+          "raw_implied_pct": null,
+          "event_excluded_equity_value": null,
+          "full_success_incremental_equity_value": null,
+          "confidence": "LOW",
+          "evidence_for": [
+            "FY2027の2Q（2026年5〜7月）の売上1.161億ドル（前年比+58%）、GAAP粗利率57%、営業損失1,350万ドル、純損失940万ドル（1株0.03ドル）、調整後EBITDAは1,390万ドルの黒字。上期の営業CFは6,840万、設備投資と社内ソフト計4,710万でFCFは2,130万ドル。2Qはスウェーデン軍向け衛星の引渡しを含む。FY2026通期売上は3.077億ドル（+26%）で、初めて通期の調整後EBITDAとFCFが黒字。[S1,S3]"
+          ],
+          "evidence_against": [
+            "政府・防衛向け売上への依存と予算・便宜解約条項、衛星サービスの大型案件の引渡し時期で四半期売上が大きく振れること、Pelican・Tanager等の打上げと性能のリスク、高解像度画像での他社との競争、株式報酬・ATM・転換社債による希薄化、AI関連の新製品の収益化の不確実性が主要リスク。株価は52週高値51.76ドルから大きく下落しており、宇宙関連株全体の評価見直しの影響も受けている。[S1,S7]"
+          ],
+          "caveats": [
+            "複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。"
+          ],
+          "non_quantified_explanation": {
+            "reason": "複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。",
+            "missing_information": [
+              "材料別の増分営業CFと設備費",
+              "重複を除いた顧客・売上と独立価値"
+            ],
+            "next_checks": [
+              "事業別収益と設備・資金開示",
+              "公式な顧客・運行・開発実績"
+            ],
+            "recalculation_method": "材料を除いたセグメント価値と追加時の価値を同じ倍率・株式・資金条件で再評価できた段階で、基準時価総額との差から個別期待を逆算する。"
+          }
+        },
+        "dependencies": [],
+        "dependency_group_id": "G1",
+        "leading_indicators": [
+          "新規の衛星サービス契約",
+          "衛星の引渡し時期",
+          "ベルリン工場の生産開始",
+          "欧州政府の防衛予算"
+        ],
+        "sell_the_news_risk": "既存期待が高い場合は事業が進んでも価格を支えない。基準価格との差は短期反応の予測ではなく、当方の条件付き価値との比較。",
+        "financing_risk": "7月末の現金・同等物4.151億ドル＋短期投資4.503億＝8.654億ドル（別に制限現金850万）。上期の営業CFは6,840万、設備投資・社内ソフト4,710万でFCFは2,130万ドルの黒字。2Qに株式のATM売出しで約1.2億ドル（平均約31.95ドル）を調達した。会社は通期設備投資1.00〜1.15億ドルを見込む。転換社債4.6億ドルの満期は2030年10月。これは資金枯渇日の予測ではない。[S1] 将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。",
+        "update_triggers": [
+          "事業別決算・会社計画の更新",
+          "規制・安全性・開発・資本政策の重要開示"
+        ],
+        "source_ids": [
+          "S1",
+          "S2"
+        ],
+        "claim_ids": [
+          "C2",
+          "C2_CONDITIONS",
+          "MODEL",
+          "RISK",
+          "FUNDING"
+        ]
+      },
+      {
+        "id": "C3",
+        "title": "Pelican・Tanager配備とAI解析の収益化",
+        "category": "PRODUCT",
+        "status": "ONGOING",
+        "importance": 4,
+        "date": {
+          "display_text": "進行中／各決算・公式開示で確認。確定日は未確認",
+          "start_date": null,
+          "end_date": null,
+          "precision": "TBD",
+          "basis": "CONFIRMED",
+          "confidence": "LOW",
+          "timezone": null,
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        },
+        "plain_language": "高解像度のPelicanとハイパースペクトルのTanagerの配備を進め、ベルリン製の最初のPelicanは2027年初めにIsar Aerospaceのロケットで打ち上げる予定。AIで画像を検索・解析する製品を、専門知識のない利用者へ広げられるかが、データ購読の単価と顧客数を左右する。",
+        "mechanism": [
+          "事業KPI・費用の変化",
+          "対象事業売上・利益率への接続",
+          "共通SOTPによる条件付き株主価値"
+        ],
+        "outcomes": [
+          {
+            "label": "SUCCESS",
+            "conditions": [
+              "高解像度データとAI製品の採用が想定を上回る。データ購読・解析売上4.6〜5.0億ドル側。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              10.112655086848635,
+              10.807444168734492
+            ],
+            "price_change_pct_range": [
+              -14.444542412448103,
+              -8.566462193447622
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.46十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。 上限：データ購読・解析（継続型）：売上0.50十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          },
+          {
+            "label": "INLINE",
+            "conditions": [
+              "配備と製品化が段階的に進む当方標準経路。データ購読・解析売上4.2〜4.4億ドル。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              9.417866004962779,
+              9.765260545905708
+            ],
+            "price_change_pct_range": [
+              -20.322622631448574,
+              -17.383582521948327
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.42十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。 上限：データ購読・解析（継続型）：売上0.44十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          },
+          {
+            "label": "FAILURE",
+            "conditions": [
+              "打上げの遅れや製品の収益化の遅れで、データ購読・解析売上3.7〜4.0億ドル側。"
+            ],
+            "direction": "DOWN",
+            "quantifiable": true,
+            "price_range": [
+              8.54937965260546,
+              9.070471464019851
+            ],
+            "price_change_pct_range": [
+              -27.67022290519916,
+              -23.261662740948807
+            ],
+            "probability": null,
+            "method_note": "2027年末の条件付き再評価で、発表直後の値動き予測ではない。対象事業売上のみ変更、倍率・他事業売上・利益率の解釈・資金・株式は標準に固定。下限：データ購読・解析（継続型）：売上0.37十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。 上限：データ購読・解析（継続型）：売上0.40十億ドル×7倍、営業利益率5% ／ 衛星サービス（各国専用衛星）：売上0.11十億ドル×5倍、営業利益率5%。自由現金・短期証券0.87十億ドル、その他資産0.00十億ドル、最低運転現金0.10十億ドル、負債等0.46十億ドル、非支配等0.00十億ドル、将来株式0.403十億株。。良い結果でも基準株価より低い試算となり得る。価格幅は合算しない。",
+            "quantification_attempts": [
+              {
+                "method": "ENTERPRISE_VALUE_DELTA",
+                "status": "REJECTED",
+                "reason": "同じ設備・顧客・利益を共有するためイベント単独の価値増分を分離できない。"
+              },
+              {
+                "method": "CONDITIONAL_SCENARIO",
+                "status": "USED",
+                "reason": "対象セグメント売上だけを結果別に変更し、他の標準入力を固定して共通SOTP式で再計算できる。"
+              },
+              {
+                "method": "CONSENSUS_REVISION",
+                "status": "NOT_APPLICABLE",
+                "reason": "同時点の独立した市場予想改定データを取得していない。"
+              },
+              {
+                "method": "SAME_COMPANY_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "発表前後の異常リターンと同時ニュースを分離した比較標本を作成していない。"
+              },
+              {
+                "method": "PEER_EVENT_STUDY",
+                "status": "NOT_APPLICABLE",
+                "reason": "事業構成・規制・資本条件が一致する同業イベント標本を確認していない。"
+              }
+            ],
+            "non_quantified_explanation": null
+          }
+        ],
+        "priced_in": {
+          "quantifiable": false,
+          "method": "QUALITATIVE",
+          "percent_range": null,
+          "raw_implied_pct": null,
+          "event_excluded_equity_value": null,
+          "full_success_incremental_equity_value": null,
+          "confidence": "LOW",
+          "evidence_for": [
+            "FY2027の2Q（2026年5〜7月）の売上1.161億ドル（前年比+58%）、GAAP粗利率57%、営業損失1,350万ドル、純損失940万ドル（1株0.03ドル）、調整後EBITDAは1,390万ドルの黒字。上期の営業CFは6,840万、設備投資と社内ソフト計4,710万でFCFは2,130万ドル。2Qはスウェーデン軍向け衛星の引渡しを含む。FY2026通期売上は3.077億ドル（+26%）で、初めて通期の調整後EBITDAとFCFが黒字。[S1,S3]"
+          ],
+          "evidence_against": [
+            "政府・防衛向け売上への依存と予算・便宜解約条項、衛星サービスの大型案件の引渡し時期で四半期売上が大きく振れること、Pelican・Tanager等の打上げと性能のリスク、高解像度画像での他社との競争、株式報酬・ATM・転換社債による希薄化、AI関連の新製品の収益化の不確実性が主要リスク。株価は52週高値51.76ドルから大きく下落しており、宇宙関連株全体の評価見直しの影響も受けている。[S1,S7]"
+          ],
+          "caveats": [
+            "複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。"
+          ],
+          "non_quantified_explanation": {
+            "reason": "複数の材料は同じ顧客・設備・利益と将来倍率に重なり、イベント除外時の独立価値を一次資料から一意に切り出せない。",
+            "missing_information": [
+              "材料別の増分営業CFと設備費",
+              "重複を除いた顧客・売上と独立価値"
+            ],
+            "next_checks": [
+              "事業別収益と設備・資金開示",
+              "公式な顧客・運行・開発実績"
+            ],
+            "recalculation_method": "材料を除いたセグメント価値と追加時の価値を同じ倍率・株式・資金条件で再評価できた段階で、基準時価総額との差から個別期待を逆算する。"
+          }
+        },
+        "dependencies": [],
+        "dependency_group_id": "G1",
+        "leading_indicators": [
+          "Pelican・Tanagerの打上げと稼働数",
+          "AI製品の有料化と利用者数",
+          "純ドル維持率",
+          "新規顧客数"
+        ],
+        "sell_the_news_risk": "既存期待が高い場合は事業が進んでも価格を支えない。基準価格との差は短期反応の予測ではなく、当方の条件付き価値との比較。",
+        "financing_risk": "7月末の現金・同等物4.151億ドル＋短期投資4.503億＝8.654億ドル（別に制限現金850万）。上期の営業CFは6,840万、設備投資・社内ソフト4,710万でFCFは2,130万ドルの黒字。2Qに株式のATM売出しで約1.2億ドル（平均約31.95ドル）を調達した。会社は通期設備投資1.00〜1.15億ドルを見込む。転換社債4.6億ドルの満期は2030年10月。これは資金枯渇日の予測ではない。[S1] 将来の現金・短期投資＝7月末8.654億ドル＋2027年末までの営業CF−設備投資等の純額（悲観−1.0億／標準0／楽観＋1.0億）。悲観の純額には追加ATMでの調達（約500万株）を含む。新規の借入・転換社債は置かない。ATMの価格と時期は当方仮定で、実施済み取引ではない。",
+        "update_triggers": [
+          "事業別決算・会社計画の更新",
+          "規制・安全性・開発・資本政策の重要開示"
+        ],
+        "source_ids": [
+          "S1",
+          "S2"
+        ],
+        "claim_ids": [
+          "C3",
+          "C3_CONDITIONS",
+          "MODEL",
+          "RISK",
+          "FUNDING"
+        ]
+      }
+    ],
+    "dependency_groups": [
+      {
+        "id": "G1",
+        "name": "事業拡大・設備・資金・規制の共通SOTP",
+        "relationship_type": "SHARED_VALUE",
+        "catalyst_ids": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "aggregation_rule": "内部取引・事業売上と設備・資金を重複加算しない。全事業と資本条件の同時シナリオを1群として一度だけ評価。個別価格幅や個別割合を合算しない。",
+        "full_success_incremental_equity_value": 4140000000.0
+      }
+    ],
+    "overall_priced_in": {
+      "quantifiable": true,
+      "percent_range": [
+        51.61312149710147,
+        71.61312149710147
+      ],
+      "raw_implied_pct": 61.61312149710147,
+      "all_events_excluded_equity_value": 2045400000.0,
+      "included_group_ids": [
+        "G1"
+      ],
+      "method_note": "共通の全事業・資金条件を1群にまとめ、失敗側株主価値2.05十億ドル、成功側6.19十億ドルから逆算。中心61.6%。表示幅は中心±10ポイントを0〜100へ制限し、統計区間・成功率ではない。 現在の評価株式と各ケースの将来株式が違うため、株価帯の位置とは一致しない。",
+      "confidence": "LOW",
+      "non_quantified_explanation": null
+    },
+    "watch_items": [
+      {
+        "item": "3Q売上と会社見通しとの差、バックログ・RPO、継続型ACV比率、通期売上・調整後EBITDA見通し",
+        "frequency": "各決算・公式開示時",
+        "update_trigger": "事業・資金・規制の重要変化",
+        "catalyst_ids": [
+          "C1"
+        ]
+      },
+      {
+        "item": "新規の衛星サービス契約、衛星の引渡し時期、ベルリン工場の生産開始、欧州政府の防衛予算",
+        "frequency": "各決算・公式開示時",
+        "update_trigger": "事業・資金・規制の重要変化",
+        "catalyst_ids": [
+          "C2"
+        ]
+      },
+      {
+        "item": "Pelican・Tanagerの打上げと稼働数、AI製品の有料化と利用者数、純ドル維持率、新規顧客数",
+        "frequency": "各決算・公式開示時",
+        "update_trigger": "事業・資金・規制の重要変化",
+        "catalyst_ids": [
+          "C3"
+        ]
+      }
+    ]
+  },
+  "validation_summary": {
+    "status": "WARN",
+    "fail_count": 0,
+    "warn_count": 4,
+    "generated_at": "2026-12-09T21:30:00+00:00",
+    "messages": [
+      "将来の売上・利益率・倍率・確率・資金・株式数は当方仮定で、会社予想や市場予想ではない。",
+      "財務数値は会社の2Q決算発表（財務諸表付き）で確認。発行済株式数と転換社債の条件はSEC提出書類（10-Q・8-K）を検索ツールの抜粋で確認し、原文の全文は取得できなかった。株式報酬の潜在株約2,500万株は概算。",
+      "3Q決算（12月10日発表予定）の前の分析で、発表後に再計算が必要。独立DCF・同業倍率・市場コンセンサスは未取得。",
+      "7月末の現金・同等物4.151億ドル＋短期投資4.503億＝8.654億ドル（別に制限現金850万）。上期の営業CFは6,840万、設備投資・社内ソフト4,710万でFCFは2,130万ドルの黒字。2Qに株式のATM売出しで約1.2億ドル（平均約31.95ドル）を調達した。会社は通期設備投資1.00〜1.15億ドルを見込む。転換社債4.6億ドルの満期は2030年10月。これは資金枯渇日の予測ではない。[S1]"
+    ]
+  }
+}
