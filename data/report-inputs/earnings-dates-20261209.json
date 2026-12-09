@@ -1,0 +1,21 @@
+{
+  "description": "Past earnings-announcement dates used only for the separate post-announcement reaction guide (rule 05 §7 D). Dates were confirmed from company releases, exchange disclosures, or press coverage found by web search on 2026-12-09. Dates that could not be confirmed are left out instead of estimated.",
+  "collected_at": "2026-12-09",
+  "window": "close of the trading day before the announcement date to close of the trading day after it (2 trading days), so that both before-open and after-close releases are covered",
+  "benchmarks": {"USD": "^GSPC", "JPY": "^N225"},
+  "minimum_events": 4,
+  "stocks": {
+    "planet-labs-pl": {"symbol": "PL", "dates": ["2023-12-07", "2024-06-06", "2025-06-04", "2025-09-08", "2025-12-10", "2026-03-19", "2026-06-04", "2026-09-03"], "source": "Planet IR・Business Wire の決算発表／日程告知"},
+    "rocket-lab-rklb": {"symbol": "RKLB", "dates": ["2025-11-10", "2026-02-26", "2026-05-07", "2026-08-10", "2026-11-09"], "source": "Rocket Lab IR の決算発表／日程告知、SEC 8-K 添付資料"},
+    "coreweave-crwv": {"symbol": "CRWV", "dates": ["2025-11-10", "2026-05-07", "2026-08-11"], "source": "CoreWeave IR・Business Wire の日程告知と決算発表"},
+    "credo-crdo": {"symbol": "CRDO", "dates": ["2025-09-03", "2025-12-01", "2026-03-02", "2026-06-01", "2026-09-01", "2026-12-01"], "source": "Credo の決算発表・電話会議告知（Business Wire）"},
+    "redwire-rdw": {"symbol": "RDW", "dates": ["2026-02-25", "2026-05-06", "2026-08-05", "2026-11-04"], "source": "Redwire の日程告知（Business Wire）"},
+    "zeta-global-zeta": {"symbol": "ZETA", "dates": ["2026-02-24", "2026-04-30", "2026-08-04", "2026-11-09"], "source": "Zeta Global の日程告知（Business Wire）"},
+    "gorilla-technology-grrr": {"symbol": "GRRR", "dates": ["2025-08-14", "2026-03-02", "2026-05-27", "2026-11-19"], "source": "Gorilla Technology の電話会議告知（結果は会議前に公表）"},
+    "murata-6981": {"symbol": "6981.T", "dates": ["2025-10-31", "2026-02-02", "2026-04-30", "2026-07-31", "2026-10-30"], "source": "決算短信（TDnet）と報道"},
+    "kioxia-285a": {"symbol": "285A.T", "dates": ["2025-11-13", "2026-02-12", "2026-05-15", "2026-10-30"], "source": "キオクシアIRカレンダーと報道"},
+    "furukawa-electric-5801": {"symbol": "5801.T", "dates": ["2025-11-10", "2026-02-09", "2026-05-12", "2026-08-06", "2026-11-09"], "source": "決算速報（TDnet配信）と報道"},
+    "sumitomo-electric-5802": {"symbol": "5802.T", "dates": ["2025-10-31", "2026-02-03", "2026-05-12", "2026-07-31", "2026-10-30"], "source": "決算短信（TDnet）と報道"},
+    "paycloud-4015": {"symbol": "4015.T", "dates": ["2025-10-15", "2026-01-14", "2026-04-14", "2026-07-14", "2026-10-15"], "source": "決算短信（TDnet）と決算速報"}
+  }
+}
