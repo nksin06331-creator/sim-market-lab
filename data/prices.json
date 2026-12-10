@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T04:41:49.919414+00:00",
+  "generatedAt": "2026-12-10T11:03:59.647583+00:00",
   "source": "Yahoo Finance chart endpoint (provisional)",
   "quoteCount": 21,
   "errorCount": 0,
@@ -8,13 +8,13 @@
   "prices": {
     "kioxia-285a": {
       "symbol": "285A.T",
-      "price": 9558.0,
+      "price": 9526.0,
       "previousClose": 9377.0,
-      "change": 181.0,
-      "changePct": 1.9303,
+      "change": 149.0,
+      "changePct": 1.589,
       "currency": "JPY",
-      "marketTime": "2026-12-10T04:26:35+00:00",
-      "updatedAt": "2026-12-10T04:41:36.173443+00:00",
+      "marketTime": "2026-12-10T06:30:00+00:00",
+      "updatedAt": "2026-12-10T11:03:50.091523+00:00",
       "status": "ok"
     },
     "rocket-lab-rklb": {
@@ -25,7 +25,7 @@
       "changePct": 1.6101,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:01+00:00",
-      "updatedAt": "2026-12-10T04:41:36.738252+00:00",
+      "updatedAt": "2026-12-10T11:03:50.565733+00:00",
       "status": "ok"
     },
     "redwire-rdw": {
@@ -36,7 +36,7 @@
       "changePct": 2.9895,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:03+00:00",
-      "updatedAt": "2026-12-10T04:41:37.307867+00:00",
+      "updatedAt": "2026-12-10T11:03:51.036306+00:00",
       "status": "ok"
     },
     "paycloud-4015": {
@@ -46,19 +46,19 @@
       "change": 10.0,
       "changePct": 3.2154,
       "currency": "JPY",
-      "marketTime": "2026-12-10T04:21:27+00:00",
-      "updatedAt": "2026-12-10T04:41:37.868450+00:00",
+      "marketTime": "2026-12-10T06:30:00+00:00",
+      "updatedAt": "2026-12-10T11:03:51.506053+00:00",
       "status": "ok"
     },
     "sumitomo-electric-5802": {
       "symbol": "5802.T",
-      "price": 1506.5,
+      "price": 1499.5,
       "previousClose": 1459.5,
-      "change": 47.0,
-      "changePct": 3.2203,
+      "change": 40.0,
+      "changePct": 2.7407,
       "currency": "JPY",
-      "marketTime": "2026-12-10T04:26:29+00:00",
-      "updatedAt": "2026-12-10T04:41:38.471659+00:00",
+      "marketTime": "2026-12-10T06:30:00+00:00",
+      "updatedAt": "2026-12-10T11:03:51.990167+00:00",
       "status": "ok"
     },
     "abcellera-abcl": {
@@ -69,7 +69,7 @@
       "changePct": 4.2516,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:01+00:00",
-      "updatedAt": "2026-12-10T04:41:39.038000+00:00",
+      "updatedAt": "2026-12-10T11:03:52.534208+00:00",
       "status": "ok"
     },
     "asp-isotopes-aspi": {
@@ -80,7 +80,7 @@
       "changePct": -1.7544,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:01+00:00",
-      "updatedAt": "2026-12-10T04:41:39.607152+00:00",
+      "updatedAt": "2026-12-10T11:03:53.001963+00:00",
       "status": "ok"
     },
     "moonlake-mltx": {
@@ -91,7 +91,7 @@
       "changePct": 1.2866,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:01+00:00",
-      "updatedAt": "2026-12-10T04:41:40.175737+00:00",
+      "updatedAt": "2026-12-10T11:03:53.472543+00:00",
       "status": "ok"
     },
     "credo-crdo": {
@@ -102,7 +102,7 @@
       "changePct": 3.7314,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:01+00:00",
-      "updatedAt": "2026-12-10T04:41:40.806237+00:00",
+      "updatedAt": "2026-12-10T11:03:53.943598+00:00",
       "status": "ok"
     },
     "zeta-global-zeta": {
@@ -113,7 +113,7 @@
       "changePct": -0.854,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:02+00:00",
-      "updatedAt": "2026-12-10T04:41:41.950014+00:00",
+      "updatedAt": "2026-12-10T11:03:54.412048+00:00",
       "status": "ok"
     },
     "sealsq-laes": {
@@ -124,29 +124,29 @@
       "changePct": 4.4369,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:00+00:00",
-      "updatedAt": "2026-12-10T04:41:42.519622+00:00",
+      "updatedAt": "2026-12-10T11:03:54.878850+00:00",
       "status": "ok"
     },
     "furukawa-electric-5801": {
       "symbol": "5801.T",
-      "price": 2134.0,
+      "price": 2122.5,
       "previousClose": 2045.5,
-      "change": 88.5,
-      "changePct": 4.3266,
+      "change": 77.0,
+      "changePct": 3.7644,
       "currency": "JPY",
-      "marketTime": "2026-12-10T04:26:41+00:00",
-      "updatedAt": "2026-12-10T04:41:43.195200+00:00",
+      "marketTime": "2026-12-10T06:30:00+00:00",
+      "updatedAt": "2026-12-10T11:03:55.366849+00:00",
       "status": "ok"
     },
     "murata-6981": {
       "symbol": "6981.T",
-      "price": 5483.0,
+      "price": 5449.0,
       "previousClose": 5392.0,
-      "change": 91.0,
-      "changePct": 1.6877,
+      "change": 57.0,
+      "changePct": 1.0571,
       "currency": "JPY",
-      "marketTime": "2026-12-10T04:26:41+00:00",
-      "updatedAt": "2026-12-10T04:41:43.770135+00:00",
+      "marketTime": "2026-12-10T06:30:00+00:00",
+      "updatedAt": "2026-12-10T11:03:55.861903+00:00",
       "status": "ok"
     },
     "gorilla-technology-grrr": {
@@ -157,7 +157,7 @@
       "changePct": 6.4976,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:01+00:00",
-      "updatedAt": "2026-12-10T04:41:44.333828+00:00",
+      "updatedAt": "2026-12-10T11:03:56.327205+00:00",
       "status": "ok"
     },
     "eli-lilly-lly": {
@@ -168,7 +168,7 @@
       "changePct": -1.1523,
       "currency": "USD",
       "marketTime": "2026-12-09T21:03:34+00:00",
-      "updatedAt": "2026-12-10T04:41:44.936112+00:00",
+      "updatedAt": "2026-12-10T11:03:56.826939+00:00",
       "status": "ok"
     },
     "coreweave-crwv": {
@@ -179,7 +179,7 @@
       "changePct": 4.6133,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:01+00:00",
-      "updatedAt": "2026-12-10T04:41:46.021549+00:00",
+      "updatedAt": "2026-12-10T11:03:57.296387+00:00",
       "status": "ok"
     },
     "spacex-spcx": {
@@ -190,7 +190,7 @@
       "changePct": 2.1091,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:01+00:00",
-      "updatedAt": "2026-12-10T04:41:46.583191+00:00",
+      "updatedAt": "2026-12-10T11:03:57.763455+00:00",
       "status": "ok"
     },
     "tesla-tsla": {
@@ -201,7 +201,7 @@
       "changePct": -4.2994,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:00+00:00",
-      "updatedAt": "2026-12-10T04:41:47.687579+00:00",
+      "updatedAt": "2026-12-10T11:03:58.231252+00:00",
       "status": "ok"
     },
     "anthropic-ant": {
@@ -212,7 +212,7 @@
       "changePct": 1.4298,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:01+00:00",
-      "updatedAt": "2026-12-10T04:41:48.785460+00:00",
+      "updatedAt": "2026-12-10T11:03:58.706750+00:00",
       "status": "ok"
     },
     "ast-spacemobile-asts": {
@@ -223,7 +223,7 @@
       "changePct": -0.9566,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:01+00:00",
-      "updatedAt": "2026-12-10T04:41:49.352376+00:00",
+      "updatedAt": "2026-12-10T11:03:59.173348+00:00",
       "status": "ok"
     },
     "planet-labs-pl": {
@@ -234,7 +234,7 @@
       "changePct": 9.4444,
       "currency": "USD",
       "marketTime": "2026-12-09T21:00:03+00:00",
-      "updatedAt": "2026-12-10T04:41:49.919368+00:00",
+      "updatedAt": "2026-12-10T11:03:59.647564+00:00",
       "status": "ok"
     }
   }
