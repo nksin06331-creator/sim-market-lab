@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "method": "three-report-weighted-synthesis-v1",
-  "updatedAt": "2026-12-09T21:28:10.672124+00:00",
+  "updatedAt": "2026-12-10T04:41:35.929161+00:00",
   "signals": {
     "kioxia-285a": {
       "position": 42.0,
@@ -124,16 +124,16 @@
       "summary": "最新公式開示で3レポートを再評価。Q1の顧客A・B売上比率43%・28%。実名との対応は推測しない。買収で現金支出・のれん・取得無形資産・条件付対価が増加。GAAPと非GAAPの差、株式報酬、顧客内製化、競争、輸出規制、サプライヤー集中がリスク。"
     },
     "sealsq-laes": {
-      "position": 40.8,
+      "position": 67.1,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-10",
       "components": {
-        "valuation": 25.0,
-        "catalysts": 60.0,
-        "businessRisk": 72.0
+        "valuation": 67.7,
+        "catalysts": 65.0,
+        "businessRisk": 68.0
       },
-      "reportRevision": "sealsq-laes-2026-11-27-v2",
-      "summary": "赤字継続、認証・量産遅延、持分投資・買収、関連当事者取引、F株の経済的権利、株式発行と新事業の資本配分がリスクです。 将来仮定と公式事実を区別し3レポートで評価。"
+      "reportRevision": "sealsq-laes-2026-12-10-v2",
+      "summary": "赤字継続、認証・量産遅延、TI契約の条件（TIへ付与した権利を含む）が未確認、QuintessenceLabs買収の株式対価・追加対価による希薄化、持分投資、関連当事者取引、F株の経済的権利、株式発行と新事業の資本配分がリスクです。 将来仮定と公式事実を区別し3レポートで評価。"
     },
     "furukawa-electric-5801": {
       "position": 43.9,
