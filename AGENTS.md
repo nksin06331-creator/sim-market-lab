@@ -35,3 +35,4 @@ This repository contains the public SiM MARKET LAB static website and its stock-
 - Run `python scripts/update_prices.py` when network access is available.
 - Test search, market filters, sorting, card/list switching, and mobile layout.
 - Check that enabled report links exist and disabled report links cannot be opened.
+- To update the public prediction board (`predictions/index.html`), export the private sheet as xlsx and run `python scripts/build_predictions.py <export.xlsx>`. Publish only prediction outputs and outcomes; never add reasoning, scores, conditions, option plans, budgets, holdings or sources to `data/predictions.json`.
