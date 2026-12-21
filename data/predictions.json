@@ -1,0 +1,818 @@
+{
+  "generatedAt": "2026-12-21T20:54:35Z",
+  "sheetUpdatedAt": "2026-12-21T19:45:00+09:00",
+  "items": [
+    {
+      "id": "PL-EARN-20261210",
+      "ticker": "PL",
+      "company": "Planet Labs PBC",
+      "sector": "宇宙・衛星",
+      "eventType": "決算",
+      "eventDate": "2026-12-10",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "percent",
+        "probability": 0.5,
+        "basePrice": null,
+        "baseDate": null,
+        "success": {
+          "pct": 0.2,
+          "low": 0.08,
+          "high": 0.4
+        },
+        "failure": {
+          "pct": -0.18,
+          "high": -0.08,
+          "low": -0.3
+        }
+      },
+      "outcome": {
+        "result": "失敗",
+        "announcedOn": "2026-12-10",
+        "closeBefore": 12.36,
+        "closeAfter": 11.85,
+        "move": -0.0413,
+        "inRange": false
+      }
+    },
+    {
+      "id": "VNDA-PDUFA-20261212",
+      "ticker": "VNDA",
+      "company": "Vanda Pharmaceuticals",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2026-12-12",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.65,
+        "basePrice": null,
+        "baseDate": null,
+        "success": {
+          "pct": 0.15,
+          "low": 0.05,
+          "high": 0.3,
+          "price": null,
+          "priceLow": null,
+          "priceHigh": null
+        },
+        "failure": {
+          "pct": -0.2,
+          "high": -0.1,
+          "low": -0.35,
+          "price": null,
+          "priceHigh": null,
+          "priceLow": null
+        }
+      },
+      "outcome": {
+        "result": "失敗",
+        "announcedOn": "2026-12-11",
+        "closeBefore": 5.82,
+        "closeAfter": 5.2,
+        "move": -0.1065,
+        "inRange": true
+      }
+    },
+    {
+      "id": "PLAY-EARN-20261214",
+      "ticker": "PLAY",
+      "company": "Dave & Buster's Entertainment",
+      "sector": "消費・レジャー",
+      "eventType": "決算",
+      "eventDate": "2026-12-14",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "percent",
+        "probability": 0.45,
+        "basePrice": null,
+        "baseDate": null,
+        "success": {
+          "pct": 0.18,
+          "low": 0.06,
+          "high": 0.35
+        },
+        "failure": {
+          "pct": -0.2,
+          "high": -0.08,
+          "low": -0.4
+        }
+      },
+      "outcome": {
+        "result": "成功",
+        "announcedOn": "2026-12-14",
+        "closeBefore": null,
+        "closeAfter": null,
+        "move": 0.1863,
+        "inRange": true
+      }
+    },
+    {
+      "id": "BB-EARN-20261217",
+      "ticker": "BB",
+      "company": "BlackBerry",
+      "sector": "ソフトウェア",
+      "eventType": "決算",
+      "eventDate": "2026-12-17",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "percent",
+        "probability": 0.55,
+        "basePrice": null,
+        "baseDate": null,
+        "success": {
+          "pct": 0.14,
+          "low": -0.03,
+          "high": 0.28
+        },
+        "failure": {
+          "pct": -0.13,
+          "high": -0.04,
+          "low": -0.25
+        }
+      },
+      "outcome": {
+        "result": "成功",
+        "announcedOn": "2026-12-17",
+        "closeBefore": null,
+        "closeAfter": 12.72,
+        "move": 0.0863,
+        "inRange": true
+      }
+    },
+    {
+      "id": "CORT-PDUFA-20261217",
+      "ticker": "CORT",
+      "company": "Corcept Therapeutics",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2026-12-17",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.55,
+        "basePrice": null,
+        "baseDate": null,
+        "success": {
+          "pct": 0.15,
+          "low": -0.03,
+          "high": 0.3,
+          "price": null,
+          "priceLow": null,
+          "priceHigh": null
+        },
+        "failure": {
+          "pct": -0.35,
+          "high": -0.2,
+          "low": -0.5,
+          "price": null,
+          "priceHigh": null,
+          "priceLow": null
+        }
+      },
+      "outcome": {
+        "result": "延期",
+        "announcedOn": "2026-12-11",
+        "closeBefore": null,
+        "closeAfter": null,
+        "move": null,
+        "inRange": null
+      }
+    },
+    {
+      "id": "FCEL-EARN-20261217",
+      "ticker": "FCEL",
+      "company": "FuelCell Energy",
+      "sector": "エネルギー",
+      "eventType": "決算",
+      "eventDate": "2026-12-17",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "percent",
+        "probability": 0.45,
+        "basePrice": null,
+        "baseDate": null,
+        "success": {
+          "pct": 0.18,
+          "low": 0.06,
+          "high": 0.35
+        },
+        "failure": {
+          "pct": -0.2,
+          "high": -0.08,
+          "low": -0.35
+        }
+      },
+      "outcome": {
+        "result": "失敗",
+        "announcedOn": "2026-12-17",
+        "closeBefore": 8.02,
+        "closeAfter": 7.5,
+        "move": -0.0648,
+        "inRange": false
+      }
+    },
+    {
+      "id": "RFIL-EARN-20261221",
+      "ticker": "RFIL",
+      "company": "RF Industries",
+      "sector": "電子部品・通信機器",
+      "eventType": "決算",
+      "eventDate": "2026-12-21",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "percent",
+        "probability": 0.45,
+        "basePrice": 8.79,
+        "baseDate": "2026-12-18",
+        "success": {
+          "pct": 0.12,
+          "low": 0.04,
+          "high": 0.25
+        },
+        "failure": {
+          "pct": -0.15,
+          "high": -0.05,
+          "low": -0.25
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "MLYS-PDUFA-20261222",
+      "ticker": "MLYS",
+      "company": "Mineralys Therapeutics",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2026-12-22",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.8,
+        "basePrice": 12.64,
+        "baseDate": "2026-12-18",
+        "success": {
+          "pct": null,
+          "low": -0.03,
+          "high": 0.5,
+          "price": 15.8,
+          "priceLow": 12.26,
+          "priceHigh": 18.96
+        },
+        "failure": {
+          "pct": null,
+          "high": -0.35,
+          "low": -0.6,
+          "price": 6.95,
+          "priceHigh": 8.22,
+          "priceLow": 5.06
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "PRAX-PDUFA-20261227",
+      "ticker": "PRAX",
+      "company": "Praxis Precision Medicines",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2026-12-27",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.8,
+        "basePrice": 314.19,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.05,
+          "low": -0.03,
+          "high": 0.15,
+          "price": 329.9,
+          "priceLow": 304.76,
+          "priceHigh": 361.32
+        },
+        "failure": {
+          "pct": -0.2,
+          "high": -0.1,
+          "low": -0.35,
+          "price": 251.35,
+          "priceHigh": 282.77,
+          "priceLow": 204.22
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "COGT-PDUFA-20261230",
+      "ticker": "COGT",
+      "company": "Cogent Biosciences",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2026-12-30",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.7,
+        "basePrice": 26.37,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.12,
+          "low": 0.03,
+          "high": 0.3,
+          "price": 29.53,
+          "priceLow": 27.16,
+          "priceHigh": 34.28
+        },
+        "failure": {
+          "pct": -0.3,
+          "high": -0.15,
+          "low": -0.45,
+          "price": 18.46,
+          "priceHigh": 22.41,
+          "priceLow": 14.5
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "DYN-PDUFA-20270121",
+      "ticker": "DYN",
+      "company": "Dyne Therapeutics",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2027-01-21",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.65,
+        "basePrice": 18.81,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.2,
+          "low": 0.1,
+          "high": 0.4,
+          "price": 22.57,
+          "priceLow": 20.69,
+          "priceHigh": 26.33
+        },
+        "failure": {
+          "pct": -0.4,
+          "high": -0.25,
+          "low": -0.55,
+          "price": 11.29,
+          "priceHigh": 14.11,
+          "priceLow": 8.46
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "INSM-PDUFA-20270128",
+      "ticker": "INSM",
+      "company": "Insmed",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2027-01-28",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.95,
+        "basePrice": 170.4,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.01,
+          "low": -0.02,
+          "high": 0.04,
+          "price": 172.1,
+          "priceLow": 166.99,
+          "priceHigh": 177.22
+        },
+        "failure": {
+          "pct": -0.06,
+          "high": -0.03,
+          "low": -0.12,
+          "price": 160.18,
+          "priceHigh": 165.29,
+          "priceLow": 149.95
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "PRAX-PDUFA-20270129",
+      "ticker": "PRAX",
+      "company": "Praxis Precision Medicines",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2027-01-29",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.8,
+        "basePrice": 314.19,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.1,
+          "low": 0.03,
+          "high": 0.25,
+          "price": 345.61,
+          "priceLow": 323.62,
+          "priceHigh": 392.74
+        },
+        "failure": {
+          "pct": -0.4,
+          "high": -0.3,
+          "low": -0.55,
+          "price": 188.51,
+          "priceHigh": 219.93,
+          "priceLow": 141.39
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "BBIO-PDUFA-20270204",
+      "ticker": "BBIO",
+      "company": "BridgeBio Pharma",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2027-02-04",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.8,
+        "basePrice": 92.05,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.05,
+          "low": 0.03,
+          "high": 0.15,
+          "price": 96.65,
+          "priceLow": 94.81,
+          "priceHigh": 105.86
+        },
+        "failure": {
+          "pct": -0.15,
+          "high": -0.08,
+          "low": -0.25,
+          "price": 78.24,
+          "priceHigh": 84.69,
+          "priceLow": 69.04
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "AXSM-P3TL-20270215",
+      "ticker": "AXSM",
+      "company": "Axsome Therapeutics",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-02-15",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.47,
+        "basePrice": 141.19,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.05,
+          "low": -0.03,
+          "high": 0.12,
+          "price": 148.25,
+          "priceLow": 136.95,
+          "priceHigh": 158.13
+        },
+        "failure": {
+          "pct": -0.08,
+          "high": -0.03,
+          "low": -0.15,
+          "price": 129.89,
+          "priceHigh": 136.95,
+          "priceLow": 120.01
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "EXEL-P3TL-20270215",
+      "ticker": "EXEL",
+      "company": "Exelixis",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-02-15",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.7,
+        "basePrice": 68.42,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.03,
+          "low": -0.02,
+          "high": 0.08,
+          "price": 70.47,
+          "priceLow": 67.05,
+          "priceHigh": 73.89
+        },
+        "failure": {
+          "pct": -0.05,
+          "high": -0.02,
+          "low": -0.1,
+          "price": 65.0,
+          "priceHigh": 67.05,
+          "priceLow": 61.58
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "MBRX-P23-20270215",
+      "ticker": "MBRX",
+      "company": "Moleculin Biotech",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-02-15",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.45,
+        "basePrice": 6.64,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.5,
+          "low": -0.2,
+          "high": 2.0,
+          "price": 9.96,
+          "priceLow": 5.31,
+          "priceHigh": 19.92
+        },
+        "failure": {
+          "pct": -0.6,
+          "high": -0.4,
+          "low": -0.85,
+          "price": 2.66,
+          "priceHigh": 3.98,
+          "priceLow": 1.0
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "OCGN-P3TL-20270215",
+      "ticker": "OCGN",
+      "company": "Ocugen",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-02-15",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.4,
+        "basePrice": 0.8469,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.6,
+          "low": 0.2,
+          "high": 1.5,
+          "price": 1.355,
+          "priceLow": 1.016,
+          "priceHigh": 2.117
+        },
+        "failure": {
+          "pct": -0.6,
+          "high": -0.4,
+          "low": -0.75,
+          "price": 0.339,
+          "priceHigh": 0.508,
+          "priceLow": 0.212
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "OLMA-P3TL-20270215",
+      "ticker": "OLMA",
+      "company": "Olema Oncology",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-02-15",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.5,
+        "basePrice": 7.37,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.5,
+          "low": 0.15,
+          "high": 1.2,
+          "price": 11.06,
+          "priceLow": 8.48,
+          "priceHigh": 16.21
+        },
+        "failure": {
+          "pct": -0.4,
+          "high": -0.25,
+          "low": -0.55,
+          "price": 4.42,
+          "priceHigh": 5.53,
+          "priceLow": 3.32
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "RNAC-P3TL-20270215",
+      "ticker": "RNAC",
+      "company": "Cartesian Therapeutics",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-02-15",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.5,
+        "basePrice": 5.49,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.8,
+          "low": 0.3,
+          "high": 1.5,
+          "price": 9.88,
+          "priceLow": 7.14,
+          "priceHigh": 13.73
+        },
+        "failure": {
+          "pct": -0.6,
+          "high": -0.45,
+          "low": -0.75,
+          "price": 2.2,
+          "priceHigh": 3.02,
+          "priceLow": 1.37
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "CGEM-PDUFA-20270227",
+      "ticker": "CGEM",
+      "company": "Cullinan Therapeutics",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2027-02-27",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.8,
+        "basePrice": 8.88,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.08,
+          "low": 0.03,
+          "high": 0.2,
+          "price": 9.59,
+          "priceLow": 9.15,
+          "priceHigh": 10.66
+        },
+        "failure": {
+          "pct": -0.2,
+          "high": -0.1,
+          "low": -0.35,
+          "price": 7.1,
+          "priceHigh": 7.99,
+          "priceLow": 5.77
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "APMD-PDUFA-20270228",
+      "ticker": "APMD",
+      "company": "Apnimed",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2027-02-28",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.75,
+        "basePrice": 19.58,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.15,
+          "low": 0.0,
+          "high": 0.35,
+          "price": 22.52,
+          "priceLow": 19.58,
+          "priceHigh": 26.43
+        },
+        "failure": {
+          "pct": -0.4,
+          "high": -0.25,
+          "low": -0.55,
+          "price": 11.75,
+          "priceHigh": 14.68,
+          "priceLow": 8.81
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "SRPT-PDUFA-20270228",
+      "ticker": "SRPT",
+      "company": "Sarepta Therapeutics",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2027-02-28",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.45,
+        "basePrice": 13.82,
+        "baseDate": "2026-12-17",
+        "success": {
+          "pct": 0.12,
+          "low": 0.03,
+          "high": 0.25,
+          "price": 15.48,
+          "priceLow": 14.23,
+          "priceHigh": 17.28
+        },
+        "failure": {
+          "pct": -0.25,
+          "high": -0.1,
+          "low": -0.45,
+          "price": 10.37,
+          "priceHigh": 12.44,
+          "priceLow": 7.6
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "NTLA-PDUFA-20270310",
+      "ticker": "NTLA",
+      "company": "Intellia Therapeutics",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2027-03-10",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.8,
+        "basePrice": 9.7,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.25,
+          "low": 0.1,
+          "high": 0.5,
+          "price": 12.13,
+          "priceLow": 10.67,
+          "priceHigh": 14.55
+        },
+        "failure": {
+          "pct": -0.45,
+          "high": -0.3,
+          "low": -0.6,
+          "price": 5.34,
+          "priceHigh": 6.79,
+          "priceLow": 3.88
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "AQST-PDUFA-20270316",
+      "ticker": "AQST",
+      "company": "Aquestive Therapeutics",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2027-03-16",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.6,
+        "basePrice": 4.26,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.4,
+          "low": 0.15,
+          "high": 0.8,
+          "price": 5.96,
+          "priceLow": 4.9,
+          "priceHigh": 7.67
+        },
+        "failure": {
+          "pct": -0.35,
+          "high": -0.2,
+          "low": -0.55,
+          "price": 2.77,
+          "priceHigh": 3.41,
+          "priceLow": 1.92
+        }
+      },
+      "outcome": null
+    }
+  ]
+}

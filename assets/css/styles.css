@@ -720,3 +720,10 @@ a { color: inherit; }
 @media (max-width: 360px) {
   .flow-tab { padding: 0 9px; font-size: 13px; }
 }
+
+/* Header link to the prediction board */
+.header-nav { display: flex; align-items: center; gap: 16px; }
+.header-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none; }
+.header-link:hover, .header-link:focus-visible { border-color: var(--accent); color: var(--accent); }
+.header-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 420px) { .header-link { padding: 0 10px; font-size: 12px; } }
