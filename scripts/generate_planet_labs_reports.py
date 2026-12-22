@@ -2,7 +2,7 @@
 
 Run: python scripts/generate_planet_labs_reports.py [--materials DIR]
 Uses the supplied v6.2 templates (report-generation-materials) and the shared SOTP
-bundle builder. No network calls. Inputs: data/report-inputs/planet-labs-20261209.json
+bundle builder. No network calls. Inputs: data/report-inputs/planet-labs-20261222.json
 """
 from __future__ import annotations
 import argparse
@@ -15,9 +15,9 @@ from generate_eli_lilly_reports import esc, detail
 from report_support.bundle_validator import Validator, validate_html
 
 ROOT = Path(__file__).resolve().parents[1]
-DATE = '2026-12-09'
-INPUT = ROOT / 'data/report-inputs/planet-labs-20261209.json'
-EARNINGS_DATE = '2026-12-10'
+DATE = '2026-12-22'
+INPUT = ROOT / 'data/report-inputs/planet-labs-20261222.json'
+NEXT_EARNINGS = '2027-03'  # expected month, not confirmed
 
 # Extra evidence attached to claims built by the shared builder.
 EXTRA_SOURCES = {
@@ -26,7 +26,7 @@ EXTRA_SOURCES = {
     'C3': ['S6'], 'C3_CONDITIONS': ['S6'],
 }
 PUBLISHERS = {'S2': ('SEC', True), 'S4': ('SEC', True), 'S6': ('Euronews', False), 'S7': ('Benzinga', False)}
-PROB_TEXT = '悲観30%／標準50%／楽観20%'
+PROB_TEXT = '悲観25%／標準50%／楽観25%'
 
 
 def make_report(c):
@@ -41,12 +41,12 @@ def make_report(c):
         f'現在株価評価{comp["valuation"]}、カタリスト{comp["catalysts"]}、企業基盤リスク{comp["businessRisk"]}。'
         f'60/25/15%で総合{s["position"]}、{s["zone"]}。株価スコアは悲観→標準を0→50、標準→楽観を50→100で補間し、'
         '売上倍率の主観性と株式報酬・転換社債による希薄化の不確実性で5点加算、0〜100へ制限。カタリスト50は、'
-        '3Q売上の会社見通しが2Qより低く株価も高値から大きく下げて期待が一部剥落した一方、12月10日の決算と衛星サービス受注で'
-        '上下どちらにも動き得るとの主観評価。企業基盤リスク45は、8.65億ドルの現金・短期投資、継続型ACV98%、調整後EBITDA黒字の'
-        '一方、政府向け依存・大型案件の時期・転換社債を抱えることを根拠とする主観評価。日々の株価から自動再計算しない。')
-    claims['PROB']['statement'] = (PROB_TEXT.replace('／', '・') + '。継続型の契約と黒字化した調整後EBITDAを踏まえ標準を厚く置くが、'
-                                   '政府予算と大型案件の時期の不確実性から悲観も30%置く粗い主観配分で、統計的成功率ではない。')
-    claims['PROB']['calculation_id'] = 'subjective 0.30+0.50+0.20=1'
+        '同社最大の4.508億ユーロ契約で衛星サービスの数年分の需要が見えた一方、4Q売上見通しが市場の期待に届かず、大型契約の計上時期も未定で'
+        '上下どちらにも動き得るとの主観評価（前回50から引き上げ）。企業基盤リスク50は、7.85億ドルの現金・短期投資、継続型ACV98%、'
+        '通期の調整後EBITDA見通しの引き上げの一方、政府向け依存・大型案件の実行・転換社債を抱えることを根拠とする主観評価（前回45）。日々の株価から自動再計算しない。')
+    claims['PROB']['statement'] = (PROB_TEXT.replace('／', '・') + '。継続型の契約と黒字の調整後EBITDAを踏まえ標準を厚く置き、'
+                                   '大型契約の獲得で楽観を25%へ上げた。政府予算と契約の実行の不確実性から悲観も25%置く粗い主観配分で、統計的成功率ではない。')
+    claims['PROB']['calculation_id'] = 'subjective 0.25+0.50+0.25=1'
 
     def claim(id, text, kind='CONFIRMED', refs=('S1', 'S2'), formula=None):
         b['claims'].append(dict(id=id, statement=text, classification=kind, as_of=DATE, source_ids=list(refs),
@@ -55,25 +55,29 @@ def make_report(c):
           '5月に打ち上げた同国初の主権衛星を2Qに引き渡した。', refs=('S3', 'S8', 'S1'))
     claim('BERLIN', '12月2日にベルリンの衛星工場を開所。ここで作る最初のPelicanは2026年中に完成させ、2027年初めにIsar Aerospaceの'
           'ロケットで打ち上げる予定と報じられた。', refs=('S6', 'S1'))
-    claim('Q3_DATE', f'3Q（8〜10月）決算の発表予定日は{EARNINGS_DATE}（米国時間）。株価は11月下旬に52週安値付近まで下げた。',
-          'CONFIRMED', ('S7',))
-    b['guide']['section_claim_ids']['sec3'] += ['SAT_SERVICES', 'BERLIN']
-    b['guide']['section_claim_ids']['sec7'] += ['Q3_DATE']
+    claim('BIG_DEAL', '11月に欧州の防衛・情報機関と、専用の衛星能力・データ・解析を提供する4.508億ユーロの複数年契約を結んだ。同社最大の契約で、'
+          '3Q末のRPO 7.154億ドル・バックログ7.781億ドルには含まれない。契約期間と年ごとの売上計上額は公表されていない。', refs=('S1',))
+    claim('Q3_REACTION', '12月10日の3Q決算後、4Q売上見通しが市場予想を下回ったとして株価が下げる場面があった。次の4Q決算は2027年3月ごろの見込みで、日付は未確定。',
+          'CONFIRMED', ('S7', 'S1'))
+    b['guide']['section_claim_ids']['sec3'] += ['SAT_SERVICES', 'BERLIN', 'BIG_DEAL']
+    b['guide']['section_claim_ids']['sec7'] += ['BIG_DEAL', 'Q3_REACTION']
 
-    # The next catalyst has a confirmed date; the others remain ongoing.
+    # The next earnings date is expected but not confirmed; keep it as a month window.
     first = b['catalyst_report']['catalysts'][0]
-    first.update(category='EARNINGS', status='SCHEDULED')
-    first['date'] = dict(display_text=f'{EARNINGS_DATE}（米国時間）発表予定', start_date=EARNINGS_DATE, end_date=EARNINGS_DATE,
-                         precision='EXACT', basis='CONFIRMED', confidence='MEDIUM', timezone='America/New_York', source_ids=['S7'])
+    first.update(category='EARNINGS', status='UNCONFIRMED')
+    first['date'] = dict(display_text='2027年3月ごろ（未確定）', start_date='2027-03-01', end_date='2027-03-31',
+                         precision='MONTH', basis='ESTIMATED', confidence='LOW', timezone='America/New_York', source_ids=['S1'])
     first['source_ids'] = ['S1', 'S2', 'S7']
-    first['claim_ids'].append('Q3_DATE')
-    b['catalyst_report']['catalysts'][1]['category'] = 'CONTRACT'
+    first['claim_ids'].append('Q3_REACTION')
+    second = b['catalyst_report']['catalysts'][1]
+    second['category'] = 'CONTRACT'
+    second['claim_ids'].append('BIG_DEAL')
 
     b['validation_summary']['messages'] = [
         '将来の売上・利益率・倍率・確率・資金・株式数は当方仮定で、会社予想や市場予想ではない。',
-        '財務数値は会社の2Q決算発表（財務諸表付き）で確認。発行済株式数と転換社債の条件はSEC提出書類（10-Q・8-K）を検索ツールの抜粋で確認し、'
-        '原文の全文は取得できなかった。株式報酬の潜在株約2,500万株は概算。',
-        '3Q決算（12月10日発表予定）の前の分析で、発表後に再計算が必要。独立DCF・同業倍率・市場コンセンサスは未取得。',
+        '財務数値は会社の3Q決算発表（財務諸表付き）で確認。株式数は3Qの加重平均で、期末の発行済株式数ではない。転換社債の条件はSEC提出書類を'
+        '検索ツールの抜粋で確認した。株式報酬の潜在株約2,500万株は概算。',
+        '4.508億ユーロ契約の期間・年ごとの計上額は未公表で、衛星サービス売上への配分は当方仮定。独立DCF・同業倍率・市場コンセンサスは未取得。',
         c['liquidity']]
     b['validation_summary']['warn_count'] = len(b['validation_summary']['messages'])
     for source in b['sources']:
@@ -83,7 +87,7 @@ def make_report(c):
         elif source['id'] != 'S5':
             source.update(publisher=c['formal'])
         source['supports_claim_ids'] = [x['id'] for x in b['claims'] if source['id'] in x['source_ids']]
-    s['summary'] = ('事業別SOTP（データ購読・衛星サービス）の条件付き評価。3Q決算前の時点で、継続型データ事業と衛星サービスの成長、'
+    s['summary'] = ('事業別SOTP（データ購読・衛星サービス）の条件付き評価。3Q決算と4.508億ユーロ契約を反映し、継続型データ事業と衛星サービスの成長、'
                     '転換社債・株式報酬の希薄化を総合。会社の成功確率や売買推奨ではない。')
     return b, s
 
@@ -92,7 +96,7 @@ def enrich_factory(c, b):
     def stat(value, label, note):
         return f'<div class="stat"><div class="stat-value">{value}</div><div class="stat-label">{label}</div><div class="stat-note">{note}</div></div>'
     claims = {x['id']: x['statement'] for x in b['claims']}
-    old_prob = '悲観35%／標準45%／楽観20%'
+    old_prob = '悲観30%／標準50%／楽観20%'
 
     def enrich(filename, mapping):
         # Shares are in the hundreds of millions; show 億株 instead of 0.4x十億株.
@@ -103,25 +107,26 @@ def enrich_factory(c, b):
         if filename == 'company.html':
             mapping['HERO_TAGS'] = ''.join(f'<span class="hero-tag">{esc(x)}</span>' for x in ['NYSE', 'USD', c['industry']])
             mapping['HERO_STATS'] = ''.join([
-                stat(shared.usd(c['price']), '評価基準株価', '2026/12/9終値 [S5]'),
-                stat('$116.1M', 'FY2027 2Q売上', '2026年5〜7月／前年比+58% [S1]'),
-                stat('−$13.5M', 'FY2027 2Q営業損益', '調整後EBITDAは+1,390万 [S1]'),
-                stat(f'${(c["cash"] + c["securities"]) / 1e9:.2f}B', '現金・短期投資', '7月末／制限現金を除く [S1]')])
-            mapping['SEC3_CONTENT'] += shared.boxes([('衛星サービスの実績', claims['SAT_SERVICES']), ('欧州の生産拠点', claims['BERLIN'])])
+                stat(shared.usd(c['price']), '評価基準株価', '2026/12/21終値 [S5]'),
+                stat('$107.1M', 'FY2027 3Q売上', '2026年8〜10月／前年比+32% [S1]'),
+                stat('−$22.1M', 'FY2027 3Q営業損益', '調整後EBITDAは+930万 [S1]'),
+                stat(f'${(c["cash"] + c["securities"]) / 1e9:.2f}B', '現金・短期投資', '10月末／制限現金を除く [S1]')])
+            mapping['SEC3_CONTENT'] += shared.boxes([('衛星サービスの実績', claims['SAT_SERVICES']), ('同社最大の契約', claims['BIG_DEAL']), ('欧州の生産拠点', claims['BERLIN'])])
             mapping['SEC6_CONTENT'] = mapping['SEC6_CONTENT'].replace(esc('監督付きと無人運行'), esc('試験・配備・サービス提供・課金'))
         if filename == 'valuation.html':
             mapping['METHOD'] = '事業別EV/Sales（SOTP）／現金・転換社債・希薄化'
             mapping['DEEPDIVE_DETAILS'] += detail('転換社債とキャップドコールの扱い', esc(c['capital']) +
-                                                  '<p>楽観ケースの1株価値は転換価格11.95ドルを上回ります。転換時は約3,849万株が増えますが、'
-                                                  'キャップドコールが18.04ドルまで増加分を相殺するため、元本を負債とした計算と大きくは変わりません。</p>')
+                                                  '<p>基準株価14.14ドルは転換価格11.95ドルを上回ります。転換時は約3,849万株が増えますが、'
+                                                  'キャップドコールが18.04ドルまで増加分を相殺するため、元本を負債とした計算と大きくは変わりません。'
+                                                  '1株価値が18.04ドルを超える範囲では、相殺しきれない希薄化が残ります。</p>')
         if filename == 'catalysts.html':
-            mapping['REPORT_STATUS'] = '決算・衛星サービス・新衛星とAIの3材料を確認'
-            mapping['DATE_CONFIDENCE'] = '発表予定日は報道で確認（中程度）'
+            mapping['REPORT_STATUS'] = '3Q決算と大型契約を反映し、次の決算・衛星サービス・新衛星とAIの3材料を確認'
+            mapping['DATE_CONFIDENCE'] = '次の決算日は未確定（2027年3月ごろの見込み）'
             events = b['catalyst_report']['catalysts']
             rows = []
             for e in events:
-                when = e['date']['start_date'] or '進行中'
-                note = '決算発表と通期見通しの更新。' if e['date']['start_date'] else '各決算・公式開示で確認。確定日は未確認。'
+                when = '2027年3月ごろ' if e['date']['start_date'] else '進行中'
+                note = '4Q決算とFY2028見通し。日付は未確定。' if e['date']['start_date'] else '各決算・公式開示で確認。確定日は未確認。'
                 rows.append(f'<div class="time-row"><div class="time-date">{esc(when)}</div><div class="time-dot"></div>'
                             f'<div class="time-body"><b>{esc(e["title"])}</b><p>{note}</p></div></div>')
             mapping['TIMELINE_ROWS'] = ''.join(rows)
@@ -161,12 +166,12 @@ def main():
     (ROOT / 'data/stocks.json').write_text(json.dumps(stocks, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (ROOT / 'data/signals.json').write_text(json.dumps(signals, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (ROOT / 'docs/reports' / f'{c["id"]}.md').write_text(
-        '# プラネット・ラボ（PL）レポート作成記録\n\n分析基準日 ' + DATE + '。最新決算はFY2027 2Q（2026年5〜7月、9月3日発表）。'
-        '基準株価は2026-12-09終値。3Q決算は' + EARNINGS_DATE + '発表予定のため、発表後に再生成する。\n\n'
+        '# プラネット・ラボ（PL）レポート作成記録\n\n分析基準日 ' + DATE + '。最新決算はFY2027 3Q（2026年8〜10月、12月10日発表）。'
+        '基準株価は2026-12-21終値。次の4Q決算は2027年3月ごろの見込み（未確定）。\n\n'
         + '\n\n'.join(x['id'] + ' ' + x['title'] + '\n' + x['url'] for x in b['sources'])
         + '\n\n再生成: `python scripts/generate_planet_labs_reports.py --materials <report-generation-materials>`\n\n'
-        '前提は `data/report-inputs/planet-labs-20261209.json`。会計年度は1月末締めで、2027年末の評価にはFY2028（2027年2月〜2028年1月）の売上を使う。'
-        '発行済はClass A＋Class B（8月27日）、株式報酬の潜在株は約2,500万株の概算。2030年転換社債は基準株価が転換価格11.95ドルを下回るため元本4.6億ドルを負債扱い。'
+        '前提は `data/report-inputs/planet-labs-20261222.json`（前回は20261209）。会計年度は1月末締めで、2027年末の評価にはFY2028（2027年2月〜2028年1月）の売上を使う。'
+        '株式数は3Qの加重平均、株式報酬の潜在株は約2,500万株の概算。2030年転換社債はキャップドコールで希薄化が相殺されるため元本4.6億ドルを負債扱い。'
         'SECのサイトは自動取得を拒否したため、10-Q・8-Kの数値は検索ツールの抜粋で確認した。財務諸表は会社の決算発表PDFで確認。'
         '将来の売上・倍率・確率・資金・株式数は当方仮定。\n', encoding='utf-8')
     print('PL cases:', [round(x['price'], 2) for x in b['scenario']['cases']], 'signal:', s['position'], s['zone'])
