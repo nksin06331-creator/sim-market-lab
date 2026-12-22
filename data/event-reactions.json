@@ -1,0 +1,641 @@
+{
+  "generated_at": "2026-12-09T22:08:15Z",
+  "inputs": "data/report-inputs/earnings-dates-20261209.json",
+  "method": "決算発表日の前営業日終値から翌営業日終値までの2営業日の株価騰落率から、同じ期間の指数（米国株はS&P500、日本株は日経平均）の騰落率を引いた超過リターン。",
+  "caution": "過去の決算発表直後の値動きの目安で、次回の値動きの予測ではない。当方モデルの価値幅とは別に表示し、合算しない。",
+  "minimum_events": 4,
+  "stocks": {
+    "planet-labs-pl": {
+      "symbol": "PL",
+      "benchmark": "^GSPC",
+      "source": "Planet IR・Business Wire の決算発表／日程告知",
+      "status": "AVAILABLE",
+      "event_count": 8,
+      "max_up_pct": 55.73,
+      "max_down_pct": -23.05,
+      "median_abs_pct": 29.11,
+      "up_count": 5,
+      "down_count": 3,
+      "events": [
+        {
+          "announcement_date": "2023-12-07",
+          "window_start": "2023-12-06",
+          "window_end": "2023-12-08",
+          "stock_return_pct": -6.18,
+          "benchmark_return_pct": 1.21,
+          "abnormal_return_pct": -7.39
+        },
+        {
+          "announcement_date": "2024-06-06",
+          "window_start": "2024-06-05",
+          "window_end": "2024-06-07",
+          "stock_return_pct": 9.78,
+          "benchmark_return_pct": -0.13,
+          "abnormal_return_pct": 9.91
+        },
+        {
+          "announcement_date": "2025-06-04",
+          "window_start": "2025-06-03",
+          "window_end": "2025-06-05",
+          "stock_return_pct": 55.21,
+          "benchmark_return_pct": -0.52,
+          "abnormal_return_pct": 55.73
+        },
+        {
+          "announcement_date": "2025-09-08",
+          "window_start": "2025-09-05",
+          "window_end": "2025-09-09",
+          "stock_return_pct": 38.13,
+          "benchmark_return_pct": 0.48,
+          "abnormal_return_pct": 37.65
+        },
+        {
+          "announcement_date": "2025-12-10",
+          "window_start": "2025-12-09",
+          "window_end": "2025-12-11",
+          "stock_return_pct": 36.06,
+          "benchmark_return_pct": 0.88,
+          "abnormal_return_pct": 35.17
+        },
+        {
+          "announcement_date": "2026-03-19",
+          "window_start": "2026-03-18",
+          "window_end": "2026-03-20",
+          "stock_return_pct": 36.36,
+          "benchmark_return_pct": -1.78,
+          "abnormal_return_pct": 38.14
+        },
+        {
+          "announcement_date": "2026-06-04",
+          "window_start": "2026-06-03",
+          "window_end": "2026-06-05",
+          "stock_return_pct": -25.3,
+          "benchmark_return_pct": -2.25,
+          "abnormal_return_pct": -23.05
+        },
+        {
+          "announcement_date": "2026-09-03",
+          "window_start": "2026-09-02",
+          "window_end": "2026-09-04",
+          "stock_return_pct": -9.35,
+          "benchmark_return_pct": 0.68,
+          "abnormal_return_pct": -10.03
+        }
+      ]
+    },
+    "rocket-lab-rklb": {
+      "symbol": "RKLB",
+      "benchmark": "^GSPC",
+      "source": "Rocket Lab IR の決算発表／日程告知、SEC 8-K 添付資料",
+      "status": "AVAILABLE",
+      "event_count": 5,
+      "max_up_pct": 24.14,
+      "max_down_pct": -3.03,
+      "median_abs_pct": 3.03,
+      "up_count": 2,
+      "down_count": 3,
+      "events": [
+        {
+          "announcement_date": "2025-11-10",
+          "window_start": "2025-11-07",
+          "window_end": "2025-11-11",
+          "stock_return_pct": -0.77,
+          "benchmark_return_pct": 1.75,
+          "abnormal_return_pct": -2.53
+        },
+        {
+          "announcement_date": "2026-02-26",
+          "window_start": "2026-02-25",
+          "window_end": "2026-02-27",
+          "stock_return_pct": -1.57,
+          "benchmark_return_pct": -0.97,
+          "abnormal_return_pct": -0.6
+        },
+        {
+          "announcement_date": "2026-05-07",
+          "window_start": "2026-05-06",
+          "window_end": "2026-05-08",
+          "stock_return_pct": 24.6,
+          "benchmark_return_pct": 0.46,
+          "abnormal_return_pct": 24.14
+        },
+        {
+          "announcement_date": "2026-08-10",
+          "window_start": "2026-08-07",
+          "window_end": "2026-08-11",
+          "stock_return_pct": -3.4,
+          "benchmark_return_pct": -0.38,
+          "abnormal_return_pct": -3.03
+        },
+        {
+          "announcement_date": "2026-11-09",
+          "window_start": "2026-11-06",
+          "window_end": "2026-11-10",
+          "stock_return_pct": 18.16,
+          "benchmark_return_pct": 1.95,
+          "abnormal_return_pct": 16.21
+        }
+      ]
+    },
+    "coreweave-crwv": {
+      "symbol": "CRWV",
+      "benchmark": "^GSPC",
+      "source": "CoreWeave IR・Business Wire の日程告知と決算発表",
+      "status": "INSUFFICIENT",
+      "event_count": 3,
+      "max_up_pct": null,
+      "max_down_pct": null,
+      "median_abs_pct": null,
+      "up_count": 1,
+      "down_count": 2,
+      "events": [
+        {
+          "announcement_date": "2025-11-10",
+          "window_start": "2025-11-07",
+          "window_end": "2025-11-11",
+          "stock_return_pct": -15.02,
+          "benchmark_return_pct": 1.75,
+          "abnormal_return_pct": -16.77
+        },
+        {
+          "announcement_date": "2026-05-07",
+          "window_start": "2026-05-06",
+          "window_end": "2026-05-08",
+          "stock_return_pct": -17.27,
+          "benchmark_return_pct": 0.46,
+          "abnormal_return_pct": -17.73
+        },
+        {
+          "announcement_date": "2026-08-11",
+          "window_start": "2026-08-10",
+          "window_end": "2026-08-12",
+          "stock_return_pct": 22.16,
+          "benchmark_return_pct": -0.06,
+          "abnormal_return_pct": 22.22
+        }
+      ]
+    },
+    "credo-crdo": {
+      "symbol": "CRDO",
+      "benchmark": "^GSPC",
+      "source": "Credo の決算発表・電話会議告知（Business Wire）",
+      "status": "AVAILABLE",
+      "event_count": 6,
+      "max_up_pct": 6.48,
+      "max_down_pct": -26.7,
+      "median_abs_pct": 6.7,
+      "up_count": 2,
+      "down_count": 4,
+      "events": [
+        {
+          "announcement_date": "2025-09-03",
+          "window_start": "2025-09-02",
+          "window_end": "2025-09-04",
+          "stock_return_pct": 7.83,
+          "benchmark_return_pct": 1.35,
+          "abnormal_return_pct": 6.48
+        },
+        {
+          "announcement_date": "2025-12-01",
+          "window_start": "2025-11-28",
+          "window_end": "2025-12-02",
+          "stock_return_pct": 6.1,
+          "benchmark_return_pct": -0.29,
+          "abnormal_return_pct": 6.39
+        },
+        {
+          "announcement_date": "2026-03-02",
+          "window_start": "2026-02-27",
+          "window_end": "2026-03-03",
+          "stock_return_pct": -13.33,
+          "benchmark_return_pct": -0.9,
+          "abnormal_return_pct": -12.43
+        },
+        {
+          "announcement_date": "2026-06-01",
+          "window_start": "2026-05-29",
+          "window_end": "2026-06-02",
+          "stock_return_pct": -2.98,
+          "benchmark_return_pct": 0.39,
+          "abnormal_return_pct": -3.37
+        },
+        {
+          "announcement_date": "2026-09-01",
+          "window_start": "2026-08-31",
+          "window_end": "2026-09-02",
+          "stock_return_pct": -26.96,
+          "benchmark_return_pct": -0.25,
+          "abnormal_return_pct": -26.7
+        },
+        {
+          "announcement_date": "2026-12-01",
+          "window_start": "2026-11-30",
+          "window_end": "2026-12-02",
+          "stock_return_pct": -6.15,
+          "benchmark_return_pct": 0.77,
+          "abnormal_return_pct": -6.92
+        }
+      ]
+    },
+    "redwire-rdw": {
+      "symbol": "RDW",
+      "benchmark": "^GSPC",
+      "source": "Redwire の日程告知（Business Wire）",
+      "status": "AVAILABLE",
+      "event_count": 4,
+      "max_up_pct": 13.15,
+      "max_down_pct": -20.93,
+      "median_abs_pct": 12.39,
+      "up_count": 3,
+      "down_count": 1,
+      "events": [
+        {
+          "announcement_date": "2026-02-25",
+          "window_start": "2026-02-24",
+          "window_end": "2026-02-26",
+          "stock_return_pct": 13.42,
+          "benchmark_return_pct": 0.27,
+          "abnormal_return_pct": 13.15
+        },
+        {
+          "announcement_date": "2026-05-06",
+          "window_start": "2026-05-05",
+          "window_end": "2026-05-07",
+          "stock_return_pct": 5.87,
+          "benchmark_return_pct": 1.07,
+          "abnormal_return_pct": 4.8
+        },
+        {
+          "announcement_date": "2026-08-05",
+          "window_start": "2026-08-04",
+          "window_end": "2026-08-06",
+          "stock_return_pct": 11.29,
+          "benchmark_return_pct": -0.34,
+          "abnormal_return_pct": 11.63
+        },
+        {
+          "announcement_date": "2026-11-04",
+          "window_start": "2026-11-03",
+          "window_end": "2026-11-05",
+          "stock_return_pct": -23.77,
+          "benchmark_return_pct": -2.84,
+          "abnormal_return_pct": -20.93
+        }
+      ]
+    },
+    "zeta-global-zeta": {
+      "symbol": "ZETA",
+      "benchmark": "^GSPC",
+      "source": "Zeta Global の日程告知（Business Wire）",
+      "status": "AVAILABLE",
+      "event_count": 4,
+      "max_up_pct": 18.37,
+      "max_down_pct": 3.12,
+      "median_abs_pct": 14.32,
+      "up_count": 4,
+      "down_count": 0,
+      "events": [
+        {
+          "announcement_date": "2026-02-24",
+          "window_start": "2026-02-23",
+          "window_end": "2026-02-25",
+          "stock_return_pct": 19.16,
+          "benchmark_return_pct": 1.59,
+          "abnormal_return_pct": 17.57
+        },
+        {
+          "announcement_date": "2026-04-30",
+          "window_start": "2026-04-29",
+          "window_end": "2026-05-01",
+          "stock_return_pct": 4.44,
+          "benchmark_return_pct": 1.32,
+          "abnormal_return_pct": 3.12
+        },
+        {
+          "announcement_date": "2026-08-04",
+          "window_start": "2026-08-03",
+          "window_end": "2026-08-05",
+          "stock_return_pct": 19.99,
+          "benchmark_return_pct": 1.62,
+          "abnormal_return_pct": 18.37
+        },
+        {
+          "announcement_date": "2026-11-09",
+          "window_start": "2026-11-06",
+          "window_end": "2026-11-10",
+          "stock_return_pct": 13.02,
+          "benchmark_return_pct": 1.95,
+          "abnormal_return_pct": 11.07
+        }
+      ]
+    },
+    "gorilla-technology-grrr": {
+      "symbol": "GRRR",
+      "benchmark": "^GSPC",
+      "source": "Gorilla Technology の電話会議告知（結果は会議前に公表）",
+      "status": "AVAILABLE",
+      "event_count": 4,
+      "max_up_pct": 7.18,
+      "max_down_pct": -18.2,
+      "median_abs_pct": 4.54,
+      "up_count": 1,
+      "down_count": 3,
+      "events": [
+        {
+          "announcement_date": "2025-08-14",
+          "window_start": "2025-08-13",
+          "window_end": "2025-08-15",
+          "stock_return_pct": -0.74,
+          "benchmark_return_pct": -0.26,
+          "abnormal_return_pct": -0.48
+        },
+        {
+          "announcement_date": "2026-03-02",
+          "window_start": "2026-02-27",
+          "window_end": "2026-03-03",
+          "stock_return_pct": -2.79,
+          "benchmark_return_pct": -0.9,
+          "abnormal_return_pct": -1.89
+        },
+        {
+          "announcement_date": "2026-05-27",
+          "window_start": "2026-05-26",
+          "window_end": "2026-05-28",
+          "stock_return_pct": 7.78,
+          "benchmark_return_pct": 0.59,
+          "abnormal_return_pct": 7.18
+        },
+        {
+          "announcement_date": "2026-11-19",
+          "window_start": "2026-11-18",
+          "window_end": "2026-11-20",
+          "stock_return_pct": -23.84,
+          "benchmark_return_pct": -5.64,
+          "abnormal_return_pct": -18.2
+        }
+      ]
+    },
+    "murata-6981": {
+      "symbol": "6981.T",
+      "benchmark": "^N225",
+      "source": "決算短信（TDnet）と報道",
+      "status": "AVAILABLE",
+      "event_count": 5,
+      "max_up_pct": 13.75,
+      "max_down_pct": -5.54,
+      "median_abs_pct": 6.83,
+      "up_count": 4,
+      "down_count": 1,
+      "events": [
+        {
+          "announcement_date": "2025-10-31",
+          "window_start": "2025-10-30",
+          "window_end": "2025-11-04",
+          "stock_return_pct": 14.09,
+          "benchmark_return_pct": 0.33,
+          "abnormal_return_pct": 13.75
+        },
+        {
+          "announcement_date": "2026-02-02",
+          "window_start": "2026-01-30",
+          "window_end": "2026-02-03",
+          "stock_return_pct": 5.8,
+          "benchmark_return_pct": 2.62,
+          "abnormal_return_pct": 3.18
+        },
+        {
+          "announcement_date": "2026-04-30",
+          "window_start": "2026-04-28",
+          "window_end": "2026-05-01",
+          "stock_return_pct": 6.16,
+          "benchmark_return_pct": -0.67,
+          "abnormal_return_pct": 6.83
+        },
+        {
+          "announcement_date": "2026-07-31",
+          "window_start": "2026-07-30",
+          "window_end": "2026-08-03",
+          "stock_return_pct": 11.61,
+          "benchmark_return_pct": 3.05,
+          "abnormal_return_pct": 8.56
+        },
+        {
+          "announcement_date": "2026-10-30",
+          "window_start": "2026-10-29",
+          "window_end": "2026-11-02",
+          "stock_return_pct": -7.98,
+          "benchmark_return_pct": -2.44,
+          "abnormal_return_pct": -5.54
+        }
+      ]
+    },
+    "kioxia-285a": {
+      "symbol": "285A.T",
+      "benchmark": "^N225",
+      "source": "キオクシアIRカレンダーと報道",
+      "status": "AVAILABLE",
+      "event_count": 4,
+      "max_up_pct": 22.45,
+      "max_down_pct": -22.94,
+      "median_abs_pct": 20.9,
+      "up_count": 2,
+      "down_count": 2,
+      "events": [
+        {
+          "announcement_date": "2025-11-13",
+          "window_start": "2025-11-12",
+          "window_end": "2025-11-14",
+          "stock_return_pct": -24.28,
+          "benchmark_return_pct": -1.34,
+          "abnormal_return_pct": -22.94
+        },
+        {
+          "announcement_date": "2026-02-12",
+          "window_start": "2026-02-10",
+          "window_end": "2026-02-13",
+          "stock_return_pct": 21.23,
+          "benchmark_return_pct": -1.23,
+          "abnormal_return_pct": 22.45
+        },
+        {
+          "announcement_date": "2026-05-15",
+          "window_start": "2026-05-14",
+          "window_end": "2026-05-18",
+          "stock_return_pct": 6.17,
+          "benchmark_return_pct": -2.93,
+          "abnormal_return_pct": 9.1
+        },
+        {
+          "announcement_date": "2026-10-30",
+          "window_start": "2026-10-29",
+          "window_end": "2026-11-02",
+          "stock_return_pct": -21.79,
+          "benchmark_return_pct": -2.44,
+          "abnormal_return_pct": -19.35
+        }
+      ]
+    },
+    "furukawa-electric-5801": {
+      "symbol": "5801.T",
+      "benchmark": "^N225",
+      "source": "決算速報（TDnet配信）と報道",
+      "status": "AVAILABLE",
+      "event_count": 5,
+      "max_up_pct": 42.01,
+      "max_down_pct": -8.44,
+      "median_abs_pct": 8.44,
+      "up_count": 3,
+      "down_count": 2,
+      "events": [
+        {
+          "announcement_date": "2025-11-10",
+          "window_start": "2025-11-07",
+          "window_end": "2025-11-11",
+          "stock_return_pct": -7.31,
+          "benchmark_return_pct": 1.13,
+          "abnormal_return_pct": -8.44
+        },
+        {
+          "announcement_date": "2026-02-09",
+          "window_start": "2026-02-06",
+          "window_end": "2026-02-10",
+          "stock_return_pct": 48.28,
+          "benchmark_return_pct": 6.26,
+          "abnormal_return_pct": 42.01
+        },
+        {
+          "announcement_date": "2026-05-12",
+          "window_start": "2026-05-11",
+          "window_end": "2026-05-13",
+          "stock_return_pct": 33.85,
+          "benchmark_return_pct": 1.37,
+          "abnormal_return_pct": 32.48
+        },
+        {
+          "announcement_date": "2026-08-06",
+          "window_start": "2026-08-05",
+          "window_end": "2026-08-07",
+          "stock_return_pct": -1.61,
+          "benchmark_return_pct": -1.05,
+          "abnormal_return_pct": -0.56
+        },
+        {
+          "announcement_date": "2026-11-09",
+          "window_start": "2026-11-06",
+          "window_end": "2026-11-10",
+          "stock_return_pct": 12.09,
+          "benchmark_return_pct": 5.27,
+          "abnormal_return_pct": 6.83
+        }
+      ]
+    },
+    "sumitomo-electric-5802": {
+      "symbol": "5802.T",
+      "benchmark": "^N225",
+      "source": "決算短信（TDnet）と報道",
+      "status": "AVAILABLE",
+      "event_count": 5,
+      "max_up_pct": 14.06,
+      "max_down_pct": -8.63,
+      "median_abs_pct": 12.01,
+      "up_count": 3,
+      "down_count": 2,
+      "events": [
+        {
+          "announcement_date": "2025-10-31",
+          "window_start": "2025-10-30",
+          "window_end": "2025-11-04",
+          "stock_return_pct": 14.4,
+          "benchmark_return_pct": 0.33,
+          "abnormal_return_pct": 14.06
+        },
+        {
+          "announcement_date": "2026-02-03",
+          "window_start": "2026-02-02",
+          "window_end": "2026-02-04",
+          "stock_return_pct": 15.12,
+          "benchmark_return_pct": 3.11,
+          "abnormal_return_pct": 12.01
+        },
+        {
+          "announcement_date": "2026-05-12",
+          "window_start": "2026-05-11",
+          "window_end": "2026-05-13",
+          "stock_return_pct": 13.96,
+          "benchmark_return_pct": 1.37,
+          "abnormal_return_pct": 12.59
+        },
+        {
+          "announcement_date": "2026-07-31",
+          "window_start": "2026-07-30",
+          "window_end": "2026-08-03",
+          "stock_return_pct": -2.23,
+          "benchmark_return_pct": 3.05,
+          "abnormal_return_pct": -5.28
+        },
+        {
+          "announcement_date": "2026-10-30",
+          "window_start": "2026-10-29",
+          "window_end": "2026-11-02",
+          "stock_return_pct": -11.07,
+          "benchmark_return_pct": -2.44,
+          "abnormal_return_pct": -8.63
+        }
+      ]
+    },
+    "paycloud-4015": {
+      "symbol": "4015.T",
+      "benchmark": "^N225",
+      "source": "決算短信（TDnet）と決算速報",
+      "status": "AVAILABLE",
+      "event_count": 5,
+      "max_up_pct": 7.26,
+      "max_down_pct": -15.03,
+      "median_abs_pct": 4.86,
+      "up_count": 1,
+      "down_count": 4,
+      "events": [
+        {
+          "announcement_date": "2025-10-15",
+          "window_start": "2025-10-14",
+          "window_end": "2025-10-16",
+          "stock_return_pct": -11.97,
+          "benchmark_return_pct": 3.05,
+          "abnormal_return_pct": -15.03
+        },
+        {
+          "announcement_date": "2026-01-14",
+          "window_start": "2026-01-13",
+          "window_end": "2026-01-15",
+          "stock_return_pct": -3.81,
+          "benchmark_return_pct": 1.05,
+          "abnormal_return_pct": -4.86
+        },
+        {
+          "announcement_date": "2026-04-14",
+          "window_start": "2026-04-13",
+          "window_end": "2026-04-15",
+          "stock_return_pct": -0.67,
+          "benchmark_return_pct": 2.89,
+          "abnormal_return_pct": -3.56
+        },
+        {
+          "announcement_date": "2026-07-14",
+          "window_start": "2026-07-13",
+          "window_end": "2026-07-15",
+          "stock_return_pct": 9.51,
+          "benchmark_return_pct": 2.24,
+          "abnormal_return_pct": 7.26
+        },
+        {
+          "announcement_date": "2026-10-15",
+          "window_start": "2026-10-14",
+          "window_end": "2026-10-16",
+          "stock_return_pct": -3.61,
+          "benchmark_return_pct": -3.57,
+          "abnormal_return_pct": -0.04
+        }
+      ]
+    }
+  }
+}

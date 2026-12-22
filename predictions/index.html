@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="決算・承認審査などの材料イベントについて、発表前に出した株価の予想と、発表後の結果を記録しています。">
+  <meta name="theme-color" content="#07100c">
+  <title>材料イベントの予想と結果 | SiM MARKET LAB</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/predictions.css">
+</head>
+<body>
+  <a class="skip-link" href="#board">予想一覧へ移動</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="SiM MARKET LAB トップページ">
+      <span class="brand-mark">S<span>i</span>M</span>
+      <span class="brand-name">MARKET LAB</span>
+    </a>
+    <a class="pred-back" href="../index.html">銘柄一覧に戻る</a>
+  </header>
+
+  <main id="board" class="pred">
+    <section class="pred-head">
+      <h1>材料イベントの予想と結果</h1>
+      <p class="pred-lead">発表の前に出した予想を残し、発表後の値動きと照らし合わせています。</p>
+      <p id="pred-updated" class="pred-updated">予想を読み込んでいます</p>
+    </section>
+
+    <section id="pred-record" class="pred-record" aria-label="これまでの成績"></section>
+
+    <div class="pred-tabs" role="tablist" aria-label="表示を切り替え">
+      <button class="flow-tab is-active" type="button" role="tab" id="tab-upcoming" aria-selected="true" aria-controls="panel-upcoming">予想中 <span id="count-upcoming"></span></button>
+      <button class="flow-tab" type="button" role="tab" id="tab-done" aria-selected="false" aria-controls="panel-done" tabindex="-1">結果が出たもの <span id="count-done"></span></button>
+    </div>
+
+    <section id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming">
+      <ol id="list-upcoming" class="pred-list"></ol>
+    </section>
+    <section id="panel-done" role="tabpanel" aria-labelledby="tab-done" hidden>
+      <ol id="list-done" class="pred-list"></ol>
+    </section>
+
+    <p class="pred-note">帯の見方：赤は「失敗したとき」、緑は「成功したとき」に予想した値動きの幅です。白い印は実際の値動きです。値動きは、発表前の最後の終値から翌営業日の終値までで見ています。</p>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="../index.html">
+      <span class="brand-mark">S<span>i</span>M</span>
+      <span class="brand-name">MARKET LAB</span>
+    </a>
+    <div>
+      <p>予想は情報提供と記録を目的としたもので、売買の推奨や投資助言ではありません。</p>
+      <p>予想は外れることがあります。投資判断はご自身の責任で行ってください。</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/predictions.js" defer></script>
+</body>
+</html>

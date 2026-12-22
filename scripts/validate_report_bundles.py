@@ -67,6 +67,15 @@ def check_bundle(bundle: dict[str, Any], stock: dict[str, Any], signal: dict[str
     overall = bundle.get('catalyst_report', {}).get('overall_priced_in', {})
     if overall.get('quantifiable') and isinstance(overall.get('all_events_excluded_equity_value'), (int, float)) and overall['all_events_excluded_equity_value'] < 0:
         errors.append(f'{stock_id}: negative common-equity failure endpoint must be floored at zero or left unquantified')
+    # Catalyst prices must start from the current price (rule 05 §6), not show a model level.
+    for catalyst in bundle.get('catalyst_report', {}).get('catalysts', []):
+        outcomes = {o.get('label'): o for o in catalyst.get('outcomes', [])}
+        for outcome in outcomes.values():
+            if outcome.get('quantifiable') and not str(outcome.get('method_note', '')).startswith('今の株価起点のイベント後株価'):
+                errors.append(f"{stock_id}: {catalyst.get('id')} {outcome.get('label')} is not an event-adjusted price from the current price; run scripts/rebase_catalyst_impacts.py")
+        good, bad = outcomes.get('SUCCESS', {}), outcomes.get('FAILURE', {})
+        if good.get('quantifiable') and bad.get('quantifiable') and good['price_range'][1] <= bad['price_range'][1]:
+            errors.append(f"{stock_id}: {catalyst.get('id')} success range is not above the failure range")
     claims = bundle.get('claims', [])
     if not any(item.get('classification') == 'MODEL_ESTIMATE' for item in claims):
         errors.append(f'{stock_id}: valuation has no disclosed model-estimate claims')
