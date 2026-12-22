@@ -13,6 +13,7 @@ from generate_eli_lilly_reports import esc, row, bullets, detail, guide_box
 from report_support.bundle_validator import Validator, validate_html
 
 ROOT=Path(__file__).resolve().parents[1]
+INPUT=ROOT/'data/report-inputs/anthropic-20261128.json'
 DATE='2026-11-28'
 
 
@@ -91,7 +92,7 @@ def make_report(c):
 
 
 def main():
-    c=json.loads((ROOT/'data/report-inputs/anthropic-20261128.json').read_text())
+    c=json.loads(INPUT.read_text())
     b,s,dcf_text=make_report(c)
     result=Validator(b).run()
     if result['fail_count'] or result['warn_count']:

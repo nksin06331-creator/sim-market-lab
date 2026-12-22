@@ -68,9 +68,14 @@ CONFIGS=[
 ]
 
 
+def quote_for(cfg):
+    """Frozen Yahoo Finance chart for the analysis date (a later refresh may replace this loader)."""
+    return json.loads((ROOT/'docs/reports/refresh-market-inputs-20261127.json').read_text())[cfg['ticker']]['chart']['result'][0]
+
+
 def build_bundle(cfg):
     spec=importlib.util.spec_from_file_location('reference',M/'10_calculation_reference.py');calc=importlib.util.module_from_spec(spec);spec.loader.exec_module(calc)
-    q=json.loads((ROOT/'docs/reports/refresh-market-inputs-20261127.json').read_text())[cfg['ticker']]['chart']['result'][0];p=q['meta']['regularMarketPrice'];asof=datetime.fromtimestamp(q['meta']['regularMarketTime'],timezone.utc).isoformat();now=datetime.now(timezone.utc).isoformat()
+    q=quote_for(cfg);p=q['meta']['regularMarketPrice'];asof=datetime.fromtimestamp(q['meta']['regularMarketTime'],timezone.utc).isoformat();now=datetime.now(timezone.utc).isoformat()
     sources=[dict(id=id,title=title,publisher=cfg['official']+' / SEC',url=url,published_at=published,accessed_at=now,source_type='FILING' if ('10-Q' in title or '20-F' in title) else 'IR',is_primary=True,supports_claim_ids=[]) for id,title,url,published in cfg['sources']]
     sources.append(dict(id='SQ',title=cfg['ticker']+'日足・基準株価（暫定取得元）',publisher='Yahoo Finance',url=f'https://query1.finance.yahoo.com/v8/finance/chart/{cfg["ticker"]}?range=3mo&interval=1d',published_at=None,accessed_at=now,source_type='MARKET_DATA',is_primary=False,supports_claim_ids=[]))
     claims=[]
