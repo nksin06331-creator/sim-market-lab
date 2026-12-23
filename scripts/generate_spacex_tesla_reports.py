@@ -13,6 +13,7 @@ from report_support.bundle_validator import Validator, calc
 
 ROOT = Path(__file__).resolve().parents[1]
 MATERIALS = ROOT.parent / 'report-generation-materials'
+INPUT=ROOT/'data/report-inputs/spacex-tesla-20261128.json'
 DATE = '2026-11-28'
 HORIZON = '2027-12-31'
 REFS = ['S1','S2']
@@ -148,7 +149,7 @@ def render_reports(c,b, enrich=None):
 
 
 def main():
-    configs=json.loads((ROOT/'data/report-inputs/spacex-tesla-20261128.json').read_text())
+    configs=json.loads(INPUT.read_text())
     integrations={}
     for c in configs:
         b,s=make_bundle(c)
@@ -166,7 +167,7 @@ def main():
         c,b,s,_=integrations[stock['id']]
         for report in stock['reports'].values():report['available']=True
         stock['reportAsOf']=DATE;stock['reportRevision']=s['reportRevision'];signals['signals'][stock['id']]=s
-        (ROOT/'docs/reports'/f'{stock["id"]}.md').write_text('# '+c['name']+' 出典・分析記録\n\n分析基準日 '+DATE+'。最新決算は2026年3Q。\n\n'+ '\n\n'.join(x['id']+' '+x['title']+'\n'+x['url'] for x in b['sources'])+'\n\n再生成: `python scripts/generate_spacex_tesla_reports.py`\n\n前提は `data/report-inputs/spacex-tesla-20261128.json`。株式は証券別TSMではなく明示した近似、将来売上・倍率・確率は当方仮定。独立DCF・同業倍率・市場コンセンサスは未検証。\n',encoding='utf-8')
+        (ROOT/'docs/reports'/f'{stock["id"]}.md').write_text('# '+c['name']+' 出典・分析記録\n\n分析基準日 '+DATE+'。最新決算は2026年3Q。\n\n'+ '\n\n'.join(x['id']+' '+x['title']+'\n'+x['url'] for x in b['sources'])+'\n\n再生成: `python scripts/generate_spacex_tesla_reports.py`\n\n前提は `'+str(INPUT.relative_to(ROOT))+'`。株式は証券別TSMではなく明示した近似、将来売上・倍率・確率は当方仮定。独立DCF・同業倍率・市場コンセンサスは未検証。\n',encoding='utf-8')
         print(c['ticker'], 'prices:', [round(x['price'],2) for x in b['scenario']['cases']], 'signal:',s['position'],s['zone'])
     signals['updatedAt']=datetime.now(timezone.utc).isoformat()
     (ROOT/'data/stocks.json').write_text(json.dumps(stocks,ensure_ascii=False,indent=2)+'\n')

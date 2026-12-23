@@ -7,17 +7,17 @@
     "exchange": "NYSE",
     "currency": "USD",
     "fiscal_year_end": "12-31",
-    "valuation_date": "2026-11-27",
-    "source_cutoff": "2026-11-27T05:36:28.578156+00:00",
-    "generated_at": "2026-11-27T05:36:28.578156+00:00",
-    "price": 1392.22,
-    "price_as_of": "2026-11-25T21:02:16+00:00",
+    "valuation_date": "2026-12-22",
+    "source_cutoff": "2026-12-22T15:07:02.505614+00:00",
+    "generated_at": "2026-12-22T15:07:02.505614+00:00",
+    "price": 1314.47,
+    "price_as_of": "2026-12-21T21:00:00+00:00",
     "benchmark": "S&P 500"
   },
   "capital_structure": {
     "basic_shares": 890745031,
     "diluted_shares": 892245031,
-    "market_cap": 1242201377058.82,
+    "market_cap": 1172829325898.57,
     "cash": 4885000000.0,
     "liquid_securities": 0,
     "restricted_cash": 0,
@@ -122,12 +122,13 @@
     },
     {
       "id": "PRODUCT",
-      "statement": "MounjaroとZepboundは同一成分tirzepatideのブランド。Foundayo（orforglipron）は経口GLP-1。米国肥満症承認・発売は完了しており今後の未達成イベントに数えない。",
+      "statement": "MounjaroとZepboundは同一成分tirzepatideのブランド。Foundayo（orforglipron）は経口GLP-1で、米国では2026年4月に肥満症、12月11日に2型糖尿病の治療薬として承認された。承認済みの適応は今後の未達成イベントに数えない。[S1,S2,S8]",
       "classification": "CONFIRMED",
-      "as_of": "2026-10-31",
+      "as_of": "2026-12-22",
       "source_ids": [
         "S1",
-        "S2"
+        "S2",
+        "S8"
       ],
       "calculation_id": null,
       "confidence": "HIGH"
@@ -146,16 +147,16 @@
     },
     {
       "id": "C2",
-      "statement": "Retatrutideは開発中。会社は肥満症・糖尿病の3相で主要評価項目達成を報告。次の規制申請・審査の確定日は確認できず、承認済みとは扱わない。",
+      "statement": "Retatrutideは開発中で未承認。肥満症・糖尿病の3相で主要評価項目を達成し、Zepboundとの直接比較でも上回った。米国申請は2027年1〜3月の会社予定で、審査期間と承認の可否は未確定。",
       "classification": "CONFIRMED",
-      "as_of": "2026-10-31",
+      "as_of": "2026-12-22",
       "source_ids": [
-        "S1",
-        "S2",
-        "S3"
+        "S7",
+        "S9",
+        "S1"
       ],
       "calculation_id": null,
-      "confidence": "HIGH"
+      "confidence": "MEDIUM"
     },
     {
       "id": "C3",
@@ -182,9 +183,9 @@
     },
     {
       "id": "QUOTE",
-      "statement": "評価基準株価1392.22USD、価格時刻2026-11-25T21:02:16+00:00。11月26日は米国休場のため直近取引は11月25日。",
+      "statement": "評価基準株価1,314.47USD（2026年12月21日の米国終値、2026-12-21T21:00:00+00:00）。",
       "classification": "CONFIRMED",
-      "as_of": "2026-11-25T21:02:16+00:00",
+      "as_of": "2026-12-22",
       "source_ids": [
         "S5"
       ],
@@ -279,39 +280,54 @@
     },
     {
       "id": "SIGNAL",
-      "statement": "総合判定は株価評価45、カタリスト55、企業基盤リスク45の加重平均47.5。株価評価は利益・倍率のモデル不確実性、材料55は販売拡大と12月Innovation Dayでの期待差、企業45は黒字・営業CFと主力薬集中・借入を根拠に置く主観評価。旧値の自動据置ではなく、最新3Q・11月公式予定・株価を再確認し再評価した。",
+      "statement": "総合判定は株価評価30.0、カタリスト55、企業基盤リスク45の加重平均38.5。株価評価は12月21日終値を悲観〜標準の間の位置で換算。材料55はFoundayoの適応拡大とretatrutideの申請を、企業45は黒字・営業CFと主力薬集中・借入を根拠とする主観評価。",
       "classification": "MODEL_ESTIMATE",
-      "as_of": "2026-11-27",
+      "as_of": "2026-12-22",
       "source_ids": [
         "S1",
         "S2",
-        "S3",
-        "S4"
+        "S5",
+        "S8",
+        "S9"
       ],
-      "calculation_id": "45*.60+55*.25+45*.15",
-      "confidence": "LOW"
-    },
-    {
-      "id": "QUOTE_STATS",
-      "statement": "LLYの52週高値1475.25、安値850.51USD。20営業日価格リターン8.07%。比較指数の新規取得は本3社更新では未実施のため相対値を新たに主張しない。これらを総合判定へ使わない。",
-      "classification": "MODEL_ESTIMATE",
-      "as_of": "2026-11-25T21:02:16+00:00",
-      "source_ids": [
-        "S5"
-      ],
-      "calculation_id": "100*(close_t/close_tminus20-1);excess=LLY-SP500",
+      "calculation_id": "signal_methodology_v1",
       "confidence": "MEDIUM"
     },
     {
-      "id": "INNOVATION",
-      "statement": "会社は2026年12月7日9～13時（米東部時間）にInnovation Day開催を予定。R&D戦略と資本配分を説明する。新データの内容・売上効果は未確定で、開催自体を承認や成功と扱わない。",
-      "classification": "COMPANY_GUIDANCE",
-      "as_of": "2026-11-23",
+      "id": "QUOTE_STATS",
+      "statement": "LLYの52週高値1,475.25USD、安値850.51USD（2026-12-21までの日足）。20営業日の株価リターン-2.4%。これらは参考情報で、総合判定には使わない。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-22",
       "source_ids": [
-        "S7"
+        "S5"
       ],
       "calculation_id": null,
       "confidence": "HIGH"
+    },
+    {
+      "id": "INNOVATION",
+      "statement": "12月7日のInnovation Dayで、retatrutideは肥満症の直接比較試験（80週）で体重減少25.7%と、Zepboundの20.3%を上回ったと報じられた。吐き気・下痢などの副作用はZepboundより多い。会社は米国の承認申請を2027年1〜3月に予定。申請は承認を意味しない。",
+      "classification": "CONFIRMED",
+      "as_of": "2026-12-22",
+      "source_ids": [
+        "S7",
+        "S9"
+      ],
+      "calculation_id": null,
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "REFRESH",
+      "statement": "12月11日のFoundayo 2型糖尿病承認と、12月7日のInnovation Dayの内容を反映し、12月21日の米国終値で株価評価を更新した。2027年の利益・倍率・確率は前回と同じで、今回のニュースは標準シナリオの範囲内と判断した。",
+      "classification": "MODEL_ESTIMATE",
+      "as_of": "2026-12-22",
+      "source_ids": [
+        "S8",
+        "S9",
+        "S5"
+      ],
+      "calculation_id": "rebase_price_only",
+      "confidence": "MEDIUM"
     }
   ],
   "sources": [
@@ -321,7 +337,7 @@
       "publisher": "Eli Lilly and Company / SEC",
       "url": "https://investor.lilly.com/static-files/ef6bbff3-8d3c-4ca0-a5e9-1e49403f031e",
       "published_at": "2026-10-29",
-      "accessed_at": "2026-11-27T05:36:28.578156+00:00",
+      "accessed_at": "2026-12-22T15:07:02.505614+00:00",
       "source_type": "IR",
       "is_primary": true,
       "supports_claim_ids": [
@@ -347,7 +363,7 @@
       "publisher": "Eli Lilly and Company / SEC",
       "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm",
       "published_at": "2026-10-29",
-      "accessed_at": "2026-11-27T05:36:28.578156+00:00",
+      "accessed_at": "2026-12-22T15:07:02.505614+00:00",
       "source_type": "FILING",
       "is_primary": true,
       "supports_claim_ids": [
@@ -356,7 +372,6 @@
         "SHARES",
         "PRODUCT",
         "C1",
-        "C2",
         "C3",
         "MODEL",
         "DILUTION",
@@ -372,16 +387,14 @@
       "publisher": "Eli Lilly and Company / SEC",
       "url": "https://investor.lilly.com/static-files/4580c401-611c-406b-8964-88cb8d887bd4",
       "published_at": "2026-10-29",
-      "accessed_at": "2026-11-27T05:36:28.578156+00:00",
+      "accessed_at": "2026-12-22T15:07:02.505614+00:00",
       "source_type": "IR",
       "is_primary": true,
       "supports_claim_ids": [
         "C1",
-        "C2",
         "C3",
         "EVENT_MODEL",
-        "OVERALL",
-        "SIGNAL"
+        "OVERALL"
       ]
     },
     {
@@ -390,7 +403,7 @@
       "publisher": "Eli Lilly and Company / SEC",
       "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm",
       "published_at": "2026-02-12",
-      "accessed_at": "2026-11-27T05:36:28.578156+00:00",
+      "accessed_at": "2026-12-22T15:07:02.505614+00:00",
       "source_type": "FILING",
       "is_primary": true,
       "supports_claim_ids": [
@@ -398,8 +411,7 @@
         "SHARES",
         "COMPETITION",
         "DILUTION",
-        "RISK",
-        "SIGNAL"
+        "RISK"
       ]
     },
     {
@@ -408,13 +420,15 @@
       "publisher": "Yahoo Finance",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/LLY?range=3mo&interval=1d",
       "published_at": null,
-      "accessed_at": "2026-11-27T05:36:28.578156+00:00",
+      "accessed_at": "2026-12-22T15:07:02.505614+00:00",
       "source_type": "MARKET_DATA",
       "is_primary": false,
       "supports_claim_ids": [
         "QUOTE",
         "MULTIPLE",
-        "QUOTE_STATS"
+        "SIGNAL",
+        "QUOTE_STATS",
+        "REFRESH"
       ]
     },
     {
@@ -423,7 +437,7 @@
       "publisher": "Yahoo Finance",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=3mo&interval=1d",
       "published_at": null,
-      "accessed_at": "2026-11-27T05:36:28.578156+00:00",
+      "accessed_at": "2026-12-22T15:07:02.505614+00:00",
       "source_type": "MARKET_DATA",
       "is_primary": false,
       "supports_claim_ids": []
@@ -434,11 +448,43 @@
       "publisher": "Eli Lilly and Company",
       "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-host-innovation-day-2026",
       "published_at": "2026-11-23",
-      "accessed_at": "2026-11-27T05:36:28.578156+00:00",
+      "accessed_at": "2026-12-22T15:07:02.505614+00:00",
       "source_type": "IR",
       "is_primary": true,
       "supports_claim_ids": [
+        "C2",
         "INNOVATION"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "FDA、Foundayoを2型糖尿病の治療薬として承認（会社発表）",
+      "publisher": "Eli Lilly and Company",
+      "url": "https://investor.lilly.com/node/55426",
+      "published_at": "2026-12-11",
+      "accessed_at": "2026-12-22T15:07:02.505687+00:00",
+      "source_type": "IR",
+      "is_primary": true,
+      "supports_claim_ids": [
+        "PRODUCT",
+        "SIGNAL",
+        "REFRESH"
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Innovation Dayでのretatrutideの直接比較データと申請時期（Fierce Biotech）",
+      "publisher": "Fierce Biotech",
+      "url": "https://www.fiercebiotech.com/biotech/lilly-eyes-durable-growth-obesity-pipeline-builds-mammoth-wins",
+      "published_at": "2026-12-07",
+      "accessed_at": "2026-12-22T15:07:02.505713+00:00",
+      "source_type": "NEWS",
+      "is_primary": false,
+      "supports_claim_ids": [
+        "C2",
+        "SIGNAL",
+        "INNOVATION",
+        "REFRESH"
       ]
     }
   ],
@@ -550,13 +596,13 @@
     ],
     "computed": {
       "expected_price": 1576.9515514824348,
-      "expected_delta_pct": 13.26884770240584,
-      "raw_band_position_pct": 33.0031902229051,
-      "display_band_position_pct": 33.0031902229051,
-      "endpoint_rr": 2.030010108859031,
-      "market_score": 33,
+      "expected_delta_pct": 19.968622447255147,
+      "raw_band_position_pct": 26.91618334398696,
+      "display_band_position_pct": 26.91618334398696,
+      "endpoint_rr": 2.7152369904011615,
+      "market_score": 27,
       "own_score": 47,
-      "supplemental_score": 56
+      "supplemental_score": 63
     },
     "risk_class": "MEDIUM",
     "risk_reasons": [
@@ -597,23 +643,23 @@
     "catalysts": [
       {
         "id": "C2",
-        "title": "Innovation Dayの研究開発・資本配分説明",
-        "category": "R_AND_D",
-        "status": "SCHEDULED",
+        "title": "retatrutideの米国申請と審査",
+        "category": "REGULATORY",
+        "status": "WINDOWED",
         "importance": 4,
         "date": {
-          "display_text": "2026年12月7日9～13時（米東部時間）",
-          "start_date": "2026-12-07",
-          "end_date": "2026-12-07",
-          "precision": "EXACT",
+          "display_text": "2027年1〜3月に申請予定（会社予定）",
+          "start_date": "2027-01-01",
+          "end_date": "2027-03-31",
+          "precision": "QUARTER",
           "basis": "COMPANY_GUIDANCE",
-          "confidence": "HIGH",
+          "confidence": "MEDIUM",
           "timezone": "America/New_York",
           "source_ids": [
-            "S7"
+            "S9"
           ]
         },
-        "plain_language": "会社は2026年12月7日9～13時（米東部時間）にInnovation Day開催を予定。R&D戦略と資本配分を説明する。新データの内容・売上効果は未確定で、開催自体を承認や成功と扱わない。",
+        "plain_language": "次世代の肥満症薬retatrutideの米国申請（2027年1〜3月の会社予定）と、その後の審査。Zepboundを上回る体重減少と、副作用の多さの両面が審査と処方の広がりを左右する。",
         "mechanism": [
           "製品需要・保険採用・規制・供給の変化",
           "2027年の数量・実現価格・費用・成長期待",
@@ -628,15 +674,15 @@
             "direction": "UP",
             "quantifiable": true,
             "price_range": [
-              1489.0543862931527,
-              1585.8887725863053
+              1411.3043862931527,
+              1508.1387725863053
             ],
             "price_change_pct_range": [
-              6.9553939961466416,
-              13.910787992293262
+              7.366800786107919,
+              14.733601572215814
             ],
             "probability": null,
-            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,392.22に、当方モデルの条件付き価値$1,641.12〜$1,737.65と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり+$96.83〜+$193.67）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上120～120十億USD、純利益率36～36%、PER34～36倍、株式895百万株。短期の反応予測ではない。",
+            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,314.47に、当方モデルの条件付き価値$1,641.12〜$1,737.65と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり+$96.83〜+$193.67）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上120～120十億USD、純利益率36～36%、PER34～36倍、株式895百万株。短期の反応予測ではない。",
             "quantification_attempts": [
               {
                 "method": "ENTERPRISE_VALUE_DELTA",
@@ -674,15 +720,15 @@
             "direction": "DOWN",
             "quantifiable": true,
             "price_range": [
-              1295.3856137068472,
-              1392.22
+              1217.6356137068472,
+              1314.47
             ],
             "price_change_pct_range": [
-              -6.955393996146652,
+              -7.36680078610793,
               0.0
             ],
             "probability": null,
-            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,392.22に、当方モデルの条件付き価値$1,448.04〜$1,544.58と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり-$96.83〜+$0.00）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上120～120十億USD、純利益率36～36%、PER30～32倍、株式895百万株。短期の反応予測ではない。",
+            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,314.47に、当方モデルの条件付き価値$1,448.04〜$1,544.58と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり-$96.83〜+$0.00）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上120～120十億USD、純利益率36～36%、PER30～32倍、株式895百万株。短期の反応予測ではない。",
             "quantification_attempts": [
               {
                 "method": "ENTERPRISE_VALUE_DELTA",
@@ -720,15 +766,15 @@
             "direction": "DOWN",
             "quantifiable": true,
             "price_range": [
-              1101.7168411205419,
-              1198.5512274136945
+              1023.9668411205419,
+              1120.8012274136945
             ],
             "price_change_pct_range": [
-              -20.866181988439912,
-              -13.910787992293283
+              -22.100402358323745,
+              -14.733601572215838
             ],
             "probability": null,
-            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,392.22に、当方モデルの条件付き価値$1,254.97〜$1,351.51と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり-$290.50〜-$193.67）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上120～120十億USD、純利益率36～36%、PER26～28倍、株式895百万株。短期の反応予測ではない。",
+            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,314.47に、当方モデルの条件付き価値$1,254.97〜$1,351.51と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり-$290.50〜-$193.67）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上120～120十億USD、純利益率36～36%、PER26～28倍、株式895百万株。短期の反応予測ではない。",
             "quantification_attempts": [
               {
                 "method": "ENTERPRISE_VALUE_DELTA",
@@ -792,23 +838,24 @@
         "dependencies": [],
         "dependency_group_id": "G1",
         "leading_indicators": [
-          "製品別売上と実現価格",
-          "治験の主要評価項目と安全性",
-          "製造稼働・粗利率"
+          "申請の受理と審査期間",
+          "副作用による中止率",
+          "保険者の評価"
         ],
         "sell_the_news_risk": "好材料でもモデルの標準条件を上回らない場合、期待差で価格が下がり得る。固定の下落率は置かない。",
         "financing_risk": "黒字・営業CF創出企業だが大型投資と買収で借入増。新規増資なしの仮定は条件変更時に見直す。",
         "update_triggers": [
-          "製品別業績・会社予想の更新",
-          "公式な申請・審査・安全性情報",
-          "工場稼働・資本支出計画の変更"
+          "申請受理・審査日程の公表",
+          "安全性情報",
+          "追加の3相データ"
         ],
         "source_ids": [
+          "S9",
           "S7",
-          "S1",
-          "S2"
+          "S1"
         ],
         "claim_ids": [
+          "C2",
           "INNOVATION",
           "EVENT_MODEL"
         ]
@@ -833,7 +880,7 @@
             "S3"
           ]
         },
-        "plain_language": "Foundayoの販売拡大、Mounjaro・Zepboundの保険アクセス拡大が進行中。MedicareのGLP-1 Bridgeは2026年7月～2027年12月。患者数の拡大とネット価格低下を同時に検証する。",
+        "plain_language": "Foundayoの販売拡大、Mounjaro・Zepboundの保険アクセス拡大が進行中。MedicareのGLP-1 Bridgeは2026年7月～2027年12月。患者数の拡大とネット価格低下を同時に検証する。 12月11日に2型糖尿病の承認も得て、Foundayoの対象患者が広がった。",
         "mechanism": [
           "製品需要・保険採用・規制・供給の変化",
           "2027年の数量・実現価格・費用・成長期待",
@@ -848,15 +895,15 @@
             "direction": "UP",
             "quantifiable": true,
             "price_range": [
-              1501.6069919237466,
-              1731.1403520260344
+              1423.8569919237466,
+              1653.3903520260344
             ],
             "price_change_pct_range": [
-              7.857019143795263,
-              24.343878986513225
+              8.321756443566342,
+              25.783802751377706
             ],
             "probability": null,
-            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,392.22に、当方モデルの条件付き価値$1,653.63〜$1,882.46と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり+$109.39〜+$338.92）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上125～135十億USD、純利益率37～39%、PER32～32倍、株式895百万株。短期の反応予測ではない。",
+            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,314.47に、当方モデルの条件付き価値$1,653.63〜$1,882.46と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり+$109.39〜+$338.92）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上125～135十億USD、純利益率37～39%、PER32～32倍、株式895百万株。短期の反応予測ではない。",
             "quantification_attempts": [
               {
                 "method": "ENTERPRISE_VALUE_DELTA",
@@ -894,15 +941,15 @@
             "direction": "MIXED",
             "quantifiable": true,
             "price_range": [
-              1286.4194668278515,
-              1501.6069919237466
+              1208.6694668278512,
+              1423.8569919237466
             ],
             "price_change_pct_range": [
-              -7.599411958752822,
-              7.857019143795263
+              -8.048911970006834,
+              8.321756443566342
             ],
             "probability": null,
-            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,392.22に、当方モデルの条件付き価値$1,439.11〜$1,653.63と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり-$105.80〜+$109.39）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上115～125十億USD、純利益率35～37%、PER32～32倍、株式895百万株。短期の反応予測ではない。",
+            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,314.47に、当方モデルの条件付き価値$1,439.11〜$1,653.63と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり-$105.80〜+$109.39）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上115～125十億USD、純利益率35～37%、PER32～32倍、株式895百万株。短期の反応予測ではない。",
             "quantification_attempts": [
               {
                 "method": "ENTERPRISE_VALUE_DELTA",
@@ -940,15 +987,15 @@
             "direction": "DOWN",
             "quantifiable": true,
             "price_range": [
-              1047.9199598465682,
-              1245.1751911844717
+              970.1699598465682,
+              1167.4251911844717
             ],
             "price_change_pct_range": [
-              -24.73028976407693,
-              -10.561894586741193
+              -26.193069461717034,
+              -11.186623415941654
             ],
             "probability": null,
-            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,392.22に、当方モデルの条件付き価値$1,201.34〜$1,397.99と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり-$344.30〜-$147.04）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上105～115十億USD、純利益率32～34%、PER32～32倍、株式895百万株。短期の反応予測ではない。",
+            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,314.47に、当方モデルの条件付き価値$1,201.34〜$1,397.99と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり-$344.30〜-$147.04）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上105～115十億USD、純利益率32～34%、PER32～32倍、株式895百万株。短期の反応予測ではない。",
             "quantification_attempts": [
               {
                 "method": "ENTERPRISE_VALUE_DELTA",
@@ -1026,7 +1073,8 @@
         "source_ids": [
           "S1",
           "S2",
-          "S3"
+          "S3",
+          "S8"
         ],
         "claim_ids": [
           "C1",
@@ -1069,15 +1117,15 @@
             "direction": "UP",
             "quantifiable": true,
             "price_range": [
-              1435.257505019179,
-              1521.332515057537
+              1357.507505019179,
+              1443.582515057537
             ],
             "price_change_pct_range": [
-              3.091286220509626,
-              9.273858661528855
+              3.2741336827146306,
+              9.822401048143892
             ],
             "probability": null,
-            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,392.22に、当方モデルの条件付き価値$1,587.49〜$1,673.30と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり+$43.04〜+$129.11）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上120～120十億USD、純利益率37～39%、PER32～32倍、株式895百万株。短期の反応予測ではない。",
+            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,314.47に、当方モデルの条件付き価値$1,587.49〜$1,673.30と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり+$43.04〜+$129.11）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上120～120十億USD、純利益率37～39%、PER32～32倍、株式895百万株。短期の反応予測ではない。",
             "quantification_attempts": [
               {
                 "method": "ENTERPRISE_VALUE_DELTA",
@@ -1115,15 +1163,15 @@
             "direction": "DOWN",
             "quantifiable": true,
             "price_range": [
-              1349.1824949808208,
-              1392.22
+              1271.4324949808208,
+              1314.47
             ],
             "price_change_pct_range": [
-              -3.091286220509637,
+              -3.2741336827146417,
               0.0
             ],
             "probability": null,
-            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,392.22に、当方モデルの条件付き価値$1,501.68〜$1,544.58と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり-$43.04〜+$0.00）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上120～120十億USD、純利益率35～36%、PER32～32倍、株式895百万株。短期の反応予測ではない。",
+            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,314.47に、当方モデルの条件付き価値$1,501.68〜$1,544.58と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり-$43.04〜+$0.00）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上120～120十億USD、純利益率35～36%、PER32～32倍、株式895百万株。短期の反応予測ではない。",
             "quantification_attempts": [
               {
                 "method": "ENTERPRISE_VALUE_DELTA",
@@ -1161,15 +1209,15 @@
             "direction": "DOWN",
             "quantifiable": true,
             "price_range": [
-              1220.0699799232839,
-              1306.144989961642
+              1142.3199799232839,
+              1228.394989961642
             ],
             "price_change_pct_range": [
-              -12.365144882038482,
-              -6.1825724410192295
+              -13.096534730858533,
+              -6.548267365429261
             ],
             "probability": null,
-            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,392.22に、当方モデルの条件付き価値$1,372.96〜$1,458.77と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり-$172.15〜-$86.08）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上120～120十億USD、純利益率32～34%、PER32～32倍、株式895百万株。短期の反応予測ではない。",
+            "method_note": "今の株価起点のイベント後株価（05 §6）：今の株価$1,314.47に、当方モデルの条件付き価値$1,372.96〜$1,458.77と標準シナリオ$1,544.58の差を、将来株式895,000,000株から現在株式892,245,031株へ換算して加算（1株あたり-$172.15〜-$86.08）。評価倍率は変えないため、発表直後の実際の値動きより小さく出やすい。条件付き価値の計算入力：このレポートの条件付き試算。2027年売上120～120十億USD、純利益率32～34%、PER32～32倍、株式895百万株。短期の反応予測ではない。",
             "quantification_attempts": [
               {
                 "method": "ENTERPRISE_VALUE_DELTA",
@@ -1271,10 +1319,10 @@
     "overall_priced_in": {
       "quantifiable": true,
       "percent_range": [
-        22.703520278486387,
-        42.70352027848639
+        16.54860490627008,
+        36.54860490627008
       ],
-      "raw_implied_pct": 32.70352027848639,
+      "raw_implied_pct": 26.54860490627008,
       "all_events_excluded_equity_value": 873600000000.0,
       "included_group_ids": [
         "G1"
@@ -1314,7 +1362,7 @@
     "status": "WARN",
     "fail_count": 0,
     "warn_count": 3,
-    "generated_at": "2026-11-27T05:36:28.578156+00:00",
+    "generated_at": "2026-12-22T15:07:02.505614+00:00",
     "messages": [
       "時点希薄化株式数は信託・潜在株を明示して推定。",
       "2027年利益・PER・確率・個別価格レンジは当方仮定で確度が低い。",

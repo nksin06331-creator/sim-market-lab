@@ -1,259 +1,259 @@
 {
   "schemaVersion": 1,
   "method": "three-report-weighted-synthesis-v1",
-  "updatedAt": "2026-12-10T04:41:35.929161+00:00",
+  "updatedAt": "2026-12-22T15:16:50.366570+00:00",
   "signals": {
     "kioxia-285a": {
-      "position": 42.0,
+      "position": 46.2,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 26.6,
+        "valuation": 33.6,
         "catalysts": 65,
         "businessRisk": 65
       },
-      "reportRevision": "kioxia-285a-2026-11-27-v2",
-      "summary": "最新半期開示を反映。正常化利益の条件付き評価と、3材料・財務リスクを総合して中立。分割後株式基準。"
+      "reportRevision": "kioxia-285a-2026-12-22-v1",
+      "summary": "正常化利益×PERの条件付き評価。12月の最大2.2兆円・4億株の自社株買い枠は、取得株を米国ADSの売出しに使う予定で株式数の減少が確定しないため、シナリオの株式数は据え置いた。メモリ市況と大規模投資の不確実性を総合。会社の成功確率や売買推奨ではない。"
     },
     "rocket-lab-rklb": {
-      "position": 58.0,
+      "position": 57.1,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 50,
-        "catalysts": 70,
-        "businessRisk": 70
+        "valuation": 51.9,
+        "catalysts": 65.0,
+        "businessRisk": 65.0
       },
-      "reportRevision": "rocket-lab-rklb-2026-11-27-v2",
-      "summary": "Neutronの初回目標を2027年以降へ修正。強い受注残を評価するが買収・開発・株式増と高倍率依存を考慮した中立。"
+      "reportRevision": "rocket-lab-rklb-2026-12-22-v1",
+      "summary": "Iridium買収の完了で事業範囲を通信事業込みへそろえた。Neutronの初回は2027年以降。強い受注残と通信の現金収入を評価するが、統合・開発・借入と高い倍率への依存を考慮。 12月17日のIridium買収完了を反映し、悲観ケースを買収後の事業範囲へ置き換えた。買収の不確実性が解消し材料を70→65、通信事業の現金収入と借入を差し引きして企業を70→65とした。"
     },
     "redwire-rdw": {
-      "position": 42.8,
+      "position": 38.4,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 30,
-        "catalysts": 60,
-        "businessRisk": 65
+        "valuation": 22.7,
+        "catalysts": 60.0,
+        "businessRisk": 65.0
       },
-      "reportRevision": "redwire-rdw-2026-11-27-v2",
-      "summary": "現金余力と受注残を評価するが、赤字・固定価格契約・統合と増資後株式数を反映した中立。"
+      "reportRevision": "redwire-rdw-2026-12-22-v1",
+      "summary": "現金余力と受注残を評価するが、赤字・固定価格契約・統合と増資後株式数を反映した中立。 11月27日以降の会社開示による前提の変更はなく、株価の変化だけを反映した。"
     },
     "paycloud-4015": {
-      "position": 52.0,
+      "position": 37.6,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 43,
+        "valuation": 19.0,
         "catalysts": 60,
         "businessRisk": 75
       },
-      "reportRevision": "paycloud-4015-2026-11-27-v2",
-      "summary": "最新公式開示で3レポートを再評価。11月18日開示ではバリューデザインの別サーバーからコード情報最大約3.1万件が流出、個人情報には該当せず、11月16日に無効化。再点検・顧客対応と業績影響は調査中。別件のアララメッセージ事故と混同しない。信用・補償・費用・解約の影響額は未確認でゼロと置かない。"
+      "reportRevision": "paycloud-4015-2026-12-22-v2",
+      "summary": "最新公式開示で3レポートを再評価。11月18日開示ではバリューデザインの別サーバーからコード情報最大約3.1万件が流出、個人情報には該当せず、11月16日に無効化。再点検・顧客対応と業績影響は調査中。別件のアララメッセージ事故と混同しない。信用・補償・費用・解約の影響額は未確認でゼロと置かない。 12月4日、子会社アララのメール配信サービス「アララメッセージ」への不正アクセスについて調査結果と再発防止策を公表。原因はサーバーのSQLインジェクションの脆弱性で、11月時点の発表では約8,100万件のメールアドレス等が持ち出された。サービスは停止中で再開時期は未定。業績への影響額は未公表。 12月4日のアララメッセージ不正アクセスの調査結果を反映。業績影響額は未公表のため前提は据え置いた。"
     },
     "sumitomo-electric-5802": {
-      "position": 34.3,
+      "position": 41.0,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 24.3,
+        "valuation": 35.4,
         "catalysts": 55,
         "businessRisk": 40
       },
-      "reportRevision": "sumitomo-electric-5802-2026-11-27-v2",
-      "summary": "最新半期開示を反映。正常化利益の条件付き評価と、3材料・財務リスクを総合して中立。分割後株式基準。"
+      "reportRevision": "sumitomo-electric-5802-2026-12-22-v1",
+      "summary": "正常化利益×PERの条件付き評価。光製品の伸びと電力・自動車の利益、中計の還元を総合。前回から新しい会社開示はなく、株価の変化だけを反映した。会社の成功確率や売買推奨ではない。"
     },
     "abcellera-abcl": {
-      "position": 83.2,
+      "position": 89.2,
       "zone": "買われすぎ",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 90.0,
+        "valuation": 100.0,
         "catalysts": 75.0,
         "businessRisk": 70.0
       },
-      "reportRevision": "abcellera-abcl-2026-11-27-v2",
-      "summary": "11月9日3Q・最新株式/資金を確認。ABCL575は第1相以降開発しない方針で価値加算せず、ABCL635の後期開発と資産rNPV・希薄化を再評価。"
+      "reportRevision": "abcellera-abcl-2026-12-22-v1",
+      "summary": "開発資産のrNPVによる条件付き評価。株価は楽観ケースを上回り、ABCL635の後期開発への期待が強く入っている。会社の成功確率や売買推奨ではない。"
     },
     "asp-isotopes-aspi": {
-      "position": 53.5,
+      "position": 67.8,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 40.0,
+        "valuation": 63.9,
         "catalysts": 65.0,
         "businessRisk": 88.0
       },
-      "reportRevision": "asp-isotopes-aspi-2026-11-27-v2",
-      "summary": "赤字、稼働率・設備費、許認可、Renergen再編、転換負債、為替・南アフリカ事業、少数株主と関連当事者取引が大きなリスクです。 将来仮定と公式事実を区別し3レポートで評価。"
+      "reportRevision": "asp-isotopes-aspi-2026-12-22-v2",
+      "summary": "赤字、稼働率・設備費、許認可、Renergen再編、転換負債、為替・南アフリカ事業、少数株主と関連当事者取引が大きなリスクです。 将来仮定と公式事実を区別し3レポートで評価。 12月の濃縮シリコン28の初出荷は研究用で、材料と企業の評価は据え置いた。"
     },
     "moonlake-mltx": {
-      "position": 64.2,
+      "position": 66.4,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 60.0,
-        "catalysts": 65.0,
+        "valuation": 65.6,
+        "catalysts": 60.0,
         "businessRisk": 80.0
       },
-      "reportRevision": "moonlake-mltx-2026-11-27-v2",
-      "summary": "HS BLA提出済み、受理・審査目標日は11月4日会社見通しと未確認事項を区別。VELA-2の不確実性、PsAデータ予定と資金・希薄化を再評価。"
+      "reportRevision": "moonlake-mltx-2026-12-22-v1",
+      "summary": "未承認資産のrNPVによる条件付き評価。HSのBLAが受理されPDUFA目標日（2027年9月30日）が決まった。承認・上市・資金の不確実性は残る。会社の成功確率や売買推奨ではない。"
     },
     "zeta-global-zeta": {
-      "position": 55.2,
+      "position": 69.3,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 55.0,
+        "valuation": 78.5,
         "catalysts": 60.0,
         "businessRisk": 48.0
       },
-      "reportRevision": "zeta-global-zeta-2026-11-27-v2",
-      "summary": "広告・企業予算、データ規制、競合、買収統合、非GAAP利益の調整項目、株式報酬・株式発行、顧客利用の変化が主なリスクです。 将来仮定と公式事実を区別し3レポートで評価。"
+      "reportRevision": "zeta-global-zeta-2026-12-22-v2",
+      "summary": "広告・企業予算、データ規制、競合、買収統合、非GAAP利益の調整項目、株式報酬・株式発行、顧客利用の変化が主なリスクです。 将来仮定と公式事実を区別し3レポートで評価。 12月のTealium買収と2027年見通しで標準シナリオを会社見通しに置き換えた。"
     },
     "credo-crdo": {
-      "position": 50.0,
+      "position": 42.8,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 40,
-        "catalysts": 65,
-        "businessRisk": 65
+        "valuation": 28.8,
+        "catalysts": 60,
+        "businessRisk": 70
       },
-      "reportRevision": "credo-crdo-2026-11-27-v2",
-      "summary": "最新公式開示で3レポートを再評価。Q1の顧客A・B売上比率43%・28%。実名との対応は推測しない。買収で現金支出・のれん・取得無形資産・条件付対価が増加。GAAPと非GAAPの差、株式報酬、顧客内製化、競争、輸出規制、サプライヤー集中がリスク。"
+      "reportRevision": "credo-crdo-2026-12-22-v2",
+      "summary": "最新公式開示で3レポートを再評価。Q2はxAI1社が売上の約半分を占めたと経営陣が説明（Q1は顧客A・B比率43%・28%）。粗利率の低下見通しを受けて決算翌日に株価が下落した。買収で現金支出・のれん・取得無形資産・条件付対価が増加。GAAPと非GAAPの差、株式報酬、顧客内製化、競争、輸出規制、サプライヤー集中がリスク。 12月1日のQ2決算と次四半期予想を反映。売上の約半分が1社に集中したため倍率を下げ、材料を65→60、企業を65→70とした。"
     },
     "sealsq-laes": {
-      "position": 67.1,
+      "position": 65.0,
       "zone": "中立",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 67.7,
+        "valuation": 64.3,
         "catalysts": 65.0,
         "businessRisk": 68.0
       },
-      "reportRevision": "sealsq-laes-2026-12-10-v2",
-      "summary": "赤字継続、認証・量産遅延、TI契約の条件（TIへ付与した権利を含む）が未確認、QuintessenceLabs買収の株式対価・追加対価による希薄化、持分投資、関連当事者取引、F株の経済的権利、株式発行と新事業の資本配分がリスクです。 将来仮定と公式事実を区別し3レポートで評価。"
+      "reportRevision": "sealsq-laes-2026-12-22-v2",
+      "summary": "赤字継続、認証・量産遅延、TI契約の条件（TIへ付与した権利を含む）が未確認、QuintessenceLabs買収の株式対価・追加対価による希薄化、持分投資、関連当事者取引、F株の経済的権利、株式発行と新事業の資本配分がリスクです。 将来仮定と公式事実を区別し3レポートで評価。 12月10日の作り直し以降に新しい会社開示はなく、株価の変化だけを反映した。TIへの権利の内容（6-K）は未確認のまま。"
     },
     "furukawa-electric-5801": {
-      "position": 43.9,
+      "position": 50.9,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 34.4,
+        "valuation": 46.1,
         "catalysts": 60,
         "businessRisk": 55
       },
-      "reportRevision": "furukawa-electric-5801-2026-11-27-v2",
-      "summary": "最新半期開示を反映。正常化利益の条件付き評価と、3材料・財務リスクを総合して中立。分割後株式基準。"
+      "reportRevision": "furukawa-electric-5801-2026-12-22-v1",
+      "summary": "正常化利益×PERの条件付き評価。データセンター向け光製品の収益化と供給能力、電力・自動車と銅価格を総合。前回から新しい会社開示はなく、株価の変化だけを反映した。会社の成功確率や売買推奨ではない。"
     },
     "murata-6981": {
-      "position": 43.0,
+      "position": 43.7,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 40,
+        "valuation": 41.2,
         "catalysts": 55,
         "businessRisk": 35
       },
-      "reportRevision": "murata-6981-2026-11-27-v2",
-      "summary": "最新公式開示で3レポートを再評価。AI関連需要と為替の追い風が大きい一方、スマホ・車載循環、価格低下、材料費、稼働率、円高、設備投資負担で利益が振れる。製品需要の増加を全ての事業へ一般化しない。"
+      "reportRevision": "murata-6981-2026-12-22-v2",
+      "summary": "最新公式開示で3レポートを再評価。AI関連需要と為替の追い風が大きい一方、スマホ・車載循環、価格低下、材料費、稼働率、円高、設備投資負担で利益が振れる。製品需要の増加を全ての事業へ一般化しない。 11月27日以降、業績予想の修正などの会社開示はなく、株価の変化だけを反映した。"
     },
     "gorilla-technology-grrr": {
-      "position": 63.0,
+      "position": 41.7,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 50,
-        "catalysts": 75,
-        "businessRisk": 95
+        "valuation": 14.5,
+        "catalysts": 75.0,
+        "businessRisk": 95.0
       },
-      "reportRevision": "gorilla-technology-grrr-2026-11-27-v2",
-      "summary": "会社の2027年売上目標と設備投資を反映する一方、可変転換・資金調達・売掛金回収・低粗利率の不確実性を重くみる高リスク中立。"
+      "reportRevision": "gorilla-technology-grrr-2026-12-22-v1",
+      "summary": "会社の2027年売上目標と設備投資を反映する一方、可変転換・資金調達・売掛金回収・低粗利率の不確実性を重くみる高リスク中立。 11月27日以降の会社開示による前提の変更はなく、株価の変化だけを反映した。"
     },
     "eli-lilly-lly": {
-      "position": 47.5,
+      "position": 38.5,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 45.0,
+        "valuation": 30.0,
         "catalysts": 55.0,
         "businessRisk": 45.0
       },
-      "reportRevision": "eli-lilly-lly-2026-11-27-v2",
-      "summary": "最新3Qの業績・資金・薬価を再確認し、12月7日Innovation Dayを会社予定として追加。2027年利益・倍率と主力薬集中リスクを再評価し中立。"
+      "reportRevision": "eli-lilly-lly-2026-12-22-v1",
+      "summary": "2027年の利益×PERの条件付き評価。Foundayoの糖尿病承認とretatrutideの強い比較データは標準シナリオ内とみて前提は据え置き、株価の下落で株価評価が下がった。会社の成功確率や売買推奨ではない。"
     },
     "coreweave-crwv": {
-      "position": 59.0,
+      "position": 45.8,
       "zone": "中立",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 50.0,
-        "catalysts": 65.0,
-        "businessRisk": 85.0
+        "valuation": 31.4,
+        "catalysts": 60.0,
+        "businessRisk": 80.0
       },
-      "reportRevision": "coreweave-crwv-2026-11-27-v2",
-      "summary": "11月27日に最新公式資料を再取得。3Qの契約需要を評価する一方、設備投資・借換え・希薄化・顧客集中・統制不備の負担が残り総合59.0を維持。基準株価と分析指標は再計算。"
+      "reportRevision": "coreweave-crwv-2026-12-22-v1",
+      "summary": "2027年売上×倍率の条件付き評価。12月の株式発行と借入枠で2027年までの設備資金の見通しが立った一方、5,000万株の希薄化と95ドルのワラントが加わった。重債務・顧客集中は残る。会社の成功確率や売買推奨ではない。"
     },
     "spacex-spcx": {
       "position": 93.2,
       "zone": "買われすぎ",
-      "asOf": "2026-11-28",
+      "asOf": "2026-12-22",
       "components": {
         "valuation": 100,
         "catalysts": 85,
         "businessRisk": 80
       },
-      "reportRevision": "spacex-spcx-2026-11-28-v1",
-      "summary": "事業別SOTPの条件付き評価。高い成長期待と実現・資金・規制リスクを総合。会社の成功確率や売買推奨ではない。"
+      "reportRevision": "spacex-spcx-2026-12-22-v1",
+      "summary": "事業別SOTPの条件付き評価。高い成長期待と実現・資金・規制リスクを総合。会社の成功確率や売買推奨ではない。 12月7日のTeslaとの合併協議終了を反映。事業の前提は変えていない。"
     },
     "tesla-tsla": {
       "position": 90.2,
       "zone": "買われすぎ",
-      "asOf": "2026-11-28",
+      "asOf": "2026-12-22",
       "components": {
         "valuation": 100,
         "catalysts": 85,
         "businessRisk": 60
       },
-      "reportRevision": "tesla-tsla-2026-11-28-v1",
-      "summary": "事業別SOTPの条件付き評価。高い成長期待と実現・資金・規制リスクを総合。会社の成功確率や売買推奨ではない。"
+      "reportRevision": "tesla-tsla-2026-12-22-v1",
+      "summary": "事業別SOTPの条件付き評価。高い成長期待と実現・資金・規制リスクを総合。会社の成功確率や売買推奨ではない。 12月7日のSpaceXとの合併協議終了を反映。事業の前提は変えず、合併期待の剥落で株価が下がった分を評価に反映した。"
     },
     "anthropic-ant": {
-      "position": 72.9,
+      "position": 90.0,
       "zone": "買われすぎ",
-      "asOf": "2026-11-28",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 71.5,
+        "valuation": 100,
         "catalysts": 75,
         "businessRisk": 75
       },
-      "reportRevision": "anthropic-ant-2026-11-28-v1",
-      "summary": "最新の確定目論見書とIPO完了を反映。連結EV/Sales、独立DCF、希薄化・計算資源契約・公益目的構造を点検した条件付き評価。"
+      "reportRevision": "anthropic-ant-2026-12-22-v1",
+      "summary": "最新の確定目論見書とIPO完了を反映。連結EV/Sales、独立DCF、希薄化・計算資源契約・公益目的構造を点検した条件付き評価。 12月15日の売却制限解除と12月21日のNasdaq-100採用を反映。株価が楽観ケースを上回ったため株価評価が上限になった。事業の前提（売上・倍率・株式数）は変えていない。"
     },
     "ast-spacemobile-asts": {
-      "position": 67.3,
-      "zone": "中立",
-      "asOf": "2026-12-01",
+      "position": 70.6,
+      "zone": "買われすぎ",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 67.2,
+        "valuation": 72.7,
         "catalysts": 60,
         "businessRisk": 80
       },
-      "reportRevision": "ast-spacemobile-asts-2026-12-01-v1",
-      "summary": "事業別SOTPの条件付き評価。高い成長期待と実現・資金・規制リスクを総合。会社の成功確率や売買推奨ではない。"
+      "reportRevision": "ast-spacemobile-asts-2026-12-22-v1",
+      "summary": "事業別SOTPの条件付き評価。高い成長期待と実現・資金・規制リスクを総合。会社の成功確率や売買推奨ではない。 12月のAT&T網・FirstNetとのハンドオフ統合を反映。商用開始日は未公表のため前提は据え置いた。"
     },
     "planet-labs-pl": {
-      "position": 63.6,
-      "zone": "中立",
-      "asOf": "2026-12-09",
+      "position": 75.0,
+      "zone": "買われすぎ",
+      "asOf": "2026-12-22",
       "components": {
-        "valuation": 74.0,
-        "catalysts": 50,
-        "businessRisk": 45
+        "valuation": 89.6,
+        "catalysts": 55,
+        "businessRisk": 50
       },
-      "reportRevision": "planet-labs-pl-2026-12-09-v1",
-      "summary": "事業別SOTP（データ購読・衛星サービス）の条件付き評価。3Q決算前の時点で、継続型データ事業と衛星サービスの成長、転換社債・株式報酬の希薄化を総合。会社の成功確率や売買推奨ではない。"
+      "reportRevision": "planet-labs-pl-2026-12-22-v1",
+      "summary": "事業別SOTP（データ購読・衛星サービス）の条件付き評価。3Q決算と4.508億ユーロ契約を反映し、継続型データ事業と衛星サービスの成長、転換社債・株式報酬の希薄化を総合。会社の成功確率や売買推奨ではない。"
     }
   }
 }

@@ -38,7 +38,7 @@ details{border:1px solid var(--line);background:#101410;border-radius:12px;paddi
 <div class="wrap">
   <div class="eyebrow">S<span style="color:#fff">i</span>M MARKET LAB / PRICE SCENARIO</div>
   <h1>アブセレラ <small>ABCL</small></h1>
-  <div class="sub">Nasdaq／USD｜評価基準日 2026-11-27｜使用手法 資産別rNPV＋資金・希薄化調整</div>
+  <div class="sub">Nasdaq／USD｜評価基準日 2026-12-22｜使用手法 資産別rNPV＋資金・希薄化調整</div>
   <div class="verdict">
     <div class="verdict-main">
       <span class="pill">まず結論だけ</span>
@@ -51,11 +51,11 @@ details{border:1px solid var(--line);background:#101410;border-radius:12px;paddi
     <!-- 総合スコアは“補助指標”。売買判断そのものではない旨を必ず添える -->
     <details class="score-detail"><summary>シナリオの参考スコア（総合判定とは別）</summary><div class="score"><small>分析の参考スコア</small><b>0</b><small>/ 100　売買判断ではありません</small></div></details>
   </div>
-  <div class="analysis-basis"><p><strong>計算に使った基準株価：$10.59</strong> ／ 米国2026/11/25取引分（分析基準値）</p><p>シナリオ・騰落率・参考スコアはこの基準で固定。現在株価の更新では再計算しません。</p></div>
+  <div class="analysis-basis"><p><strong>計算に使った基準株価：$11.45</strong> ／ 米国2026/11/25取引分（分析基準値）</p><p>シナリオ・騰落率・参考スコアはこの基準で固定。現在株価の更新では再計算しません。</p></div>
 <div class="kpis">
-    <div class="kpi"><span>現在株価 <em style="font-style:normal;color:var(--accent);font-size:10px">LIVE</em></span><b data-live-price>$10.59</b><small data-live-price-date>米国2026/11/25取引分（分析基準値）</small></div>
-    <div class="kpi"><span>標準ケースの株価</span><b>$3.95</b><small>-62.7%</small></div>
-    <div class="kpi"><span>3ケースを確率でならした値</span><b>$4.39</b><small>-58.6%</small></div>
+    <div class="kpi"><span>現在株価 <em style="font-style:normal;color:var(--accent);font-size:10px">LIVE</em></span><b data-live-price>$11.45</b><small data-live-price-date>米国2026/11/25取引分（分析基準値）</small></div>
+    <div class="kpi"><span>標準ケースの株価</span><b>$3.95</b><small>-65.5%</small></div>
+    <div class="kpi"><span>3ケースを確率でならした値</span><b>$4.39</b><small>-61.7%</small></div>
     <div class="kpi"><span>値動きリスク</span><b>高い</b><small>臨床・規制・将来CFと希薄化に依存</small></div>
   </div>
 
@@ -81,11 +81,11 @@ details{border:1px solid var(--line);background:#101410;border-radius:12px;paddi
 <!-- Layer2-1：いまどこ？（現値ポジショニング＋市場逆算） -->
 <section class="card" id="snapshot">
   <h2>いまの株価、どこにいる？</h2>
-  <p class="lead">評価基準株価$10.59／市場時刻2026-11-25T21:00:02+00:00。分析基準日2026-11-27、評価対象2027年末。</p>
+  <p class="lead">評価基準株価$11.45／市場時刻2026-12-21T21:00:00+00:00。分析基準日2026-12-22、評価対象2027年末。</p>
   <div class="grid-2">
     <div>
       <h3>今の株価の位置</h3>
-      <p>悲観～楽観ケースの <b>100.0%</b> 地点。判定は <b>楽観端点を上回る</b>。丸め前の価格帯位置は121.3%。帯外でも表示ピンのみ0～100%へ固定し、真の成功確率とは扱いません。</p>
+      <p>悲観～楽観ケースの <b>100.0%</b> 地点。判定は <b>楽観端点を上回る</b>。丸め前の価格帯位置は132.4%。帯外でも表示ピンのみ0～100%へ固定し、真の成功確率とは扱いません。</p>
       <!-- pin の left:% を band_position_pct に合わせる -->
       <div class="position"><div class="position-line"><i class="pin" style="left:100.0%"></i></div><div class="position-labels"><span>Bear $1.24</span><span>Base $3.95</span><span>Bull $8.95</span></div></div>
       <p>楽観側の余地 ÷ 悲観側の下落余地：<b>N/A（基準株価がシナリオ帯外）</b>　3ケースを確率でならした値：<b>$4.39</b></p>
@@ -110,20 +110,20 @@ details{border:1px solid var(--line);background:#101410;border-radius:12px;paddi
     <article class="scenario bear">
       <div class="scenario-head"><span>悲観ケース</span><b>30%</b></div>
       <div class="scenario-price">$1.24</div>
-      <div class="small">現値比 -88.3%</div>
+      <div class="small">現値比 -89.1%</div>
       <dl><div><dt>対象</dt><dd>2027年末</dd></div><div><dt>資産価値</dt><dd>$191.5M</dd></div><div><dt>株主価値</dt><dd>$453.3M</dd></div><div><dt>将来株式</dt><dd>364.50M</dd></div></dl>
       <!-- 例: <div><dt>事業価値</dt><dd>25.9兆円</dd></div> を手法に応じて数行 -->
     </article>
     <article class="scenario base">
       <div class="scenario-head"><span>標準ケース</span><b>45%</b></div>
       <div class="scenario-price">$3.95</div>
-      <div class="small">現値比 -62.7%</div>
+      <div class="small">現値比 -65.5%</div>
       <dl><div><dt>対象</dt><dd>2027年末</dd></div><div><dt>資産価値</dt><dd>$1024.3M</dd></div><div><dt>株主価値</dt><dd>$1434.4M</dd></div><div><dt>将来株式</dt><dd>363.50M</dd></div></dl>
     </article>
     <article class="scenario bull">
       <div class="scenario-head"><span>楽観ケース</span><b>25%</b></div>
       <div class="scenario-price">$8.95</div>
-      <div class="small">現値比 -15.5%</div>
+      <div class="small">現値比 -21.8%</div>
       <dl><div><dt>対象</dt><dd>2027年末</dd></div><div><dt>資産価値</dt><dd>$2889.4M</dd></div><div><dt>株主価値</dt><dd>$3639.6M</dd></div><div><dt>将来株式</dt><dd>406.60M</dd></div></dl>
     </article></div>
 </section>
@@ -208,14 +208,14 @@ details{border:1px solid var(--line);background:#101410;border-radius:12px;paddi
   <h2>使った数字と前提</h2>
   <div class="table-wrap" tabindex="0" role="region" aria-label="横にスクロールできる表"><table>
   <thead><tr><th>項目</th><th>値</th><th>分類</th><th>注記</th></tr></thead>
-  <tbody><tr><td>基準株価</td><td>$10.59</td><td>市場データ</td><td>2026-11-25T21:00:02+00:00 [S3]</td></tr><tr><td>株式数</td><td>373.94百万株</td><td>このレポートの推定</td><td>現在評価用希薄化株式373,941,228株。普通株326,617,896、RSU等9,718,679、前払ワラント3,076,926、オプションは現在価格による自己株式方式で計算。将来ケースでは行使益のあるグループのみ全株追加と行使現金を同時加算。期日差を伴う推定で、EPSの加重平均を時点株式数と扱わない。</td></tr><tr><td>成功確率・CF・費用</td><td>ケース別に表示</td><td>このレポートの推定</td><td>患者数・単価・普及率・CF率を条件に置く。会社予想ではない。</td></tr><tr><td>現金・有価証券</td><td>$764.424M</td><td>公式情報で確認済み</td><td>2026年9月末 [S2]</td></tr><tr><td>将来支出・借入・株式</td><td>2027年末前後を分ける</td><td>このレポートの推定</td><td>悲観は2027年末まで純支出350百万USD、新規借入0百万USD、その他請求権控除176.5百万USD、追加報酬5百万株。標準は2027年末まで純支出300百万USD、新規借入0百万USD、その他請求権控除78.271百万USD、追加報酬4百万株。楽観は2027年末まで純支出250百万USD、新規借入0百万USD、その他請求権控除78.271百万USD、追加報酬3百万株。政府支援の返済必要額78.271百万USDを標準/楽観で控除。悲観では条件付支援も含め176.5百万USDを控除。未使用枠は現金へ足さない。2027年末前の支出と2028年以降の残存開発費を分ける。行使されるオプションの行使現金と追加株式を同時計上する。</td></tr><tr><td>総合判定</td><td>3レポート総合判定83.2、買われすぎ。構成は株価評価90.0、カタリスト75.0、企業基盤リスク70.0。資産rNPVへの期待負担、公式予定と資金・単一資産リスクから付けた主観評価。株価指標から自動生成しない。</td><td>このレポートの推定</td><td>3レポートの事業・材料・評価リスクを分析日時点で再評価。</td></tr></tbody>
+  <tbody><tr><td>基準株価</td><td>$11.45</td><td>市場データ</td><td>2026-12-21T21:00:00+00:00 [S3]</td></tr><tr><td>株式数</td><td>373.94百万株</td><td>このレポートの推定</td><td>現在評価用希薄化株式373,941,228株。普通株326,617,896、RSU等9,718,679、前払ワラント3,076,926、オプションは現在価格による自己株式方式で計算。将来ケースでは行使益のあるグループのみ全株追加と行使現金を同時加算。期日差を伴う推定で、EPSの加重平均を時点株式数と扱わない。</td></tr><tr><td>成功確率・CF・費用</td><td>ケース別に表示</td><td>このレポートの推定</td><td>患者数・単価・普及率・CF率を条件に置く。会社予想ではない。</td></tr><tr><td>現金・有価証券</td><td>$764.424M</td><td>公式情報で確認済み</td><td>2026年9月末 [S2]</td></tr><tr><td>将来支出・借入・株式</td><td>2027年末前後を分ける</td><td>このレポートの推定</td><td>悲観は2027年末まで純支出350百万USD、新規借入0百万USD、その他請求権控除176.5百万USD、追加報酬5百万株。標準は2027年末まで純支出300百万USD、新規借入0百万USD、その他請求権控除78.271百万USD、追加報酬4百万株。楽観は2027年末まで純支出250百万USD、新規借入0百万USD、その他請求権控除78.271百万USD、追加報酬3百万株。政府支援の返済必要額78.271百万USDを標準/楽観で控除。悲観では条件付支援も含め176.5百万USDを控除。未使用枠は現金へ足さない。2027年末前の支出と2028年以降の残存開発費を分ける。行使されるオプションの行使現金と追加株式を同時計上する。</td></tr><tr><td>総合判定</td><td>3レポート総合判定89.2、買われすぎ。構成は株価評価100.0、カタリスト75.0、企業基盤リスク70.0。株価評価は12月21日終値をシナリオ帯の位置で換算。12月のSABCS発表は既存データの追加解析で、材料と企業の評価は据え置いた。株価指標から自動生成しない。</td><td>このレポートの推定</td><td>3レポートの事業・材料・評価リスクを分析日時点で再評価。</td></tr></tbody>
   </table></div>
 </section>
 
 <!-- Layer3：ガチ勢向け深掘り（details折りたたみ） -->
 <section class="card">
   <h2>詳しく見たい人向け</h2>
-  <details><summary>ABCL635 VMS</summary>2028～2037年の成功時税後フリーCF。ピークは仮定15万人×年間ネット単価2万ドル×CF率45%＝13.5億ドル。患者数・価格・CF率は会社予想ではない。<p>成功時CF（百万USD、2028年から年順）：0、0、100、300、600、900、1200、1350、1350、1200</p></details><details><summary>現在株式・潜在株</summary><p>現在評価用希薄化株式373,941,228株。普通株326,617,896、RSU等9,718,679、前払ワラント3,076,926、オプションは現在価格による自己株式方式で計算。将来ケースでは行使益のあるグループのみ全株追加と行使現金を同時加算。期日差を伴う推定で、EPSの加重平均を時点株式数と扱わない。 [S2]</p></details><details><summary>資金・将来支出</summary><p>悲観は2027年末まで純支出350百万USD、新規借入0百万USD、その他請求権控除176.5百万USD、追加報酬5百万株。標準は2027年末まで純支出300百万USD、新規借入0百万USD、その他請求権控除78.271百万USD、追加報酬4百万株。楽観は2027年末まで純支出250百万USD、新規借入0百万USD、その他請求権控除78.271百万USD、追加報酬3百万株。政府支援の返済必要額78.271百万USDを標準/楽観で控除。悲観では条件付支援も含め176.5百万USDを控除。未使用枠は現金へ足さない。2027年末前の支出と2028年以降の残存開発費を分ける。行使されるオプションの行使現金と追加株式を同時計上する。 過去12か月営業CF-15.430、設備投資17.420百万USD。契約一時金・和解金120百万USDを正常化で除外。最低運転資金50百万USDは当方仮定。簡易資金余力は56.1か月。将来費用の増加を予測した値ではなく、会社の資金見通しと異なる。 [S2]</p></details><details><summary>3レポート総合判定</summary><p>3レポート総合判定83.2、買われすぎ。構成は株価評価90.0、カタリスト75.0、企業基盤リスク70.0。資産rNPVへの期待負担、公式予定と資金・単一資産リスクから付けた主観評価。株価指標から自動生成しない。</p></details><details><summary>市場データの補助情報</summary><p>52週高値15.015・安値2.745USD。20営業日価格リターン-22.36%。新しい比較指数・オプション・空売りは未取得。価格指標を総合判定や成功確率へ使わない。 [S3]</p></details><details><summary>主要出典・更新履歴</summary><ul><li><a href="https://www.sec.gov/Archives/edgar/data/1703057/000170305726000058/q32026earningspressrelease.htm" target="_blank" rel="noopener noreferrer">S1：ABCL 2026年3Q決算公式発表</a>（取得 2026-11-27）</li><li><a href="https://www.sec.gov/Archives/edgar/data/1703057/000170305726000059/abcl-20260930.htm" target="_blank" rel="noopener noreferrer">S2：ABCL 2026年3Q Form 10-Q</a>（取得 2026-11-27）</li><li><a href="https://query1.finance.yahoo.com/v8/finance/chart/ABCL?range=3mo&amp;interval=1d" target="_blank" rel="noopener noreferrer">S3：ABCL Yahoo Finance日足・価格</a>（取得 2026-11-27）</li><li><a href="https://www.sec.gov/Archives/edgar/data/1703057/000170305726000012/abcl-20251231.htm" target="_blank" rel="noopener noreferrer">S4：AbCellera 2025年Form 10-K（創業・企業概要）</a>（取得 2026-11-27）</li></ul><p>2026-11-27 全面再作成。</p></details>
+  <details><summary>ABCL635 VMS</summary>2028～2037年の成功時税後フリーCF。ピークは仮定15万人×年間ネット単価2万ドル×CF率45%＝13.5億ドル。患者数・価格・CF率は会社予想ではない。<p>成功時CF（百万USD、2028年から年順）：0、0、100、300、600、900、1200、1350、1350、1200</p></details><details><summary>現在株式・潜在株</summary><p>現在評価用希薄化株式373,941,228株。普通株326,617,896、RSU等9,718,679、前払ワラント3,076,926、オプションは現在価格による自己株式方式で計算。将来ケースでは行使益のあるグループのみ全株追加と行使現金を同時加算。期日差を伴う推定で、EPSの加重平均を時点株式数と扱わない。 [S2]</p></details><details><summary>資金・将来支出</summary><p>悲観は2027年末まで純支出350百万USD、新規借入0百万USD、その他請求権控除176.5百万USD、追加報酬5百万株。標準は2027年末まで純支出300百万USD、新規借入0百万USD、その他請求権控除78.271百万USD、追加報酬4百万株。楽観は2027年末まで純支出250百万USD、新規借入0百万USD、その他請求権控除78.271百万USD、追加報酬3百万株。政府支援の返済必要額78.271百万USDを標準/楽観で控除。悲観では条件付支援も含め176.5百万USDを控除。未使用枠は現金へ足さない。2027年末前の支出と2028年以降の残存開発費を分ける。行使されるオプションの行使現金と追加株式を同時計上する。 過去12か月営業CF-15.430、設備投資17.420百万USD。契約一時金・和解金120百万USDを正常化で除外。最低運転資金50百万USDは当方仮定。簡易資金余力は56.1か月。将来費用の増加を予測した値ではなく、会社の資金見通しと異なる。 [S2]</p></details><details><summary>3レポート総合判定</summary><p>3レポート総合判定89.2、買われすぎ。構成は株価評価100.0、カタリスト75.0、企業基盤リスク70.0。株価評価は12月21日終値をシナリオ帯の位置で換算。12月のSABCS発表は既存データの追加解析で、材料と企業の評価は据え置いた。株価指標から自動生成しない。</p></details><details><summary>市場データの補助情報</summary><p>52週高値15.02・安値2.74USD。20営業日価格リターン+18.2%（2026-12-21までの日足）。価格指標を総合判定や成功確率へ使わない。 [S3]</p></details><details><summary>主要出典・更新履歴</summary><ul><li><a href="https://www.sec.gov/Archives/edgar/data/1703057/000170305726000058/q32026earningspressrelease.htm" target="_blank" rel="noopener noreferrer">S1：ABCL 2026年3Q決算公式発表</a>（取得 2026-12-22）</li><li><a href="https://www.sec.gov/Archives/edgar/data/1703057/000170305726000059/abcl-20260930.htm" target="_blank" rel="noopener noreferrer">S2：ABCL 2026年3Q Form 10-Q</a>（取得 2026-12-22）</li><li><a href="https://query1.finance.yahoo.com/v8/finance/chart/ABCL?range=3mo&amp;interval=1d" target="_blank" rel="noopener noreferrer">S3：ABCL Yahoo Finance日足・価格</a>（取得 2026-12-22）</li><li><a href="https://www.sec.gov/Archives/edgar/data/1703057/000170305726000012/abcl-20251231.htm" target="_blank" rel="noopener noreferrer">S4：AbCellera 2025年Form 10-K（創業・企業概要）</a>（取得 2026-12-22）</li><li><a href="https://www.biospace.com/press-releases/abcellera-announces-presentation-of-phase-1-2-data-for-abcl635-at-sabcs-2026" target="_blank" rel="noopener noreferrer">S5：ABCL635の1/2相データをSABCS 2026で発表（会社発表）</a>（取得 2026-12-22）</li></ul><p>2026-12-22 全面再作成。</p></details>
   <!-- 手法選定理由 / 市場逆算 / 倍率トラジェクトリ / 同業比較 / キャッシュバーン・希薄化 /
        転換社債 / M&A / モンテカルロ・ベイズ（実施時）/ 前提と未確認事項 / 更新履歴 / 主要出典 を
        それぞれ <details><summary>…</summary><p>…</p></details> で。出典はリンクの箇条書き -->
@@ -224,7 +224,7 @@ details{border:1px solid var(--line);background:#101410;border-radius:12px;paddi
 <section class="card notice">
   <h3>免責</h3><p>情報提供・教育目的の条件付き分析です。投資助言・売買推奨ではありません。未承認薬の有効性・安全性・販売成功を保証せず、臨床・規制・資金条件で大きく変わります。価格比較は配当を含みません。</p>
 </section>
-<footer>評価基準株価$10.59／市場時刻2026-11-25T21:00:02+00:00。分析基準日2026-11-27、評価対象2027年末。<br><a href="../../index.html">SiM MARKET LABの銘柄一覧へ戻る</a></footer>
+<footer>評価基準株価$11.45／市場時刻2026-12-21T21:00:00+00:00。分析基準日2026-12-22、評価対象2027年末。<br><a href="../../index.html">SiM MARKET LABの銘柄一覧へ戻る</a></footer>
 </main>
 <script src="../../lab/assets/js/live-report-price.js" defer></script>
 </body></html>

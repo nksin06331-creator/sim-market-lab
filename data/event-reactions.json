@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T22:08:15Z",
-  "inputs": "data/report-inputs/earnings-dates-20261209.json",
+  "generated_at": "2026-12-22T15:17:00Z",
+  "inputs": "data/report-inputs/earnings-dates-20261222.json",
   "method": "決算発表日の前営業日終値から翌営業日終値までの2営業日の株価騰落率から、同じ期間の指数（米国株はS&P500、日本株は日経平均）の騰落率を引いた超過リターン。",
   "caution": "過去の決算発表直後の値動きの目安で、次回の値動きの予測ではない。当方モデルの価値幅とは別に表示し、合算しない。",
   "minimum_events": 4,
@@ -10,11 +10,11 @@
       "benchmark": "^GSPC",
       "source": "Planet IR・Business Wire の決算発表／日程告知",
       "status": "AVAILABLE",
-      "event_count": 8,
+      "event_count": 9,
       "max_up_pct": 55.73,
       "max_down_pct": -23.05,
-      "median_abs_pct": 29.11,
-      "up_count": 5,
+      "median_abs_pct": 23.05,
+      "up_count": 6,
       "down_count": 3,
       "events": [
         {
@@ -80,6 +80,14 @@
           "stock_return_pct": -9.35,
           "benchmark_return_pct": 0.68,
           "abnormal_return_pct": -10.03
+        },
+        {
+          "announcement_date": "2026-12-10",
+          "window_start": "2026-12-09",
+          "window_end": "2026-12-11",
+          "stock_return_pct": 0.25,
+          "benchmark_return_pct": -2.64,
+          "abnormal_return_pct": 2.9
         }
       ]
     },
