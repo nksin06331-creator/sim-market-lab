@@ -10,10 +10,10 @@
 
 ## 自動更新の流れ
 
-1. GitHub Actions の「Update prediction board」が毎時（UTC の 17 分）に動きます。
+1. GitHub Actions の「Update prediction board」が毎時 2 回（UTC の 17 分と 47 分）に動きます。GitHub は定期実行を数時間遅らせたり飛ばしたりすることがあります。
 2. 読み取り専用のサービスアカウントで Google Sheets API から「候補」タブを読みます。
 3. 公開内容が変わったときだけ `data/predictions.json` を main にコミットし、GitHub Pages の公開処理を起動します。
-4. 下の 2 つの Secrets が未設定のときは、何もせずに終わります。
+4. 下の 2 つの Secrets が未設定のときは、実行を失敗（赤）にして知らせます。以前は何もせずに成功扱いで終わっていたため、更新されていないことに気づけませんでした。
 
 ## 初回の設定（本人が行う）
 

@@ -220,8 +220,11 @@ def main() -> int:
         sheet_id = os.environ.get("PREDICTION_SHEET_ID", "").strip()
         key_json = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
         if not sheet_id or not key_json:
-            print("PREDICTION_SHEET_ID / GOOGLE_SERVICE_ACCOUNT_JSON are not set; skipped")
-            return 0
+            # Fail loudly: a silent skip made every scheduled run look successful
+            # while the board never updated.
+            print("::error::PREDICTION_SHEET_ID / GOOGLE_SERVICE_ACCOUNT_JSON are not set "
+                  "(Settings > Secrets and variables > Actions)")
+            return 1
         rows = read_sheets(sheet_id, json.loads(key_json))
     else:
         rows = read_xlsx(Path(sys.argv[1]))
