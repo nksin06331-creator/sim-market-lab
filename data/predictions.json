@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T20:54:35Z",
-  "sheetUpdatedAt": "2026-12-21T19:45:00+09:00",
+  "generatedAt": "2026-12-24T01:21:54Z",
+  "sheetUpdatedAt": "2026-12-24T09:45:00+09:00",
   "items": [
     {
       "id": "PL-EARN-20261210",
@@ -101,8 +101,8 @@
       "outcome": {
         "result": "成功",
         "announcedOn": "2026-12-14",
-        "closeBefore": null,
-        "closeAfter": null,
+        "closeBefore": 5.1,
+        "closeAfter": 6.05,
         "move": 0.1863,
         "inRange": true
       }
@@ -236,7 +236,14 @@
           "low": -0.25
         }
       },
-      "outcome": null
+      "outcome": {
+        "result": "失敗",
+        "announcedOn": "2026-12-21",
+        "closeBefore": 8.95,
+        "closeAfter": 9.41,
+        "move": 0.0514,
+        "inRange": false
+      }
     },
     {
       "id": "MLYS-PDUFA-20261222",
@@ -300,7 +307,14 @@
           "priceLow": 204.22
         }
       },
-      "outcome": null
+      "outcome": {
+        "result": "失敗",
+        "announcedOn": "2026-12-15",
+        "closeBefore": 388.65,
+        "closeAfter": 355.35,
+        "move": -0.0857,
+        "inRange": false
+      }
     },
     {
       "id": "COGT-PDUFA-20261230",
@@ -335,6 +349,141 @@
       "outcome": null
     },
     {
+      "id": "BHVN-P3TL-20261231",
+      "ticker": "BHVN",
+      "company": "Biohaven Ltd.",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2026-12-31",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.55,
+        "basePrice": 13.38,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.15,
+          "low": 0.03,
+          "high": 0.35,
+          "price": 15.39,
+          "priceLow": 13.78,
+          "priceHigh": 18.06
+        },
+        "failure": {
+          "pct": -0.2,
+          "high": -0.08,
+          "low": -0.35,
+          "price": 10.7,
+          "priceHigh": 12.31,
+          "priceLow": 8.7
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "BIOA-P2TL-20261231",
+      "ticker": "BIOA",
+      "company": "BioAge Labs",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2026-12-31",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.45,
+        "basePrice": 6.73,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.6,
+          "low": 0.2,
+          "high": 1.2,
+          "price": 10.77,
+          "priceLow": 8.08,
+          "priceHigh": 14.81
+        },
+        "failure": {
+          "pct": -0.3,
+          "high": -0.15,
+          "low": -0.5,
+          "price": 4.71,
+          "priceHigh": 5.72,
+          "priceLow": 3.37
+        }
+      },
+      "outcome": {
+        "result": "成功",
+        "announcedOn": "2026-12-22",
+        "closeBefore": 6.73,
+        "closeAfter": 4.94,
+        "move": -0.266,
+        "inRange": false
+      }
+    },
+    {
+      "id": "OCS-P3TL-20270108",
+      "ticker": "OCS",
+      "company": "Oculis Holding AG",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-01-08",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.5,
+        "basePrice": 7.91,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.4,
+          "low": -0.05,
+          "high": 0.8,
+          "price": 11.07,
+          "priceLow": 7.51,
+          "priceHigh": 14.24
+        },
+        "failure": {
+          "pct": -0.35,
+          "high": -0.2,
+          "low": -0.55,
+          "price": 5.14,
+          "priceHigh": 6.33,
+          "priceLow": 3.56
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "PEPG-P2TL-20270115",
+      "ticker": "PEPG",
+      "company": "PepGen Inc.",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-01-15",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.6,
+        "basePrice": 4.72,
+        "baseDate": "2026-12-22",
+        "success": {
+          "pct": 0.2,
+          "low": -0.05,
+          "high": 0.45,
+          "price": 5.66,
+          "priceLow": 4.48,
+          "priceHigh": 6.84
+        },
+        "failure": {
+          "pct": -0.3,
+          "high": -0.12,
+          "low": -0.5,
+          "price": 3.3,
+          "priceHigh": 4.15,
+          "priceLow": 2.36
+        }
+      },
+      "outcome": null
+    },
+    {
       "id": "DYN-PDUFA-20270121",
       "ticker": "DYN",
       "company": "Dyne Therapeutics",
@@ -344,7 +493,7 @@
       "dateConfidence": "確定",
       "prediction": {
         "format": "price",
-        "probability": 0.65,
+        "probability": 0.6,
         "basePrice": 18.81,
         "baseDate": "2026-12-21",
         "success": {
@@ -362,6 +511,38 @@
           "price": 11.29,
           "priceHigh": 14.11,
           "priceLow": 8.46
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "VSTM-P12-20270122",
+      "ticker": "VSTM",
+      "company": "Verastem Oncology",
+      "sector": "バイオ・医薬",
+      "eventType": "学会発表",
+      "eventDate": "2027-01-22",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.55,
+        "basePrice": 8.12,
+        "baseDate": "2026-12-23",
+        "success": {
+          "pct": 0.15,
+          "low": -0.05,
+          "high": 0.35,
+          "price": 9.34,
+          "priceLow": 7.71,
+          "priceHigh": 10.96
+        },
+        "failure": {
+          "pct": -0.2,
+          "high": -0.08,
+          "low": -0.35,
+          "price": 6.5,
+          "priceHigh": 7.47,
+          "priceLow": 5.28
         }
       },
       "outcome": null
@@ -408,24 +589,56 @@
       "dateConfidence": "確定",
       "prediction": {
         "format": "price",
-        "probability": 0.8,
+        "probability": 0.7,
         "basePrice": 314.19,
         "baseDate": "2026-12-21",
         "success": {
-          "pct": 0.1,
+          "pct": 0.15,
           "low": 0.03,
-          "high": 0.25,
-          "price": 345.61,
+          "high": 0.3,
+          "price": 361.32,
           "priceLow": 323.62,
-          "priceHigh": 392.74
+          "priceHigh": 408.45
         },
         "failure": {
-          "pct": -0.4,
+          "pct": -0.45,
           "high": -0.3,
-          "low": -0.55,
-          "price": 188.51,
+          "low": -0.6,
+          "price": 172.8,
           "priceHigh": 219.93,
-          "priceLow": 141.39
+          "priceLow": 125.68
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "AGIO-PDUFA-20270201",
+      "ticker": "AGIO",
+      "company": "Agios Pharmaceuticals",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2027-02-01",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.75,
+        "basePrice": 30.31,
+        "baseDate": "2026-12-22",
+        "success": {
+          "pct": 0.15,
+          "low": -0.05,
+          "high": 0.35,
+          "price": 34.86,
+          "priceLow": 28.79,
+          "priceHigh": 40.92
+        },
+        "failure": {
+          "pct": -0.3,
+          "high": -0.15,
+          "low": -0.45,
+          "price": 21.22,
+          "priceHigh": 25.76,
+          "priceLow": 16.67
         }
       },
       "outcome": null
@@ -458,6 +671,38 @@
           "price": 78.24,
           "priceHigh": 84.69,
           "priceLow": 69.04
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "AVIR-P3TL-20270215",
+      "ticker": "AVIR",
+      "company": "Atea Pharmaceuticals",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-02-15",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.8,
+        "basePrice": 3.88,
+        "baseDate": "2026-12-23",
+        "success": {
+          "pct": 0.05,
+          "low": -0.15,
+          "high": 0.25,
+          "price": 4.07,
+          "priceLow": 3.3,
+          "priceHigh": 4.85
+        },
+        "failure": {
+          "pct": -0.35,
+          "high": -0.2,
+          "low": -0.5,
+          "price": 2.52,
+          "priceHigh": 3.1,
+          "priceLow": 1.94
         }
       },
       "outcome": null
@@ -559,6 +804,38 @@
       "outcome": null
     },
     {
+      "id": "MLTX-P3TL-20270215",
+      "ticker": "MLTX",
+      "company": "MoonLake Immunotherapeutics",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-02-15",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.75,
+        "basePrice": 14.42,
+        "baseDate": "2026-12-22",
+        "success": {
+          "pct": 0.08,
+          "low": -0.05,
+          "high": 0.2,
+          "price": 15.57,
+          "priceLow": 13.7,
+          "priceHigh": 17.3
+        },
+        "failure": {
+          "pct": -0.35,
+          "high": -0.15,
+          "low": -0.55,
+          "price": 9.37,
+          "priceHigh": 12.26,
+          "priceLow": 6.49
+        }
+      },
+      "outcome": null
+    },
+    {
       "id": "OCGN-P3TL-20270215",
       "ticker": "OCGN",
       "company": "Ocugen",
@@ -605,10 +882,10 @@
         "baseDate": "2026-12-21",
         "success": {
           "pct": 0.5,
-          "low": 0.15,
+          "low": -0.1,
           "high": 1.2,
           "price": 11.06,
-          "priceLow": 8.48,
+          "priceLow": 6.63,
           "priceHigh": 16.21
         },
         "failure": {
@@ -668,20 +945,20 @@
         "basePrice": 8.88,
         "baseDate": "2026-12-21",
         "success": {
-          "pct": 0.08,
-          "low": 0.03,
-          "high": 0.2,
-          "price": 9.59,
-          "priceLow": 9.15,
-          "priceHigh": 10.66
+          "pct": -0.077,
+          "low": -0.155,
+          "high": 0.059,
+          "price": 8.2,
+          "priceLow": 7.5,
+          "priceHigh": 9.4
         },
         "failure": {
-          "pct": -0.2,
-          "high": -0.1,
-          "low": -0.35,
-          "price": 7.1,
-          "priceHigh": 7.99,
-          "priceLow": 5.77
+          "pct": -0.302,
+          "high": -0.223,
+          "low": -0.437,
+          "price": 6.2,
+          "priceHigh": 6.9,
+          "priceLow": 5.0
         }
       },
       "outcome": null
@@ -751,6 +1028,38 @@
       "outcome": null
     },
     {
+      "id": "EXEL-PDUFA-20270303",
+      "ticker": "EXEL",
+      "company": "Exelixis",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2027-03-03",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.75,
+        "basePrice": 68.01,
+        "baseDate": "2026-12-21",
+        "success": {
+          "pct": 0.04,
+          "low": -0.04,
+          "high": 0.1,
+          "price": 70.73,
+          "priceLow": 65.29,
+          "priceHigh": 74.81
+        },
+        "failure": {
+          "pct": -0.1,
+          "high": -0.04,
+          "low": -0.18,
+          "price": 61.21,
+          "priceHigh": 65.29,
+          "priceLow": 55.77
+        }
+      },
+      "outcome": null
+    },
+    {
       "id": "NTLA-PDUFA-20270310",
       "ticker": "NTLA",
       "company": "Intellia Therapeutics",
@@ -810,6 +1119,38 @@
           "price": 2.77,
           "priceHigh": 3.41,
           "priceLow": 1.92
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "CORT-PDUFA-20270317",
+      "ticker": "CORT",
+      "company": "Corcept Therapeutics",
+      "sector": "バイオ・医薬",
+      "eventType": "PDUFA",
+      "eventDate": "2027-03-17",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "price",
+        "probability": 0.75,
+        "basePrice": 79.88,
+        "baseDate": "2026-12-18",
+        "success": {
+          "pct": 0.1,
+          "low": -0.05,
+          "high": 0.25,
+          "price": 87.87,
+          "priceLow": 75.89,
+          "priceHigh": 99.85
+        },
+        "failure": {
+          "pct": -0.35,
+          "high": -0.2,
+          "low": -0.5,
+          "price": 51.92,
+          "priceHigh": 63.9,
+          "priceLow": 39.94
         }
       },
       "outcome": null
