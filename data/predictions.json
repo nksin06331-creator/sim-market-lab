@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T23:44:10Z",
-  "sheetUpdatedAt": "2026-12-25T09:00:00+09:00",
+  "generatedAt": "2026-12-25T00:44:15Z",
+  "sheetUpdatedAt": "2026-12-25T09:40:00+09:00",
   "items": [
     {
       "id": "PL-EARN-20261210",
@@ -747,6 +747,70 @@
       "outcome": null
     },
     {
+      "id": "DMAC-P23-20270215",
+      "ticker": "DMAC",
+      "company": "DiaMedica Therapeutics",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-02-15",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.7,
+        "basePrice": 8.33,
+        "baseDate": "2026-12-24",
+        "success": {
+          "pct": 0.1,
+          "low": -0.05,
+          "high": 0.3,
+          "price": 9.16,
+          "priceLow": 7.91,
+          "priceHigh": 10.83
+        },
+        "failure": {
+          "pct": -0.5,
+          "high": -0.3,
+          "low": -0.7,
+          "price": 4.17,
+          "priceHigh": 5.83,
+          "priceLow": 2.5
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "ENTA-P2TL-20270215",
+      "ticker": "ENTA",
+      "company": "Enanta Pharmaceuticals",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-02-15",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.4,
+        "basePrice": 8.81,
+        "baseDate": "2026-12-24",
+        "success": {
+          "pct": 0.45,
+          "low": 0.15,
+          "high": 0.9,
+          "price": 12.77,
+          "priceLow": 10.13,
+          "priceHigh": 16.74
+        },
+        "failure": {
+          "pct": -0.3,
+          "high": -0.15,
+          "low": -0.45,
+          "price": 6.17,
+          "priceHigh": 7.49,
+          "priceLow": 4.85
+        }
+      },
+      "outcome": null
+    },
+    {
       "id": "EXEL-P3TL-20270215",
       "ticker": "EXEL",
       "company": "Exelixis",
@@ -934,6 +998,38 @@
           "price": 2.2,
           "priceHigh": 3.02,
           "priceLow": 1.37
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "VIR-P3TL-20270215",
+      "ticker": "VIR",
+      "company": "Vir Biotechnology",
+      "sector": "バイオ・医薬",
+      "eventType": "トップライン",
+      "eventDate": "2027-02-15",
+      "dateConfidence": "幅あり",
+      "prediction": {
+        "format": "price",
+        "probability": 0.65,
+        "basePrice": 8.92,
+        "baseDate": "2026-12-24",
+        "success": {
+          "pct": 0.12,
+          "low": -0.05,
+          "high": 0.3,
+          "price": 9.99,
+          "priceLow": 8.47,
+          "priceHigh": 11.6
+        },
+        "failure": {
+          "pct": -0.3,
+          "high": -0.15,
+          "low": -0.45,
+          "price": 6.24,
+          "priceHigh": 7.58,
+          "priceLow": 4.91
         }
       },
       "outcome": null
