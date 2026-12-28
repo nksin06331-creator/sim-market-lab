@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T23:44:03Z",
-  "sheetUpdatedAt": "2026-12-28T08:50:00+09:00",
+  "generatedAt": "2026-12-28T00:59:23Z",
+  "sheetUpdatedAt": "2026-12-28T09:30:00+09:00",
   "items": [
     {
       "id": "PL-EARN-20261210",
@@ -425,6 +425,110 @@
         "move": -0.266,
         "inRange": false
       }
+    },
+    {
+      "id": "ANGO-EARN-20270105",
+      "ticker": "ANGO",
+      "company": "AngioDynamics",
+      "sector": "バイオ・医薬",
+      "eventType": "決算",
+      "eventDate": "2027-01-05",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "percent",
+        "probability": 0.45,
+        "basePrice": 11.68,
+        "baseDate": "2026-12-24",
+        "success": {
+          "pct": 0.12,
+          "low": 0.03,
+          "high": 0.25
+        },
+        "failure": {
+          "pct": -0.15,
+          "high": -0.05,
+          "low": -0.3
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "FC-EARN-20270106",
+      "ticker": "FC",
+      "company": "Franklin Covey",
+      "sector": "消費・レジャー",
+      "eventType": "決算",
+      "eventDate": "2027-01-06",
+      "dateConfidence": "確定",
+      "prediction": {
+        "format": "percent",
+        "probability": 0.4,
+        "basePrice": 11.78,
+        "baseDate": "2026-12-24",
+        "success": {
+          "pct": 0.12,
+          "low": 0.03,
+          "high": 0.25
+        },
+        "failure": {
+          "pct": -0.15,
+          "high": -0.05,
+          "low": -0.3
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "NEOG-EARN-20270107",
+      "ticker": "NEOG",
+      "company": "Neogen",
+      "sector": "バイオ・医薬",
+      "eventType": "決算",
+      "eventDate": "2027-01-07",
+      "dateConfidence": "推定",
+      "prediction": {
+        "format": "percent",
+        "probability": 0.5,
+        "basePrice": 10.58,
+        "baseDate": "2026-12-24",
+        "success": {
+          "pct": 0.12,
+          "low": 0.02,
+          "high": 0.3
+        },
+        "failure": {
+          "pct": -0.08,
+          "high": -0.02,
+          "low": -0.2
+        }
+      },
+      "outcome": null
+    },
+    {
+      "id": "RELL-EARN-20270107",
+      "ticker": "RELL",
+      "company": "Richardson Electronics",
+      "sector": "電子部品・通信機器",
+      "eventType": "決算",
+      "eventDate": "2027-01-07",
+      "dateConfidence": "推定",
+      "prediction": {
+        "format": "percent",
+        "probability": 0.5,
+        "basePrice": 16.06,
+        "baseDate": "2026-12-24",
+        "success": {
+          "pct": 0.15,
+          "low": 0.03,
+          "high": 0.3
+        },
+        "failure": {
+          "pct": -0.12,
+          "high": -0.03,
+          "low": -0.25
+        }
+      },
+      "outcome": null
     },
     {
       "id": "OCS-P3TL-20270108",
