@@ -159,7 +159,10 @@ class XlsxExportTest(BoardChecks, unittest.TestCase):
 
 class PublishedFileTest(unittest.TestCase):
     def test_published_file_has_only_whitelisted_fields(self):
-        data = json.loads((ROOT / 'data/predictions.json').read_text(encoding='utf-8'))
+        path = ROOT / 'data/predictions.json'
+        if not path.exists():
+            self.skipTest('the prediction board is not published')
+        data = json.loads(path.read_text(encoding='utf-8'))
         self.assertEqual(set(data), TOP_KEYS)
         for item in data['items']:
             check_item_shape(self, item)
