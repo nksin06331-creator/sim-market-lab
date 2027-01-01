@@ -3,8 +3,11 @@ name: Update prediction board
 on:
   workflow_dispatch:
   schedule:
-    # Every hour at :17 (UTC). GitHub may start scheduled runs late.
+    # Twice an hour (UTC). GitHub often starts scheduled runs hours late or
+    # drops them, so a second slot shortens the gaps. Runs without changes
+    # end in seconds and commit nothing.
     - cron: "17 * * * *"
+    - cron: "47 * * * *"
 
 permissions:
   contents: write
